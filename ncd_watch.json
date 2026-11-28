@@ -11229,6 +11229,16 @@
       "is_ncd": false,
       "summary_zh": "该文研究金刚石中相干声子增强四波混频实现低阈值斯托克斯光产生，属于金刚石非线性光学，未涉及纳米晶或超纳米晶金刚石材料。",
       "reason": "标题与摘要均未出现nanocrystalline/ultrananocrystalline或纳米尺度晶粒描述，研究的是金刚石声子非线性光学而非NCD/UNCD材料。"
+    },
+    "doi:10.1002/smll.76969": {
+      "aliases": [
+        "doi:10.1002/smll.76969",
+        "title:vapor phase synthesis of high purity nanodiamonds with silicon vacancy centers for live cell bioimaging:2026"
+      ],
+      "fingerprint": "7ae854a28972a991f4e8075bbb1175994ba8ca1ad6978e1c8e1dd302efa073f6",
+      "is_ncd": false,
+      "summary_zh": "仅据标题，该工作聚焦高纯纳米金刚石颗粒的气相合成及其硅空位中心用于活细胞生物成像，摘要缺失。",
+      "reason": "研究对象为孤立纳米金刚石颗粒的生物成像应用，未涉及NCD/UNCD薄膜、涂层或纳米晶块体材料及其形核生长，故排除。"
     }
   },
   "outbox": {
@@ -14243,10 +14253,10 @@
     },
     {
       "date": "2026-11-28",
-      "requests": 1,
-      "prompt_tokens": 781,
-      "completion_tokens": 123,
-      "total_tokens": 904,
+      "requests": 2,
+      "prompt_tokens": 1269,
+      "completion_tokens": 223,
+      "total_tokens": 1492,
       "token_usage_complete": true
     }
   ]
