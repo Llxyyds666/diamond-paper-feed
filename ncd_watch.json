@@ -11239,6 +11239,16 @@
       "is_ncd": false,
       "summary_zh": "仅据标题，该工作聚焦高纯纳米金刚石颗粒的气相合成及其硅空位中心用于活细胞生物成像，摘要缺失。",
       "reason": "研究对象为孤立纳米金刚石颗粒的生物成像应用，未涉及NCD/UNCD薄膜、涂层或纳米晶块体材料及其形核生长，故排除。"
+    },
+    "doi:10.1007/s10854-026-19069-9": {
+      "aliases": [
+        "doi:10.1007/s10854-026-19069-9",
+        "title:investigation on microscopic characteristics and elastoplastic parameters of intermetallic compounds in aged sac305 i x i bi cu solder joints using dual indenter nanoindentation tests:2026"
+      ],
+      "fingerprint": "59560feed991abe68b5793bff582d7bf65633dadcf0ca276bdead3d73b5d68fe",
+      "is_ncd": false,
+      "summary_zh": "该文研究SAC305-xBi/Cu焊点中Cu6Sn5和Cu3Sn金属间化合物的微观特征与弹塑性参数，采用金刚石压头进行微纳压痕测试。",
+      "reason": "主题为焊点金属间化合物的纳米压痕表征，金刚石仅作为压头材料，未涉及纳米晶金刚石或超纳米晶金刚石薄膜/材料。"
     }
   },
   "outbox": {
@@ -14257,6 +14267,14 @@
       "prompt_tokens": 1269,
       "completion_tokens": 223,
       "total_tokens": 1492,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-11-29",
+      "requests": 1,
+      "prompt_tokens": 874,
+      "completion_tokens": 125,
+      "total_tokens": 999,
       "token_usage_complete": true
     }
   ]
