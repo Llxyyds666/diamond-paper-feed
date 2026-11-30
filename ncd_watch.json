@@ -11249,6 +11249,36 @@
       "is_ncd": false,
       "summary_zh": "该文研究SAC305-xBi/Cu焊点中Cu6Sn5和Cu3Sn金属间化合物的微观特征与弹塑性参数，采用金刚石压头进行微纳压痕测试。",
       "reason": "主题为焊点金属间化合物的纳米压痕表征，金刚石仅作为压头材料，未涉及纳米晶金刚石或超纳米晶金刚石薄膜/材料。"
+    },
+    "title:numerical investigation of avalanche interaction with obstacle arrays effects of obstacle height width and shape on flow dynamics:2026": {
+      "aliases": [
+        "arxiv:2611.35554",
+        "title:numerical investigation of avalanche interaction with obstacle arrays effects of obstacle height width and shape on flow dynamics:2026"
+      ],
+      "fingerprint": "9af7a98e160635b52cfd1b974a87a187ba3aa7986ea8d9a86732e87b9be98462",
+      "is_ncd": false,
+      "summary_zh": "该文数值研究颗粒雪崩与障碍物阵列的相互作用，考察障碍物高度、宽度和形状对流动动力学的影响。文中“diamond cuboid”仅指菱形障碍物形状，与纳米晶金刚石无关。",
+      "reason": "菱形障碍物形状并非NCD/UNCD材料研究，缺少纳米晶金刚石证据。"
+    },
+    "title:an ai scientist for autonomous quantum microscopy of magnetic minerals:2026": {
+      "aliases": [
+        "arxiv:2611.36672",
+        "title:an ai scientist for autonomous quantum microscopy of magnetic minerals:2026"
+      ],
+      "fingerprint": "e4437d5905edeff868242a403052b496e484600fbedb135182829f3a995a22fb",
+      "is_ncd": false,
+      "summary_zh": "该文开发AI科学家操作量子金刚石显微镜研究磁性矿物，属于量子传感与自主实验。量子金刚石显微镜使用金刚石中的NV色心，未涉及纳米晶金刚石薄膜材料研究。",
+      "reason": "仅使用金刚石NV色心作量子传感，未研究NCD/UNCD材料或其生长。"
+    },
+    "title:boundary controlled algebraic vorticity order in shakti artificial spin ice:2026": {
+      "aliases": [
+        "arxiv:2611.36877",
+        "title:boundary controlled algebraic vorticity order in shakti artificial spin ice:2026"
+      ],
+      "fingerprint": "10fa559e10cb6deb62a0f0d0f9b48b2e31146ac7a524b144b037f35955acde24",
+      "is_ncd": false,
+      "summary_zh": "该文研究Shakti人工自旋冰中的涡旋序与边界控制，涉及Aztec-diamond样品几何。Aztec diamond为数学晶格形状，与纳米晶金刚石材料无关。",
+      "reason": "Aztec-diamond为自旋冰晶格几何术语，非NCD/UNCD材料研究。"
     }
   },
   "outbox": {
@@ -14275,6 +14305,14 @@
       "prompt_tokens": 874,
       "completion_tokens": 125,
       "total_tokens": 999,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-11-30",
+      "requests": 1,
+      "prompt_tokens": 1426,
+      "completion_tokens": 334,
+      "total_tokens": 1760,
       "token_usage_complete": true
     }
   ]
