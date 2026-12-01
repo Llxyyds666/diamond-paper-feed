@@ -11279,6 +11279,26 @@
       "is_ncd": false,
       "summary_zh": "该文研究Shakti人工自旋冰中的涡旋序与边界控制，涉及Aztec-diamond样品几何。Aztec diamond为数学晶格形状，与纳米晶金刚石材料无关。",
       "reason": "Aztec-diamond为自旋冰晶格几何术语，非NCD/UNCD材料研究。"
+    },
+    "title:mlgw a machine learning framework for accurate and scalable gw quasiparticle calculations:2026": {
+      "aliases": [
+        "arxiv:2611.38439",
+        "title:mlgw a machine learning framework for accurate and scalable gw quasiparticle calculations:2026"
+      ],
+      "fingerprint": "1466ec9b62162060128bb581b8db64cda797e9b05e6057b4c857027f3ec37704",
+      "is_ncd": false,
+      "summary_zh": "该文提出机器学习GW框架，用于预测分子、晶体、缺陷和硅纳米团簇的准粒子能级，仅在基准测试中涉及金刚石和硅的电子-声子带隙重整化。",
+      "reason": "金刚石仅作为GW方法验证的普通体材料出现，未涉及纳米晶/超纳米晶金刚石材料、成核、生长或相关应用。"
+    },
+    "doi:10.1063/5.0358731": {
+      "aliases": [
+        "doi:10.1063/5.0358731",
+        "title:charge state manipulation of nv and siv color centers in phosphorus doped diamond schottky diodes:2026"
+      ],
+      "fingerprint": "3b15a51a55a7422ceace2c8fbe099ad97b9676a9d26eed07479b25a8e2850665",
+      "is_ncd": false,
+      "summary_zh": "该文研究磷掺杂金刚石肖特基二极管中NV和SiV色心的电荷态电学操控，未提及纳米晶或超纳米晶金刚石。",
+      "reason": "研究对象为单晶金刚石中的色心与器件，缺少纳米晶/超纳米晶金刚石的明确证据。"
     }
   },
   "outbox": {
@@ -14313,6 +14333,14 @@
       "prompt_tokens": 1426,
       "completion_tokens": 334,
       "total_tokens": 1760,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-01",
+      "requests": 1,
+      "prompt_tokens": 1010,
+      "completion_tokens": 222,
+      "total_tokens": 1232,
       "token_usage_complete": true
     }
   ]
