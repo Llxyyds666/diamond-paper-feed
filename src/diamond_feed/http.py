@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import os
 import socket
 import time
 from urllib.error import HTTPError, URLError
@@ -60,8 +61,17 @@ def _transport_failure(error: Exception) -> tuple[str, bool]:
     return "network_error", False
 
 
-def _fetch_with_urllib(url: str, timeout: float) -> HttpResult:
+def openalex_key_configured() -> bool:
+    return bool(os.environ.get("OPENALEX_API_KEY", "").strip())
+
+
+def _fetch_with_urllib(url: str, timeout: float, *, openalex_auth: bool = False) -> HttpResult:
     request = Request(url, headers={"User-Agent": USER_AGENT})
+    if openalex_auth:
+        key = os.environ.get("OPENALEX_API_KEY", "").strip()
+        if key:
+            # urllib must not forward credentials on any redirect (including HTTPS to HTTP).
+            request.add_unredirected_header("Authorization", f"Bearer {key}")
     with urlopen(request, timeout=timeout) as response:
         return HttpResult(
             body=response.read(),
@@ -80,7 +90,7 @@ def _fetch_with_browser(url: str, timeout: float) -> HttpResult:
     return HttpResult(body=response.content, status=response.status_code, final_url=str(response.url))
 
 
-def fetch_bytes(url: str, timeout: float, attempts: int) -> HttpResult:
+def fetch_bytes(url: str, timeout: float, attempts: int, *, openalex_auth: bool = False) -> HttpResult:
     """Fetch bytes with bounded retries for transient feed failures."""
     if attempts < 1:
         raise ValueError("attempts must be at least 1")
@@ -89,7 +99,13 @@ def fetch_bytes(url: str, timeout: float, attempts: int) -> HttpResult:
         attempts=attempts,
         delays=tuple(float(2**index) for index in range(attempts - 1)),
     )
-    hostname = (urlsplit(url).hostname or "").casefold()
+    parts = urlsplit(url)
+    if openalex_auth and (
+        parts.scheme != "https" or parts.netloc.casefold() not in {"api.openalex.org", "api.openalex.org:443"}
+        or parts.path != "/works"
+    ):
+        raise ValueError("OpenAlex authorization requires the official HTTPS works endpoint")
+    hostname = (parts.hostname or "").casefold()
     fetch_once = (
         _fetch_with_browser
         if hostname in BROWSER_TRANSPORT_HOSTS
@@ -98,7 +114,8 @@ def fetch_bytes(url: str, timeout: float, attempts: int) -> HttpResult:
 
     def operation() -> HttpResult:
         try:
-            result = fetch_once(url, timeout)
+            result = (_fetch_with_urllib(url, timeout, openalex_auth=True)
+                      if openalex_auth else fetch_once(url, timeout))
         except HTTPError as error:
             raise FetchError(
                 status=error.code,

@@ -1,16 +1,20 @@
 """OpenAlex work-record adapter."""
 
 from datetime import date, datetime, timezone
+from hashlib import sha256
 import json
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from diamond_feed.models import PaperRecord, ScholarlyPage
 from diamond_feed.normalize import normalize_doi
 
 
-_BASE_URL = "https://api.openalex.org/works"
+WORKS_URL = "https://api.openalex.org/works"
 _SELECT = "id,doi,title,display_name,type,publication_date,authorships,primary_location,abstract_inverted_index"
-_MAX_PAGE_SIZE = 200
+MAX_PAGE_SIZE = 100
+# Without an API key OpenAlex rejects cursor paging after the first page
+# (HTTP 401) but serves numbered pages within the first 10,000 matches.
+PAGING_WINDOW = 10_000
 _PAPER_TYPES = frozenset(
     {
         "article",
@@ -26,10 +30,49 @@ _PAPER_TYPES = frozenset(
 )
 
 
-def build_url(query: str, from_date: date, rows: int, cursor: str = "*") -> str:
-    """Build the OpenAlex works request for a caller-supplied date window."""
-    page_size = min(rows, _MAX_PAGE_SIZE)
-    return f"{_BASE_URL}?{urlencode({'search': query, 'filter': f'from_publication_date:{from_date.isoformat()}', 'per-page': page_size, 'cursor': cursor, 'select': _SELECT})}"
+def is_page_token(value: str) -> bool:
+    """Whether a continuation is "*" or the count of results already examined."""
+    return value == "*" or (
+        1 <= len(value) <= 5 and value.isascii() and value.isdigit() and str(int(value)) == value
+    )
+
+
+def _search_value(query: str) -> str:
+    # Commas separate OpenAlex filters, so they cannot appear inside the search value.
+    return " ".join(query.replace(",", " ").split())
+
+
+def checkpoint_prefix(query: str, keyed: bool) -> str:
+    """Separate cursor/numbered walks and never reuse a cursor from a different search."""
+    search = _search_value(query)
+    if not keyed and search == "diamond":
+        return ""  # Existing numbered diamond checkpoints are plain offsets.
+    digest = sha256(search.encode()).hexdigest()[:16]
+    return f"ta-v1:{digest}:{'cursor' if keyed else 'offset'}:"
+
+
+def build_url(query: str, from_date: date, rows: int, cursor: str = "*", *, keyed: bool = False) -> str:
+    """Build a credential-free URL using the transport's paging mode."""
+    page_size = max(1, min(rows, MAX_PAGE_SIZE))
+    params = {
+        "filter": f"from_publication_date:{from_date.isoformat()},title_and_abstract.search:{_search_value(query)}",
+        "per-page": page_size,
+        "select": _SELECT,
+    }
+    if keyed:
+        params["cursor"] = cursor
+    else:
+        if not is_page_token(cursor):
+            raise ValueError("invalid OpenAlex page token")
+        offset = 0 if cursor == "*" else int(cursor)
+        if offset >= PAGING_WINDOW:
+            raise ValueError("OpenAlex basic paging limit reached")
+        # page * per-page must stay within 10,000. Pick the largest page starting
+        # at the exact offset, even if this invocation's item budget has changed.
+        max_size = min(page_size, PAGING_WINDOW - offset)
+        size = next(n for n in range(max_size, 0, -1) if offset % n == 0)
+        params.update({"per-page": size, "page": offset // size + 1})
+    return f"{WORKS_URL}?{urlencode(params)}"
 
 
 def reconstruct_abstract(index: dict[str, list[int]] | None) -> str:
@@ -110,13 +153,30 @@ def parse_response(body: bytes) -> list[PaperRecord]:
     return records
 
 
-def parse_page(body: bytes) -> ScholarlyPage:
-    """Parse records plus the opaque cursor needed for the next OpenAlex page."""
+def parse_page(body: bytes, *, keyed: bool = False, request_url: str | None = None) -> ScholarlyPage:
+    """Parse the page, checking its position against the request when supplied."""
     payload, items = _parse_payload(body)
     meta = payload.get("meta")
-    if not isinstance(meta, dict) or "next_cursor" not in meta:
+    if not isinstance(meta, dict) or meta.get("timed_out"):
         raise ValueError("invalid OpenAlex pagination metadata")
-    next_cursor = meta["next_cursor"]
-    if next_cursor is not None and (type(next_cursor) is not str or not next_cursor):
-        raise ValueError("invalid OpenAlex next cursor")
-    return ScholarlyPage(parse_response(body), next_cursor, len(items))
+    requested = parse_qs(urlsplit(request_url).query) if request_url is not None else {}
+    if keyed:
+        if "next_cursor" not in meta:
+            raise ValueError("missing OpenAlex next cursor")
+        cursor = meta["next_cursor"]
+        if cursor is not None and (not isinstance(cursor, str) or not cursor or not items):
+            raise ValueError("invalid OpenAlex next cursor")
+        if not items and requested.get("cursor", ["*"]) == ["*"] and meta.get("count") != 0:
+            raise ValueError("incomplete initial OpenAlex cursor page")
+        return ScholarlyPage(parse_response(body), cursor, len(items))
+
+    count, page, per_page = meta.get("count"), meta.get("page"), meta.get("per_page")
+    if any(type(value) is not int for value in (count, page, per_page)) or count < 0 or page < 1 or per_page < 1:
+        raise ValueError("invalid OpenAlex pagination metadata")
+    if requested and (requested.get("page") != [str(page)] or
+                      (page > 1 and requested.get("per-page") != [str(per_page)])):
+        raise ValueError("OpenAlex response does not start at the requested page")
+    examined = (page - 1) * per_page + len(items)
+    if len(items) > per_page or (not items and examined < count):
+        raise ValueError("incomplete OpenAlex page")
+    return ScholarlyPage(parse_response(body), str(examined) if examined < count else None, len(items))

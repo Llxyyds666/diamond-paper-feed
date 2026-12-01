@@ -67,8 +67,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: checkpoint NCD decisions and pending notifications"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              break
+            fi
+            git rebase --abort > /dev/null 2>&1 || true
+            if (( attempt == 3 )); then
+              echo "Publishing failed after ${attempt} attempts." >&2
+              exit 1
+            fi
+            sleep $(( attempt * 15 ))
+          done
 
       - name: Deliver pending NCD papers through Bark
         id: deliver
@@ -90,8 +99,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: save NCD Bark acceptance receipts"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              break
+            fi
+            git rebase --abort > /dev/null 2>&1 || true
+            if (( attempt == 3 )); then
+              echo "Publishing failed after ${attempt} attempts." >&2
+              exit 1
+            fi
+            sleep $(( attempt * 15 ))
+          done
 
       - name: Propagate NCD failures
         if: ${{ always() && (steps.screen.outcome == 'failure' || steps.deliver.outcome == 'failure') }}

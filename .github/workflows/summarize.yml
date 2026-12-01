@@ -92,15 +92,26 @@ jobs:
 
       - name: Validate generated publication
         id: validate
-        if: ${{ inputs.smoke_test != true && steps.summarize.outcome == 'success' }}
+        if: ${{ !cancelled() && (steps.summarize.outcome == 'success' || steps.summarize.outcome == 'failure') }}
         continue-on-error: true
         run: >-
           python -m pytest -q
           tests/test_acceptance.py::test_repository_outputs_have_sustainable_cross_file_invariants
 
+      - name: Keep usage on validation failure
+        if: ${{ !cancelled() && steps.validate.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: diamond-usage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ai_usage.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Commit and push summary outputs
         id: publish
-        if: ${{ always() && (steps.summarize.outcome == 'failure' || (steps.summarize.outcome == 'success' && steps.validate.outcome == 'success')) }}
+        if: ${{ !cancelled() && (steps.validate.outcome == 'success' || steps.validate.outcome == 'failure') }}
+        env:
+          PUBLICATION_VALID: ${{ steps.validate.outcome == 'success' }}
         shell: bash
         run: |
           echo "pushed=false" >> "$GITHUB_OUTPUT"
@@ -111,6 +122,25 @@ jobs:
             "ai_usage.json"
             "state.json"
           )
+          if [[ "$PUBLICATION_VALID" != "true" ]]; then
+            python - <<'PY'
+          from pathlib import Path
+          from diamond_feed.config import load_config
+          from diamond_feed.summarize import _usage_entries
+
+          entries = _usage_entries(Path("ai_usage.json"))
+          limit = load_config(Path("paper_feed_config.json")).ai.daily_candidates
+          if not entries or any(entry["candidates"] > limit for entry in entries):
+              raise SystemExit("Invalid usage ledger; leaving repository outputs unchanged")
+          PY
+            # Leave tracked publication files at HEAD in this disposable runner so pull --rebase is clean.
+            for output in "${allowed_outputs[@]}"; do
+              if [[ "$output" != "ai_usage.json" ]] && git ls-files --error-unmatch -- "$output" >/dev/null 2>&1; then
+                git restore --worktree -- "$output"
+              fi
+            done
+            allowed_outputs=("ai_usage.json")
+          fi
           existing_outputs=()
           for output in "${allowed_outputs[@]}"; do
             if [[ -e "${output}" ]] || git ls-files --error-unmatch -- "${output}" > /dev/null 2>&1; then
@@ -127,8 +157,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: update DeepSeek diamond digest"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              break
+            fi
+            git rebase --abort > /dev/null 2>&1 || true
+            if (( attempt == 3 )); then
+              echo "Publishing failed after ${attempt} attempts." >&2
+              exit 1
+            fi
+            sleep $(( attempt * 15 ))
+          done
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - name: Send Bark notifications

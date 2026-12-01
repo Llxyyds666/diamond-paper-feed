@@ -1,4 +1,12 @@
+import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
+import sys
+from textwrap import dedent
+
+import pytest
 
 
 WORKFLOW_DIRECTORY = Path(".github/workflows")
@@ -10,6 +18,25 @@ def _workflow_step(workflow: str, name: str) -> str:
     return workflow.split(marker, 1)[1].split("\n      - name: ", 1)[0]
 
 
+def _assert_publish_retries(step: str) -> None:
+    """A transient GitHub push error must not fail the run or lose receipts."""
+    retry = step.split("for attempt in 1 2 3; do", 1)[1].split("          done", 1)[0]
+    assert 'git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"' in retry
+    assert "git rebase --abort" in retry
+    assert "exit 1" in retry and "sleep" in retry
+
+
+def test_code_push_ci_verifies_outputs_without_external_service_credentials():
+    path = WORKFLOW_DIRECTORY / "ci.yml"
+    assert path.is_file(), "code changes need a hosted test run without live collection or AI"
+    ci = path.read_text(encoding="utf-8")
+    assert "push:" in ci and "'src/**'" in ci and "'.github/workflows/**'" in ci
+    assert "contents: read" in ci and "persist-credentials: false" in ci
+    assert "python -m pytest -q" in ci
+    assert "secrets." not in ci and "git push" not in ci and "schedule:" not in ci
+    assert "python -m diamond_feed." not in ci
+
+
 def test_github_workflows_obey_the_automation_contract():
     collect = (WORKFLOW_DIRECTORY / "collect.yml").read_text(encoding="utf-8")
     summarize = (WORKFLOW_DIRECTORY / "summarize.yml").read_text(encoding="utf-8")
@@ -18,6 +45,10 @@ def test_github_workflows_obey_the_automation_contract():
     assert "DEEPSEEK_API_KEY" not in collect
     assert "SEMANTIC_SCHOLAR_API_KEY" not in collect
     assert "BARK_TOKEN" not in collect
+    key_binding = "OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}"
+    assert collect.count("OPENALEX_API_KEY") == 2
+    assert key_binding in _workflow_step(collect, "Collect diamond literature")
+    assert "OPENALEX_API_KEY" not in summarize + evaluate
     assert "python -m diamond_feed.enrich" not in collect
     assert "python -m diamond_feed.recommend" not in collect
     assert "python -m diamond_feed.notify" not in collect
@@ -90,6 +121,7 @@ def test_github_workflows_obey_the_automation_contract():
         )
         assert text.index("git commit -m") < text.index("git pull --rebase")
         assert text.index("git pull --rebase") < text.index("git push")
+        _assert_publish_retries(text)
 
     expected_digest_step = """      - name: Generate bounded DeepSeek digest
         id: summarize
@@ -108,7 +140,7 @@ def test_github_workflows_obey_the_automation_contract():
     assert expected_digest_step in summarize
     assert """      - name: Commit and push summary outputs
         id: publish
-        if: ${{ always() && (steps.summarize.outcome == 'failure' || (steps.summarize.outcome == 'success' && steps.validate.outcome == 'success')) }}
+        if: ${{ !cancelled() && (steps.validate.outcome == 'success' || steps.validate.outcome == 'failure') }}
 """ in summarize
     assert """      - name: Send Bark notifications
         if: ${{ inputs.smoke_test != true && steps.summarize.outcome == 'success' && steps.validate.outcome == 'success' && steps.publish.outputs.pushed == 'true' }}
@@ -217,6 +249,91 @@ def test_summary_validates_generated_publication_before_commit_and_notification(
     assert "steps.validate.outcome == 'failure'" in failure_step
 
 
+def test_failed_collection_keeps_only_this_runs_failure_report_without_publishing():
+    workflow = (WORKFLOW_DIRECTORY / "collect.yml").read_text(encoding="utf-8")
+    collect = _workflow_step(workflow, "Collect diamond literature")
+    archive = _workflow_step(workflow, "Keep failed collection diagnostics")
+    publish = _workflow_step(workflow, "Commit and push collection outputs")
+
+    assert "id: collect" in collect and "continue-on-error" not in collect
+    assert '--failures "${{ runner.temp }}/diamond-fetch-failures.tsv"' in collect
+    assert "steps.collect.outcome == 'failure'" in archive and "failure()" in archive
+    assert "uses: actions/upload-artifact@" in archive
+    assert "path: ${{ runner.temp }}/diamond-fetch-failures.tsv" in archive
+    assert "state.json" not in archive and "filtered_feed.xml" not in archive
+    assert "steps.collect.outcome == 'success'" in publish
+    assert 'cp -- "$RUNNER_TEMP/diamond-fetch-failures.tsv" fetch_failures.tsv' in publish
+
+
+def test_partial_digest_is_validated_and_invalid_publication_can_stage_only_valid_usage():
+    workflow = (WORKFLOW_DIRECTORY / "summarize.yml").read_text(encoding="utf-8")
+    validate = _workflow_step(workflow, "Validate generated publication")
+    publish = _workflow_step(workflow, "Commit and push summary outputs")
+    archive = _workflow_step(workflow, "Keep usage on validation failure")
+    assert "!cancelled()" in validate
+    assert "(steps.summarize.outcome == 'success' || steps.summarize.outcome == 'failure')" in validate
+    assert "PUBLICATION_VALID: ${{ steps.validate.outcome == 'success' }}" in publish
+    restricted = publish.split('if [[ "$PUBLICATION_VALID" != "true" ]]; then', 1)[1].split('existing_outputs=()', 1)[0]
+    assert '_usage_entries' in restricted
+    assert 'git restore --worktree -- "$output"' in restricted
+    assert 'allowed_outputs=("ai_usage.json")' in restricted
+    assert publish.index('allowed_outputs=("ai_usage.json")') < publish.index('git add --')
+    assert "steps.validate.outcome == 'failure'" in archive
+    assert "uses: actions/upload-artifact@" in archive and "path: ai_usage.json" in archive
+    assert "state.json" not in archive and "summary_feed.xml" not in archive
+
+
+@pytest.mark.parametrize("invalid_ledger", [False, True])
+def test_failed_validation_publisher_against_a_local_git_remote(tmp_path, invalid_ledger):
+    git = shutil.which("git")
+    bash = (Path(git).resolve().parents[1] / "bin/bash.exe" if git and os.name == "nt"
+            else shutil.which("bash"))
+    if not git or not bash or not Path(bash).is_file():
+        pytest.skip("requires Git and Bash as used by GitHub Actions")
+    step = _workflow_step((WORKFLOW_DIRECTORY / "summarize.yml").read_text(encoding="utf-8"),
+                          "Commit and push summary outputs")
+    script = dedent(step.split("        run: |\n", 1)[1])
+    repo = tmp_path / "repository"
+    repo.mkdir()
+    remote = tmp_path / "remote.git"
+
+    def run_git(*args):
+        return subprocess.check_output([git, *args], cwd=repo, text=True, encoding="utf-8").strip()
+
+    run_git("init", "--bare", str(remote))
+    run_git("init", "-b", "main")
+    run_git("remote", "add", "origin", str(remote))
+    published = ("ai_summary_feed.xml", "ai_summary.html", "device_focus_feed.xml", "state.json")
+    for filename in published:
+        (repo / filename).write_text("last valid publication\n", encoding="utf-8")
+    shutil.copyfile("paper_feed_config.json", repo / "paper_feed_config.json")
+    ledger = repo / "ai_usage.json"
+    entry = dict(date="2026-12-01", token_usage_complete=True, candidates=1, processed=1,
+                 selected=1, requests=1, prompt_tokens=20, completion_tokens=5, total_tokens=25)
+    ledger.write_text(json.dumps([entry]), encoding="utf-8")
+    run_git("add", "--", *published, "paper_feed_config.json", ledger.name)
+    run_git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.org", "commit", "-m", "fixture")
+    run_git("push", "origin", "main")
+    before = run_git("rev-parse", "HEAD")
+    for filename in published:
+        (repo / filename).write_text("invalid generated output\n", encoding="utf-8")
+    ledger.write_text("{}" if invalid_ledger else json.dumps([dict(entry, requests=3)]), encoding="utf-8")
+    result = subprocess.run(
+        [str(bash), "-eo", "pipefail", "-c", script], cwd=repo, capture_output=True,
+        env={**os.environ, "PUBLICATION_VALID": "false", "GITHUB_REF_NAME": "main",
+             "GITHUB_OUTPUT": (tmp_path / "step-output").as_posix(),
+             "PYTHONPATH": str(Path("src").resolve()),
+             "PATH": os.pathsep.join([str(Path(sys.executable).parent), os.environ["PATH"]])},
+    )
+    head = run_git("--git-dir", str(remote), "rev-parse", "main")
+    if invalid_ledger:
+        assert result.returncode != 0 and head == before
+    else:
+        assert result.returncode == 0, result.stderr.decode("utf-8", errors="replace")
+        assert run_git("--git-dir", str(remote), "diff", "--name-only", before, head) == ledger.name
+        assert json.loads(run_git("--git-dir", str(remote), "show", "main:ai_usage.json"))[0]["requests"] == 3
+
+
 def test_ncd_workflow_screens_without_general_quota_and_persists_each_delivery_phase():
     path = WORKFLOW_DIRECTORY / "ncd.yml"
     assert path.is_file(), "NCD tracking must run automatically on GitHub"
@@ -249,6 +366,8 @@ def test_ncd_workflow_screens_without_general_quota_and_persists_each_delivery_p
     assert "steps.publish.outputs.pushed" not in deliver, "Previously persisted failed notifications must also be retried"
     assert "continue-on-error: true" in deliver
     assert "always()" in receipts and "steps.deliver.outcome" in receipts
+    _assert_publish_retries(publish)
+    _assert_publish_retries(receipts)
     assert "steps.screen.outcome == 'failure'" in failure
     assert "steps.deliver.outcome == 'failure'" in failure
     assert workflow.index("Screen every new NCD paper") < workflow.index("Publish NCD outbox before sending") < workflow.index("Deliver pending NCD papers through Bark") < workflow.index("Publish NCD delivery receipts")

@@ -1,5 +1,6 @@
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+import hashlib
 import importlib
 import importlib.util
 import json
@@ -113,6 +114,8 @@ def test_full_original_abstract_and_untrusted_data_rule_are_sent(ai_config, diam
     {"decisions": [{"key": "forged", "is_ncd": True, "summary_zh": "摘要", "reason": "理由"}]},
     {"decisions": [{"key": "doi:10.1000/ncd.1", "is_ncd": "true", "summary_zh": "摘要", "reason": "理由"}]},
     {"decisions": [{"key": "doi:10.1000/ncd.1", "is_ncd": True, "summary_zh": "", "reason": "理由"}]},
+    {"decisions": [{"key": "doi:10.1000/ncd.1", "is_ncd": True, "summary_zh": "摘要\ud800", "reason": "理由"}]},
+    {"decisions": [{"key": "doi:10.1000/ncd.1", "is_ncd": True, "summary_zh": "摘要", "reason": "\udfff"}]},
 ])
 def test_malformed_decisions_retry_without_accepting_partial_batch(ai_config, diamond_records, raw):
     transport = ModelTransport(outcomes=[raw] * 3)
@@ -356,6 +359,7 @@ def test_same_doi_is_not_pushed_again_after_metadata_update(tmp_path, diamond_re
     store(state_path, [old, record])
     model = client(app_config.ai, ModelTransport())
     ncd_module().run_screening(app_config, state_path, watch_path, model, NOW)
+    ncd_module().deliver_pending(watch_path, "bark-test-secret", NOW, sender=lambda *_: (True,))
     record.title += " revised title"
     record.abstract += " Additional experimental evidence."
     store(state_path, [old, record])
@@ -548,3 +552,328 @@ def test_cli_delivery_passes_state_and_configured_publication_lookback(
 
     assert module.main(["--deliver", "--state", str(state_path), "--watch", str(watch_path)]) == 0
     assert seen == {"state_path": state_path, "lookback_days": 7}
+
+
+LATER = datetime(2027, 1, 3, 12, tzinfo=timezone.utc)
+LONG_TITLE = "Low temperature growth of nanocrystalline diamond films on gallium nitride"
+SCIENCEDIRECT_ITEM = (
+    "<p>Publication date: Available online 2 January 2027</p>"
+    "<p><b>Source:</b> Diamond and Related Materials, Volume 162</p>"
+    "<p>Author(s): A. Author, B. Author</p>"
+)
+
+
+def rss_copy(diamond_records, index, title, published_at):
+    """A ScienceDirect RSS item: no DOI, only bibliographic paragraphs, its own date."""
+    return paper(
+        diamond_records, index, title=title, abstract=SCIENCEDIRECT_ITEM, doi=None,
+        url=f"https://www.sciencedirect.com/science/article/pii/S09259635270000{index:02d}",
+        published_at=published_at,
+    )
+
+
+def requested_keys(transport):
+    return [
+        item["key"]
+        for call in transport.calls
+        for item in json.loads(call["messages"][-1]["content"])["papers"]
+    ]
+
+
+def test_copy_of_a_sent_paper_dated_another_year_is_neither_screened_nor_pushed(
+    tmp_path, diamond_records, app_config,
+):
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    december = datetime(2026, 12, 28, tzinfo=timezone.utc)
+    sent = paper(diamond_records, 1, title=LONG_TITLE, published_at=december)
+    short = paper(diamond_records, 2, title="Nanocrystalline diamond films", published_at=december)
+    store(state_path, [old, sent, short])
+    ncd_module().run_screening(app_config, state_path, watch_path, client(app_config.ai, ModelTransport()), LATER)
+    ncd_module().deliver_pending(watch_path, "bark-test-secret", LATER, sender=lambda token, plan: (True,))
+    january = datetime(2027, 1, 2, tzinfo=timezone.utc)
+    copy = rss_copy(diamond_records, 3, "Low-temperature growth of nanocrystalline diamond films on gallium nitride.", january)
+    # A short generic title is too weak to equate papers from different years.
+    namesake = paper(diamond_records, 4, title="Nanocrystalline diamond films", published_at=january)
+    store(state_path, [old, sent, short, copy, namesake])
+    transport = ModelTransport()
+
+    stats = ncd_module().run_screening(app_config, state_path, watch_path, client(app_config.ai, transport), LATER)
+
+    assert requested_keys(transport) == [record_key(namesake)]
+    assert (stats.processed, stats.selected) == (1, 1)
+    outbox = ncd_module().load_watch(watch_path)["outbox"]
+    assert set(outbox) == {record_key(sent), record_key(short), record_key(namesake)}
+
+
+def test_two_copies_screened_in_one_run_queue_a_single_message(tmp_path, diamond_records, app_config):
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    journal = paper(diamond_records, 1, title=LONG_TITLE, published_at=datetime(2026, 12, 28, tzinfo=timezone.utc))
+    rss = rss_copy(diamond_records, 2, LONG_TITLE, datetime(2027, 1, 2, tzinfo=timezone.utc))
+    store(state_path, [old, rss, journal])
+    model = client(app_config.ai, ModelTransport())
+
+    stats = ncd_module().run_screening(app_config, state_path, watch_path, model, LATER)
+
+    assert (stats.processed, stats.selected) == (2, 1)
+    watch = ncd_module().load_watch(watch_path)
+    assert list(watch["outbox"]) == [record_key(journal)]
+    assert set(watch["reviews"]) == {record_key(journal), record_key(rss)}
+    assert ncd_module().run_screening(app_config, state_path, watch_path, model, LATER).requests == 0
+
+
+def test_pending_copy_expires_but_recent_approved_copy_can_still_send(tmp_path, diamond_records, app_config):
+    module = ncd_module()
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    december = datetime(2026, 12, 31, tzinfo=timezone.utc)
+    journal = paper(diamond_records, 1, title=LONG_TITLE, published_at=datetime(2026, 12, 1, tzinfo=timezone.utc))
+    rss = rss_copy(diamond_records, 2, LONG_TITLE, datetime(2027, 1, 2, tzinfo=timezone.utc))
+    store(state_path, [old, rss, journal])
+    model = client(app_config.ai, ModelTransport())
+    assert module.run_screening(app_config, state_path, watch_path, model, december).selected == 1
+    sender = lambda token, plan: (True,)
+    january = december + timedelta(days=2)
+    # The old unsent entry falls out of scope before the next successful delivery.
+    assert module.deliver_pending(watch_path, "fixture", january, sender=sender).accepted == 0
+    assert module.run_screening(app_config, state_path, watch_path, model, january).requests == 0
+    assert module.deliver_pending(watch_path, "fixture", january, sender=sender).accepted == 1
+    assert module.run_screening(app_config, state_path, watch_path, model, january).requests == 0
+    assert module.deliver_pending(watch_path, "fixture", january, sender=sender).accepted == 0
+    assert set(module.load_watch(watch_path)["outbox"]) == {record_key(rss)}
+
+
+def test_earlier_same_year_rss_copy_does_not_override_queued_doi_approval(tmp_path, diamond_records, app_config):
+    module = ncd_module()
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    journal = paper(diamond_records, 1, title=LONG_TITLE, published_at=NOW)
+    store(state_path, [old, journal])
+    model = client(app_config.ai, ModelTransport())
+    assert module.run_screening(app_config, state_path, watch_path, model, NOW).selected == 1
+    rss = rss_copy(diamond_records, 2, LONG_TITLE, NOW - timedelta(days=1))
+    store(state_path, [old, rss, journal])
+    assert module.run_screening(app_config, state_path, watch_path, model, NOW).requests == 0
+    assert module.deliver_pending(watch_path, "fixture", NOW, sender=lambda *_: (True,)).accepted == 1
+    assert module.deliver_pending(watch_path, "fixture", NOW, sender=lambda *_: (True,)).accepted == 0
+
+
+def test_sciencedirect_bibliography_is_neither_candidate_evidence_nor_model_input(ai_config, diamond_records):
+    module = ncd_module()
+    unrelated = rss_copy(diamond_records, 1, "Ultrathin g-C3N4 nanosheets for photocatalytic hydrogen evolution", NOW)
+    titled = rss_copy(diamond_records, 2, "Ultrananocrystalline diamond coatings on titanium implants", NOW)
+    assert not module.is_ncd_candidate(unrelated)
+    assert module.is_ncd_candidate(titled)
+    transport = ModelTransport()
+
+    module.screen_ncd_batch([titled], client(ai_config, transport), ai_config, RequestCounter())
+
+    assert json.loads(transport.calls[0]["messages"][-1]["content"])["papers"][0]["abstract"] == ""
+
+
+def test_prompt_admits_reviews_only_when_ncd_is_the_principal_subject(ai_config, diamond_records):
+    transport = ModelTransport()
+    ncd_module().screen_ncd_batch([paper(diamond_records)], client(ai_config, transport), ai_config, RequestCounter())
+    system = transport.calls[0]["messages"][0]["content"]
+    assert "A review or survey qualifies only when NCD/UNCD is its principal subject" in system
+    assert "A journal name such as Diamond and Related Materials is not evidence." in system
+
+
+def test_delivery_spreads_a_burst_over_runs_oldest_first(tmp_path, diamond_records, app_config, capsys):
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    store(state_path, [old, *[paper(diamond_records, i) for i in range(1, 13)]])
+    ncd_module().run_screening(app_config, state_path, watch_path, client(app_config.ai, ModelTransport()), NOW)
+    queued_urls = [item["url"] for item in ncd_module().load_watch(watch_path)["outbox"].values()]
+    calls = []
+
+    def sender(token, plan):
+        calls.extend(plan.messages)
+        return (True,)
+
+    with pytest.raises(ValueError, match="delivery limit"):
+        ncd_module().deliver_pending(watch_path, "bark-test-secret", NOW, sender=sender, limit=0)
+    first = ncd_module().deliver_pending(watch_path, "bark-test-secret", NOW, sender=sender)
+
+    assert (first.accepted, first.failed, first.deferred) == (10, 0, 2)
+    assert [message.url for message in calls] == queued_urls[:10]
+    assert "NCD messages deferred to the next run: 2" in capsys.readouterr().out
+    second = ncd_module().deliver_pending(watch_path, "bark-test-secret", NOW + timedelta(hours=6), sender=sender)
+    assert (second.accepted, second.failed, second.deferred) == (2, 0, 0)
+    assert [message.url for message in calls] == queued_urls
+
+
+# Short evidence excerpts from the saved 2026-11 state; no live feed or model.
+BROAD_REVIEW = (
+    "The evolving role of diamond materials in neuroscience and neuroengineering",
+    "This review compares particulate nanodiamonds (NDs), fluorescent NDs, conductive and "
+    "nanocrystalline diamond electrodes, and NV-containing diamond sensors across neural "
+    "sensing, imaging, neurochemical monitoring, neural interfacing, regenerative engineering "
+    "and experimental therapeutic applications.",
+)
+REAL_NCD_CONTROLS = [
+    ("10.1016/j.diamond.2026.114379",
+     "Deposition of high-quality nanocrystalline diamond by time-modulated hot-filament chemical vapor deposition",
+     "Nanocrystalline diamond films are of growing interest for applications requiring exceptional mechanical, thermal, and chemical stability."),
+    ("10.1142/s0218625x26501507", "Tribological Performance of Alternating Multilayer Diamond Films on Si3N4 Ceramic Substrates",
+     "Single-layer microcrystalline and nanocrystalline diamond films and alternating multilayer diamond films were deposited on Si3N4 ceramic substrates by hot-filament chemical vapor deposition (HFCVD)."),
+    ("10.1016/j.diamond.2026.114358", "Flexible diamond-carbon nanotube hybrid electrodes for multifunctional neural interfacing with enhanced stability",
+     "Nitrogen-included ultrananocrystalline diamond films are conformally deposited onto carbon nanotube mats, forming a hybrid platform that combines the excellent biocompatibility and chemical stability of diamond with the flexibility and lightweight nature of carbon nanotube mats."),
+    ("10.1002/admi.70695", "Comparative In Vitro Studies of Materials Properties of Uncoated and Multifunctional/Biocompatible Ultrananocrystalline Diamond (UNCD) Coated‐Bioactive Bovine Nanohydroxyapatite Scaffolds for Transformational Bone Tissue Engineering",
+     "HRTEM revealed nanoscale structures of HAp and HAp‐UNCD scaffolds."),
+    ("10.1002/smll.76977", "Interfacial Engineering of Nanopolycrystalline Diamond Enables Mechanical Reinforcement and Texture‐Enhanced Thermal Transport",
+     "Nanopolycrystalline diamond (NPD), composed of randomly oriented nanoscale diamond grains, combines near‐isotropic mechanical response with exceptional hardness and wear resistance."),
+    ("10.1016/j.diamond.2026.114340", "Nanocrystalline diamond interface for monitoring electrical activity of fibroblasts when exposed to hydrogen peroxide", ""),
+]
+
+
+def test_ncd_scope_replays_real_false_positive_and_six_positive_controls(diamond_records, ai_config):
+    records = [
+        paper(diamond_records, doi=doi, title=title, abstract=abstract)
+        for doi, title, abstract in [("10.1016/j.actbio.2026.10.054", *BROAD_REVIEW), *REAL_NCD_CONTROLS]
+    ]
+    decisions = ncd_module().screen_ncd_batch(records, client(ai_config, ModelTransport()), ai_config, RequestCounter())
+
+    assert [d["is_ncd"] for d in decisions] == [False, *([True] * 6)]
+    assert "综述" in decisions[0]["reason"]
+    assert all(ncd_module().is_ncd_candidate(record) for record in records[1:])
+
+
+@pytest.mark.parametrize("title,abstract,eligible", [
+    ("Diamond electrodes for neuroengineering: a review",
+     "This review compares nanodiamond particles, nanocrystalline diamond electrodes, and NV sensors. "
+     "The principal focus is on the growth and characterization of nanocrystalline diamond films.", True),
+    ("Nanocrystalline diamond electrode interfaces: a review", BROAD_REVIEW[1], True),
+    ("Thermal spreaders from polycrystalline diamond", "The diamond films have a grain size of 20 nm.", True),
+    ("Structural relaxation and relative stability of nanodiamond morphologies", "", False),
+    ("Nanodiamond Lateral Field Emission Diode Devices", SCIENCEDIRECT_ITEM, False),
+    ("Nanodiamond seeds for nanocrystalline diamond film growth", SCIENCEDIRECT_ITEM, True),
+    ("Multilayered micro-/nanocrystalline CVD diamond films: effect of structural periodicity on morphology and functional properties", "", True),
+    ("Nanodiamond seeds for diamond films with nanometric grain size", "", True),
+    ("Nano-diamond films deposited by direct current glow discharge assisted chemical vapor deposition", "", True),
+    ("Hot-filament chemical vapour deposition of nanodiamond on silicon nitride substrates", "", True),
+    ("NCD 薄膜在 GaN 器件上的低温制备", "", True),
+])
+def test_positive_decision_respects_original_evidence(diamond_records, ai_config, title, abstract, eligible):
+    record = paper(diamond_records, title=title, abstract=abstract)
+    result, = ncd_module().screen_ncd_batch([record], client(ai_config, ModelTransport()), ai_config, RequestCounter())
+    assert result["is_ncd"] is eligible
+
+
+def legacy_pending(tmp_path, diamond_records, app_config):
+    state_path, watch_path, baseline = initialized(tmp_path, diamond_records)
+    record = paper(diamond_records, 1, doi="10.1016/j.actbio.2026.10.054", title=BROAD_REVIEW[0], abstract=BROAD_REVIEW[1])
+    sent = paper(diamond_records, 2)
+    store(state_path, [baseline, record, sent])
+    module = ncd_module()
+    module.run_screening(app_config, state_path, watch_path, client(app_config.ai, ModelTransport()), NOW)
+    watch = module.load_watch(watch_path)
+    # Persist real pre-change review/queue shapes, including an old sent receipt.
+    for p in (record, sent):
+        key = record_key(p)
+        metadata = json.dumps([p.title, p.abstract, p.journal], ensure_ascii=False).encode("utf-8")
+        decision = dict(is_ncd=True, summary_zh="旧摘要", reason="旧模型认为属于 NCD")
+        aliases = module._aliases(p)
+        watch["reviews"][key] = dict(aliases=sorted(aliases), fingerprint=hashlib.sha256(metadata).hexdigest(), **decision)
+        watch["outbox"][key] = module._outbox_entry(p, decision, aliases, NOW, False)
+    watch["outbox"][record_key(sent)]["sent_at"] = NOW.isoformat()
+    watch["outbox"][record_key(sent)]["delivery_attempts"] = 1
+    watch_path.write_text(json.dumps(watch), encoding="utf-8")
+    return state_path, watch_path, record, sent, watch
+
+
+def test_delivery_holds_legacy_unsent_review_without_touching_accepted_history(tmp_path, diamond_records, app_config):
+    state_path, watch_path, record, sent, original = legacy_pending(tmp_path, diamond_records, app_config)
+    module = ncd_module()
+    calls = []
+    stats = module.deliver_pending(watch_path, "test", NOW, state_path=state_path, sender=lambda *args: calls.append(args) or (True,))
+    assert not calls and stats.accepted == 0
+    assert module.load_watch(watch_path) == original
+
+    broken = client(app_config.ai, ModelTransport(outcomes=[RuntimeError("offline")]))
+    assert module.run_screening(app_config, state_path, watch_path, broken, NOW).failed
+    module.deliver_pending(watch_path, "test", NOW, state_path=state_path, sender=lambda *args: calls.append(args) or (True,))
+    assert not calls
+    reviewed = module.run_screening(app_config, state_path, watch_path, client(app_config.ai, ModelTransport()), NOW)
+    updated = module.load_watch(watch_path)
+    assert (reviewed.processed, reviewed.selected) == (1, 0)
+    assert updated["reviews"][record_key(record)]["is_ncd"] is False
+    assert record_key(record) not in updated["outbox"]
+    assert updated["outbox"][record_key(sent)] == original["outbox"][record_key(sent)]
+    assert updated["reviews"][record_key(sent)] == original["reviews"][record_key(sent)]
+    assert updated["baseline_aliases"] == original["baseline_aliases"]
+    assert module.run_screening(app_config, state_path, watch_path, client(app_config.ai, ModelTransport()), NOW).requests == 0
+
+
+def test_updated_unsent_evidence_gets_fresh_decision_before_delivery(tmp_path, diamond_records, app_config):
+    state_path, watch_path, baseline = initialized(tmp_path, diamond_records)
+    module = ncd_module()
+    record = paper(diamond_records)
+    store(state_path, [baseline, record])
+    model = client(app_config.ai, ModelTransport())
+    module.run_screening(app_config, state_path, watch_path, model, NOW)
+    original = module.load_watch(watch_path)["outbox"][record_key(record)]
+    record.abstract += " Thermal conductivity was measured."
+    store(state_path, [baseline, record])
+    calls = []
+    sender = lambda token, plan: calls.extend(plan.messages) or (True,)
+    assert module.deliver_pending(watch_path, "test", NOW, state_path=state_path, sender=sender).accepted == 0
+    assert not calls
+
+    later = NOW + timedelta(hours=6)
+    assert module.run_screening(app_config, state_path, watch_path, model, later).requests == 1
+    assert module.load_watch(watch_path)["outbox"][record_key(record)]["created_at"] == original["created_at"]
+    assert module.deliver_pending(watch_path, "test", later, state_path=state_path, sender=sender).accepted == 1
+    assert len(calls) == 1
+    assert module.run_screening(app_config, state_path, watch_path, model, later).requests == 0
+
+
+def test_implicit_sibling_state_cannot_bypass_pending_revalidation(tmp_path, diamond_records, app_config):
+    _, watch_path, _, _, original = legacy_pending(tmp_path, diamond_records, app_config)
+    calls = []
+    stats = ncd_module().deliver_pending(watch_path, "test", NOW, sender=lambda *args: calls.append(args) or (True,))
+    assert not calls and stats.accepted == 0
+    assert ncd_module().load_watch(watch_path) == original
+
+
+def test_two_preexisting_queued_cross_year_copies_make_one_attempt(tmp_path, diamond_records, app_config):
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    journal = paper(diamond_records, 1, title=LONG_TITLE, published_at=datetime(2026, 12, 28, tzinfo=timezone.utc))
+    rss = rss_copy(diamond_records, 2, LONG_TITLE, datetime(2027, 1, 2, tzinfo=timezone.utc))
+    store(state_path, [old, journal, rss])
+    module = ncd_module()
+    module.run_screening(app_config, state_path, watch_path, client(app_config.ai, ModelTransport()), LATER)
+    watch = module.load_watch(watch_path)
+    key = record_key(rss)
+    watch["outbox"][key] = module._outbox_entry(rss, watch["reviews"][key], module._aliases(rss), LATER, False)
+    watch_path.write_text(json.dumps(watch), encoding="utf-8")
+    calls = []
+    stats = module.deliver_pending(watch_path, "test", LATER, state_path=state_path,
+                                   sender=lambda token, plan: calls.extend(plan.messages) or (True,))
+    assert len(calls) == stats.accepted == 1
+    assert calls[0].url == journal.url
+    assert set(module.load_watch(watch_path)["outbox"]) == {record_key(journal)}
+
+
+def test_invalid_json_in_ncd_completion_still_retries(diamond_records, ai_config):
+    valid = ModelTransport()
+    counter = RequestCounter()
+
+    def transport(*args):
+        if counter.used == 1:
+            return {"choices": [{"message": {"content": "truncated output {"}}]}
+        return valid(*args)
+
+    decisions = ncd_module().screen_ncd_batch([paper(diamond_records)], client(ai_config, transport), ai_config, counter)
+    assert counter.used == 2 and decisions[0]["is_ncd"]
+
+
+def test_ncd_mixed_invalid_decisions_and_json_share_three_actual_attempts(diamond_records, ai_config):
+    counter = RequestCounter()
+    attempts = []
+
+    def transport(*args):
+        attempts.append(1)
+        if len(attempts) == 1:
+            return {"choices": [{"message": {"content": '{"decisions":[]}'}}]}
+        return {"choices": [{"message": {"content": "private truncated output {"}}]}
+
+    with pytest.raises(ValueError, match="^invalid NCD model response$"):
+        ncd_module().screen_ncd_batch([paper(diamond_records)], client(ai_config, transport), ai_config, counter)
+    assert len(attempts) == counter.used == 3

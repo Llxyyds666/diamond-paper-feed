@@ -1,7 +1,6 @@
 """Bounded, secret-safe DeepSeek screening client."""
 
 import json
-import math
 import time
 from collections.abc import Callable, Sequence
 from http.client import IncompleteRead
@@ -71,36 +70,59 @@ class _RequestBudgetExhausted(RuntimeError):
 
 
 class RequestBudget(RequestCounter):
-    """A bounded counter retained for isolated tests and explicit callers."""
+    """Bound a logical request while counting its actual attempts in the run."""
 
-    def __init__(self, maximum: int):
+    def __init__(self, maximum: int, *, parent: RequestCounter | None = None):
         if type(maximum) is not int or maximum <= 0:
             raise ValueError("maximum must be a positive integer")
         super().__init__()
         self._maximum = maximum
+        self._parent = parent
 
     @property
     def remaining(self) -> int:
         with self._lock:
-            return self._maximum - self._used
+            remaining = self._maximum - self._used
+            if isinstance(self._parent, RequestBudget):
+                return min(remaining, self._parent.remaining)
+            return remaining
 
     def consume(self) -> None:
         """Reserve an attempt before any network operation begins."""
         with self._lock:
             if self._used >= self._maximum:
                 raise _RequestBudgetExhausted("request budget exhausted")
+            if self._parent is not None:
+                self._parent.consume()
             self._used += 1
 
 
-class _ModelResponseError(ValueError):
-    pass
+def screen_attempt_budget(counter: RequestCounter) -> RequestBudget:
+    # Transport/JSON retries and field validation share one request allowance.
+    return RequestBudget(DEFAULT_RETRY_POLICY.attempts, parent=counter)
+
+
+class InvalidModelResponse(ValueError):
+    """A schema failure with a fixed diagnostic, never model-provided text."""
+
+    CODES = frozenset({
+        "json_syntax", "json_duplicate_key", "api_envelope", "response_envelope",
+        "decision_fields", "decision_types", "confidence", "category", "topics",
+        "contradictory_scope", "missing_key", "duplicate_key", "foreign_key",
+    })
+
+    def __init__(self, code: str):
+        if type(code) is not str or code not in self.CODES:
+            raise ValueError("unknown model response diagnostic code")
+        self.code = code
+        super().__init__(f"invalid model response: {code}")
 
 
 def _duplicate_safe_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
     result: dict[str, object] = {}
     for name, value in pairs:
         if name in result:
-            raise _ModelResponseError
+            raise InvalidModelResponse("json_duplicate_key")
         result[name] = value
     return result
 
@@ -108,28 +130,30 @@ def _duplicate_safe_object(pairs: list[tuple[str, object]]) -> dict[str, object]
 def _decode_model_json(content: str) -> list[object] | dict[str, object]:
     try:
         decoded = json.loads(content, object_pairs_hook=_duplicate_safe_object)
-    except (TypeError, ValueError, json.JSONDecodeError) as error:
-        raise _ModelResponseError from error
+    except InvalidModelResponse:
+        raise
+    except (TypeError, ValueError):
+        raise InvalidModelResponse("json_syntax") from None
     if type(decoded) not in (list, dict):
-        raise _ModelResponseError
+        raise InvalidModelResponse("response_envelope")
     return decoded
 
 
 def _extract_model_json(response: object) -> list[object] | dict[str, object]:
     if type(response) is not dict:
-        raise _ModelResponseError
+        raise InvalidModelResponse("api_envelope")
     choices = response.get("choices")
     if type(choices) is not list or not choices:
-        raise _ModelResponseError
+        raise InvalidModelResponse("api_envelope")
     first = choices[0]
     if type(first) is not dict:
-        raise _ModelResponseError
+        raise InvalidModelResponse("api_envelope")
     message = first.get("message")
     if type(message) is not dict:
-        raise _ModelResponseError
+        raise InvalidModelResponse("api_envelope")
     content = message.get("content")
     if type(content) is not str:
-        raise _ModelResponseError
+        raise InvalidModelResponse("api_envelope")
     return _decode_model_json(content)
 
 
@@ -161,7 +185,7 @@ def _retryable(error: Exception) -> bool:
         return retryable_http_status(status)
     return isinstance(
         error,
-        (_ModelResponseError, IncompleteRead, TimeoutError, ConnectionError, URLError),
+        (InvalidModelResponse, IncompleteRead, TimeoutError, ConnectionError, URLError),
     )
 
 
@@ -222,8 +246,8 @@ class DeepSeekClient:
                 raise HTTPError(url, status, "", None, None)
             try:
                 return json.loads(response.read().decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError) as error:
-                raise _ModelResponseError from error
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                raise InvalidModelResponse("json_syntax") from None
 
     def complete_json(
         self,
@@ -283,8 +307,8 @@ class DeepSeekClient:
             )
         except _RequestBudgetExhausted:
             raise
-        except _ModelResponseError:
-            raise ValueError("invalid model response") from None
+        except InvalidModelResponse as error:
+            raise InvalidModelResponse(error.code) from None
         except Exception as error:
             raise _safe_request_error(error, attempt) from None
 
@@ -380,13 +404,24 @@ def _screening_messages(records: Sequence[PaperRecord], config: AiConfig) -> lis
     ]
 
 
+def is_model_text(value: object) -> bool:
+    """JSON strings can contain lone surrogates that our UTF-8 outputs cannot store."""
+    if type(value) is not str:
+        return False
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def _is_string_list(value: object) -> bool:
     return type(value) is list and all(type(item) is str for item in value)
 
 
 def _validated_decision(value: object) -> AiDecision:
     if type(value) is not dict or set(value) != DECISION_FIELDS:
-        raise _ModelResponseError
+        raise InvalidModelResponse("decision_fields")
     key = value["key"]
     relevant = value["relevant"]
     confidence = value["confidence"]
@@ -395,25 +430,27 @@ def _validated_decision(value: object) -> AiDecision:
     summary_zh = value["summary_zh"]
     reason = value["reason"]
     if type(key) is not str or type(relevant) is not bool:
-        raise _ModelResponseError
-    if type(confidence) not in (int, float) or not math.isfinite(confidence) or not 0 <= confidence <= 1:
-        raise _ModelResponseError
+        raise InvalidModelResponse("decision_types")
+    if type(confidence) not in (int, float) or not 0 <= confidence <= 1:
+        raise InvalidModelResponse("confidence")
     if type(category) is not str or category not in CATEGORIES:
-        raise _ModelResponseError
-    if not _is_string_list(matched_topics) or type(summary_zh) is not str or type(reason) is not str:
-        raise _ModelResponseError
+        raise InvalidModelResponse("category")
+    if not is_model_text(summary_zh) or not is_model_text(reason):
+        raise InvalidModelResponse("decision_types")
+    if not _is_string_list(matched_topics):
+        raise InvalidModelResponse("topics")
     if (
         len(matched_topics) != len(set(matched_topics))
         or not set(matched_topics) <= FOCUS_LABELS
         or (not relevant and matched_topics)
     ):
-        raise _ModelResponseError
+        raise InvalidModelResponse("topics")
     if relevant and any(phrase in reason + " " + summary_zh for phrase in (
         "与金刚石材料无关", "不涉及金刚石材料", "非金刚石材料研究",
         "unrelated to diamond materials", "not diamond material research",
     )):
         # A narrow consistency guard, not a substitute for semantic evaluation.
-        raise _ModelResponseError
+        raise InvalidModelResponse("contradictory_scope")
     return AiDecision(
         key=key,
         relevant=relevant,
@@ -430,18 +467,26 @@ def _validated_screening_response(
 ) -> list[AiDecision]:
     if type(raw) is dict:
         if set(raw) != {"decisions"} or type(raw["decisions"]) is not list:
-            raise ValueError("invalid model response")
+            raise InvalidModelResponse("response_envelope")
         raw = raw["decisions"]
     if type(raw) is not list:
-        raise ValueError("invalid model response")
-    try:
-        decisions = [_validated_decision(item) for item in raw]
-    except _ModelResponseError:
-        raise ValueError("invalid model response") from None
+        raise InvalidModelResponse("response_envelope")
+    decisions = [_validated_decision(item) for item in raw]
     returned_keys = [decision.key for decision in decisions]
-    if len(returned_keys) != len(set(returned_keys)) or set(returned_keys) != set(requested_keys):
-        raise ValueError("invalid model response")
+    if len(returned_keys) != len(set(returned_keys)):
+        raise InvalidModelResponse("duplicate_key")
+    if set(returned_keys) - set(requested_keys):
+        raise InvalidModelResponse("foreign_key")
+    if set(requested_keys) - set(returned_keys):
+        raise InvalidModelResponse("missing_key")
     return decisions
+
+
+def is_invalid_model_response(error: BaseException) -> bool:
+    """Schema-invalid model output, including legacy clients' plain message."""
+    return isinstance(error, InvalidModelResponse) or (
+        type(error) is ValueError and str(error) == "invalid model response"
+    )
 
 
 def screen_batch(
@@ -459,17 +504,18 @@ def screen_batch(
     if len(set(requested_keys)) != len(requested_keys):
         raise ValueError("invalid screening batch")
     messages = _screening_messages(records, config)
+    attempts = screen_attempt_budget(counter)
     for attempt in range(DEFAULT_RETRY_POLICY.attempts):
         try:
             raw = client.complete_json(
-                messages, config.screening_max_tokens, counter
+                messages, config.screening_max_tokens, attempts
             )
             return _validated_screening_response(raw, requested_keys)
         except ValueError as error:
-            if str(error) != "invalid model response":
+            if not is_invalid_model_response(error):
                 raise
             if attempt == DEFAULT_RETRY_POLICY.attempts - 1:
                 raise
-            if isinstance(counter, RequestBudget) and counter.remaining == 0:
+            if attempts.remaining == 0:
                 raise
     raise AssertionError("unreachable")

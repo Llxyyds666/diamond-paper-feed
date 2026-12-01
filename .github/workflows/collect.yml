@@ -34,11 +34,27 @@ jobs:
         run: python -m pytest -q
 
       - name: Collect diamond literature
-        run: python -m diamond_feed.collect --config paper_feed_config.json --state state.json
+        id: collect
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: >-
+          python -m diamond_feed.collect --config paper_feed_config.json --state state.json
+          --failures "${{ runner.temp }}/diamond-fetch-failures.tsv"
+
+      - name: Keep failed collection diagnostics
+        if: ${{ failure() && steps.collect.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: diamond-collection-failures-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/diamond-fetch-failures.tsv
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Commit and push collection outputs
+        if: ${{ steps.collect.outcome == 'success' }}
         shell: bash
         run: |
+          cp -- "$RUNNER_TEMP/diamond-fetch-failures.tsv" fetch_failures.tsv
           allowed_outputs=(
             "filtered_feed.xml"
             "state.json"
@@ -60,5 +76,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: update collected diamond literature"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              break
+            fi
+            git rebase --abort > /dev/null 2>&1 || true
+            if (( attempt == 3 )); then
+              echo "Publishing failed after ${attempt} attempts." >&2
+              exit 1
+            fi
+            sleep $(( attempt * 15 ))
+          done

@@ -14,7 +14,7 @@ import re
 import sys
 import unicodedata
 
-from diamond_feed.ai import DeepSeekClient, RequestCounter
+from diamond_feed.ai import DeepSeekClient, RequestCounter, is_invalid_model_response, is_model_text, screen_attempt_budget
 from diamond_feed.atomic import atomic_write_text, validate_output_layout
 from diamond_feed.bark import send_plan
 from diamond_feed.config import AppConfig, AiConfig, load_config
@@ -33,6 +33,35 @@ DECISION_FIELDS = {"key", "is_ncd", "summary_zh", "reason"}
 REVIEW_FIELDS = {"aliases", "fingerprint", "is_ncd", "summary_zh", "reason"}
 MESSAGE_FIELDS = {"aliases", "title", "body", "url", "created_at", "sent_at", "delivery_attempts"}
 USAGE_FIELDS = {"date", "requests", "prompt_tokens", "completion_tokens", "total_tokens", "token_usage_complete"}
+# A burst of new papers is spread over later six-hourly runs instead of one flood.
+DELIVERY_LIMIT_PER_RUN = 10
+# Titles this long are specific enough to treat as one paper across copies whose
+# dates differ, such as a ScienceDirect RSS item and its later DOI record.
+_MIN_DEDUP_TITLE_WORDS = 6
+# ScienceDirect RSS items carry only these bibliographic paragraphs; the journal
+# name in them ("Diamond and Related Materials") is not evidence about the paper.
+_SCIENCEDIRECT_BIBLIOGRAPHY = re.compile(
+    r"<p>\s*(?:<b>\s*)?(?:publication date|source|author\(s\))\s*:.*?</p>",
+    re.IGNORECASE | re.DOTALL,
+)
+# Receipts are immutable. Only an unsent positive needs fresh approval when
+# its source or publication criteria change; old negative reviews stay cached.
+_POSITIVE_REVIEW_POLICY = b"ncd-primary-evidence-v2:"
+_NCD_MATERIAL = re.compile(
+    r"\b(?:u?ncd|(?:ultra[\s-]*)?nano[\s-]*(?:poly[\s-]*)?crystall(?:ine|ite|ites)?"
+    r"(?:[\s-]+[\w-]+){0,3}[\s-]+diamonds?)\b|(?:超|極)?(?:纳米|奈米)(?:多)?晶(?:金刚石|金剛石|钻石|鑽石)"
+)
+_GRAIN_EVIDENCE = re.compile(
+    r"\b(?:nano(?:metric|scale|metre|meter)[\w -]{0,28}(?:grain|crystallite)|"
+    r"(?:grain|crystallite)s?[\w -]{0,35}\d+(?:\.\d+)?\s*nm\b|\d+(?:\.\d+)?\s*nm[\w -]{0,25}(?:grain|crystallite))"
+)
+_FILM_OR_GROWTH = re.compile(r"\b(?:films?|coatings?|layers?|membranes?|bulk|cvd|[a-z]+cvd|deposit(?:ed|ion)|seed(?:ing|ed|s)?|nucleation)\b")
+_REVIEW = re.compile(r"\b(?:reviews?|surveys?|overviews?)\b|综述|綜述")
+_LISTED_MATERIALS = re.compile(
+    r"\b(?:nano[\s-]*diamonds?|(?:micro|single)[\s-]*crystall?[\w-]*\s+diamonds?|"
+    r"NV[\s-]+(?:containing|cent(?:er|re)|sensors?)|nitrogen[\s-]+vacanc\w*|diamond[\s-]+like\s+carbon)\b", re.I,
+)
+_CATALOGUE = re.compile(r"\b(?:compare[sd]?|comparisons?|includ(?:es?|ing)|such as|rang(?:es?|ing) from|among)\b")
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,6 +76,7 @@ class ScreeningStats:
 class DeliveryStats:
     accepted: int
     failed: int
+    deferred: int = 0
 
 
 def _timestamp(now: datetime) -> str:
@@ -138,6 +168,59 @@ def _aliases(record: PaperRecord) -> set[str]:
     return identity_aliases(record) | {record_key(replace(record, doi=None))}
 
 
+def _title_identities(aliases) -> set[str]:
+    """Year-free normalized titles from title aliases, used only against repeat pushes."""
+    titles = set()
+    for alias in aliases:
+        if alias.startswith("title:"):
+            title = alias[len("title:"):].rpartition(":")[0]
+            if len(title.split()) >= _MIN_DEDUP_TITLE_WORDS:
+                titles.add(title)
+    return titles
+
+
+def _already_queued(outbox: dict, aliases: set[str]) -> bool:
+    """Whether a real (non-test) message for the same paper was queued or sent."""
+    titles = _title_identities(aliases)
+    return any(
+        aliases.intersection(item["aliases"]) or titles.intersection(_title_identities(item["aliases"]))
+        for key, item in outbox.items()
+        if not key.startswith("smoke:")
+    )
+
+
+def _without_bibliography(abstract: str) -> str:
+    return _SCIENCEDIRECT_BIBLIOGRAPHY.sub(" ", abstract)
+
+
+def _evidence_text(text: str) -> str:
+    text = unicodedata.normalize("NFKC", unescape(re.sub(r"<[^>]*>", " ", text))).casefold()
+    return " ".join(text.split())
+
+
+def _scope_decision(record: PaperRecord, decision: dict) -> dict:
+    """Veto only demonstrated weak evidence; leave other scientific judgments to the model."""
+    if not decision["is_ncd"]:
+        return decision
+    title = _evidence_text(record.title)
+    abstract = _evidence_text(_without_bibliography(record.abstract))
+    if _NCD_MATERIAL.search(title):
+        return decision
+    if (not abstract and re.search(r"\bnano[\s-]*diamonds?\b", title)
+            and not (_GRAIN_EVIDENCE.search(title) or _FILM_OR_GROWTH.search(title))):
+        reason = "仅有纳米金刚石题名，未说明研究的是纳米晶金刚石材料，而非独立颗粒。"
+    elif _REVIEW.search(f"{title} {abstract}"):
+        # A focused review may mention other materials for comparison. Do not
+        # reject it if the title or a separate substantive sentence discusses NCD.
+        mentions = [s for s in re.split(r"(?<=[.!?。！？])\s+|[。！？]", abstract) if _NCD_MATERIAL.search(s)]
+        if not mentions or any(not (_CATALOGUE.search(s) and _LISTED_MATERIALS.search(s)) for s in mentions):
+            return decision
+        reason = "综述只在并列比较多种材料时提及 NCD/UNCD，未将其作为研究主体。"
+    else:
+        return decision
+    return {**decision, "is_ncd": False, "summary_zh": reason, "reason": reason}
+
+
 def initialize_watch(state_path: Path, watch_path: Path, now: datetime) -> None:
     """Baseline existing metadata without a model request or historical push."""
     validate_output_layout((Path(state_path), Path(watch_path)))
@@ -158,8 +241,8 @@ def initialize_watch(state_path: Path, watch_path: Path, now: datetime) -> None:
 
 
 def is_ncd_candidate(record: PaperRecord) -> bool:
-    """A permissive recall filter; only DeepSeek decides NCD relevance."""
-    text = unicodedata.normalize("NFKC", unescape(re.sub(r"<[^>]*>", " ", f"{record.title} {record.abstract}"))).casefold()
+    """A permissive recall filter; candidate membership is not evidence for a push."""
+    text = _evidence_text(f"{record.title} {_without_bibliography(record.abstract)}")
     if re.search(r"\b(?:ncd|uncd)\b", text):
         return True
     if re.search(r"(?:纳米|奈米).{0,8}(?:金刚石|金剛石|钻石|鑽石)", text):
@@ -191,6 +274,9 @@ def screen_ncd_batch(records, client, config: AiConfig, counter: RequestCounter)
             'other-material diamond-shaped structures, DLC, repository datasets, supplementary assets, '
             'covers, contents pages and book reprints. Polycrystalline diamond alone does not establish '
             'NCD; use explicit nanocrystalline/ultrananocrystalline wording or a nanoscale grain description. '
+            'A review or survey qualifies only when NCD/UNCD is its principal subject, not when it covers '
+            'diamond materials broadly and mentions NCD among other forms such as nanodiamond particles. '
+            'A journal name such as Diamond and Related Materials is not evidence. '
             'If an explicit NCD research title lacks an abstract, include it but say 仅据标题，缺少摘要 '
             'in summary_zh and invent no results. If the evidence is ambiguous, return is_ncd=false '
             'and explain the missing evidence. Use 1-2 concise evidence-grounded Chinese summary sentences '
@@ -198,43 +284,63 @@ def screen_ncd_batch(records, client, config: AiConfig, counter: RequestCounter)
             'Copy every requested key exactly and return no additional keys or fields.'
         )},
         {"role": "user", "content": json.dumps({"papers": [
-            {"key": record_key(record), "title": record.title, "abstract": record.abstract,
+            {"key": record_key(record), "title": record.title,
+             "abstract": " ".join(_without_bibliography(record.abstract).split()),
              "journal": record.journal, "published_at": record.published_at.isoformat(),
              "doi": record.doi, "url": record.url}
             for record in records
         ]}, ensure_ascii=False)},
     ]
+    budget = screen_attempt_budget(counter)
     for attempt in range(DEFAULT_RETRY_POLICY.attempts):
         try:
-            raw = client.complete_json(messages, config.screening_max_tokens, counter)
+            raw = client.complete_json(messages, config.screening_max_tokens, budget)
             if type(raw) is not dict or set(raw) != {"decisions"} or type(raw["decisions"]) is not list:
                 raise ValueError("invalid NCD model response")
             decisions = raw["decisions"]
             for decision in decisions:
                 if type(decision) is not dict or set(decision) != DECISION_FIELDS or type(decision["key"]) is not str or type(decision["is_ncd"]) is not bool:
                     raise ValueError("invalid NCD model response")
-                if any(type(decision[field]) is not str or not decision[field].strip() for field in ("summary_zh", "reason")):
+                if any(not is_model_text(decision[field]) or not decision[field].strip() for field in ("summary_zh", "reason")):
                     raise ValueError("invalid NCD model response")
             returned = [decision["key"] for decision in decisions]
             if len(returned) != len(set(returned)) or set(returned) != set(keys):
                 raise ValueError("invalid NCD model response")
             by_key = {decision["key"]: decision for decision in decisions}
-            return [by_key[key] for key in keys]
+            return [_scope_decision(record, by_key[key]) for key, record in zip(keys, records, strict=True)]
         except ValueError as error:
-            if str(error) not in {"invalid NCD model response", "invalid model response"}:
+            if str(error) != "invalid NCD model response" and not is_invalid_model_response(error):
                 raise
-            if attempt == DEFAULT_RETRY_POLICY.attempts - 1:
+            if budget.remaining == 0 or attempt == DEFAULT_RETRY_POLICY.attempts - 1:
                 raise ValueError("invalid NCD model response") from None
     raise AssertionError("unreachable")
 
 
-def _fingerprint(record: PaperRecord) -> str:
+def _fingerprint(record: PaperRecord, *, positive: bool = False) -> str:
     raw = json.dumps([record.title, record.abstract, record.journal], ensure_ascii=False)
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    return hashlib.sha256((_POSITIVE_REVIEW_POLICY if positive else b"") + raw.encode("utf-8")).hexdigest()
 
 
 def _existing(entries: dict, aliases: set[str]):
     return next((item for item in entries.values() if aliases.intersection(item["aliases"])), None)
+
+
+def _current_approval(review, record: PaperRecord) -> bool:
+    return bool(review and review["is_ncd"] and review["fingerprint"] == _fingerprint(record, positive=True))
+
+
+def _recent_by_alias(state: FeedState, now: datetime, lookback_days: int) -> dict[str, list[PaperRecord]]:
+    recent: dict[str, list[PaperRecord]] = {}
+    for record in state.papers.values():
+        if is_recent_publication(record, now, lookback_days):
+            for alias in _aliases(record):
+                recent.setdefault(alias, []).append(record)
+    return recent
+
+
+def _queued_record(key: str, aliases, recent) -> PaperRecord | None:
+    matches = {record_key(p): p for alias in aliases for p in recent.get(alias, ())}
+    return matches.get(key) or max(matches.values(), key=lambda p: (bool(p.doi), len(p.abstract), record_key(p)), default=None)
 
 
 def _token_snapshot(client) -> tuple[int, int, bool]:
@@ -290,7 +396,22 @@ def run_screening(
     baseline = set(watch["baseline_aliases"])
     withheld = load_withheld_aliases(state_path.parent / "config/ai_publication.json")
     candidates = []
+    refresh = {}
     seen = set()
+    sent_aliases, sent_titles, pending_aliases, pending_titles = set(), set(), {}, set()
+    pending_targets = {}
+    recent = _recent_by_alias(state, now, config.collection.lookback_days)
+    restored = 0
+    for outbox_key, item in watch["outbox"].items():
+        if outbox_key.startswith("smoke:"):
+            continue
+        if item["sent_at"] is not None:
+            sent_aliases.update(item["aliases"])
+            sent_titles.update(_title_identities(item["aliases"]))
+        else:
+            pending_aliases.update(dict.fromkeys(item["aliases"], outbox_key))
+            pending_titles.update(_title_identities(item["aliases"]))
+            pending_targets[outbox_key] = _queued_record(outbox_key, item["aliases"], recent)
     for key, record in sorted(state.papers.items(), key=lambda item: (item[1].published_at, item[0])):
         aliases = _aliases(record)
         if smoke_paper_key is not None:
@@ -304,22 +425,42 @@ def run_screening(
             or aliases & (baseline | withheld | seen)
         ):
             continue
-        seen.update(aliases)
-        if _existing({k: v for k, v in watch["outbox"].items() if not k.startswith("smoke:")}, aliases):
+        titles = _title_identities(aliases)
+        if aliases & sent_aliases or titles & sent_titles:
             continue
         review = _existing(watch["reviews"], aliases)
-        if review is None or review["fingerprint"] != _fingerprint(record):
+        pending_key = next((pending_aliases[a] for a in aliases if a in pending_aliases), None)
+        if pending_key is not None and pending_targets.get(pending_key) is not record:
+            # Review and delivery must use the same version of the paper.
+            continue
+        seen.update(aliases)
+        if pending_key is not None:
+            if _current_approval(review, record):
+                continue
+            refresh[key] = pending_key
             candidates.append(record)
+        elif not titles & pending_titles:
+            if _current_approval(review, record):
+                # A different, unsent copy may already have aged out. A current
+                # approval can rebuild the missing notification without AI.
+                watch["outbox"][key] = _outbox_entry(record, review, aliases, now, False)
+                pending_titles.update(titles)
+                restored += 1
+            elif review is None or review["fingerprint"] != _fingerprint(record, positive=review["is_ncd"]):
+                candidates.append(record)
+    if restored:
+        _save_watch(watch_path, watch)
     if smoke_paper_key is not None and smoke_paper_key not in state.papers:
         raise ValueError("NCD smoke paper key does not exist")
-    source_fingerprints = {record_key(record): _fingerprint(record) for record in candidates}
+    sources = {record_key(record): record for record in candidates}
     # Scope enrichment to NCD candidates so its fallback cannot scan the full backlog.
     if candidates and enricher is not None:
         subset = FeedState(papers={record_key(record): replace(record) for record in candidates})
         enricher.enrich(subset, list(subset.papers))
         candidates = list(subset.papers.values())
     counter = RequestCounter()
-    processed = selected = 0
+    processed = 0
+    selected = restored
     failed = False
     for offset in range(0, len(candidates), config.ai.batch_size):
         records = candidates[offset:offset + config.ai.batch_size]
@@ -342,11 +483,25 @@ def run_screening(
                         ]:
                             del watch["reviews"][previous_key]
                     watch["reviews"][key] = {
-                        "aliases": sorted(aliases), "fingerprint": source_fingerprints[key],
+                        "aliases": sorted(aliases), "fingerprint": _fingerprint(sources[key], positive=decision["is_ncd"]),
                         **{field: decision[field] for field in ("is_ncd", "summary_zh", "reason")},
                     }
                 processed += 1
+                if key in refresh:
+                    old_key = refresh[key]
+                    previous_item = watch["outbox"][old_key]
+                    if not decision["is_ncd"]:
+                        del watch["outbox"][old_key]
+                    else:
+                        updated = _outbox_entry(record, decision, aliases, now, False)
+                        updated.update({name: previous_item[name] for name in ("created_at", "delivery_attempts")})
+                        watch["outbox"][old_key] = updated
+                        selected += 1
+                    continue
                 if decision["is_ncd"]:
+                    if smoke_paper_key is None and _already_queued(watch["outbox"], aliases):
+                        # Another copy of the same paper was queued earlier in this run.
+                        continue
                     selected += 1
                     outbox_key = f"smoke:{key}" if smoke_paper_key is not None else key
                     watch["outbox"][outbox_key] = _outbox_entry(record, decision, aliases, now, smoke_paper_key is not None)
@@ -358,37 +513,53 @@ def run_screening(
 def deliver_pending(
     watch_path: Path, token: str, now: datetime, *, sender=send_plan,
     state_path: Path | None = None, lookback_days: int = 30,
+    limit: int = DELIVERY_LIMIT_PER_RUN,
 ) -> DeliveryStats:
-    """Checkpoint each service-accepted message; retry all remaining next run."""
+    """Checkpoint each service-accepted message; later runs send the rest.
+
+    At most ``limit`` messages are attempted per run, oldest first.
+    """
+    if type(limit) is not int or limit < 1:
+        raise ValueError("NCD delivery limit must be a positive integer")
     if not token or not token.strip():
         raise ValueError("BARK_TOKEN is required")
     timestamp = _timestamp(now)
     watch = load_watch(watch_path)
-    if state_path is not None:
-        state_path = Path(state_path)
-        if not state_path.is_file():
-            raise ValueError("NCD delivery requires an existing collection state")
-        state = load_state(state_path)
-        recent_aliases = {
-            alias
-            for record in state.papers.values()
-            if is_recent_publication(record, now, lookback_days)
-            for alias in _aliases(record)
-        }
-        stale_keys = [
-            key for key, item in watch["outbox"].items()
-            if item["sent_at"] is None
-            and not key.startswith("smoke:")
-            and not recent_aliases.intersection(item["aliases"])
-        ]
-        if stale_keys:
-            for key in stale_keys:
-                del watch["outbox"][key]
-            _save_watch(watch_path, watch)
-            print(f"NCD stale unsent messages removed: {len(stale_keys)}")
-    accepted = failed = 0
+    state_path = Path(state_path) if state_path is not None else watch_path.with_name("state.json")
+    if not state_path.is_file():
+        raise ValueError("NCD delivery requires an existing collection state")
+    state = load_state(state_path)
+    recent = _recent_by_alias(state, now, lookback_days)
+    withheld = load_withheld_aliases(state_path.parent / "config/ai_publication.json")
+    stale_keys, held = [], set()
+    # Reserve one eligible queue entry per paper, even when older code had
+    # already queued two cross-year copies before this run started.
+    reserved = {key: item for key, item in watch["outbox"].items() if item["sent_at"] and not key.startswith("smoke:")}
+    for key, item in watch["outbox"].items():
+        if item["sent_at"] is not None or key.startswith("smoke:"):
+            continue
+        aliases = set(item["aliases"])
+        record = _queued_record(key, aliases, recent)
+        if (record is None or (aliases | _aliases(record)) & withheld or _already_queued(reserved, aliases)
+                or is_repository_artifact(record) or not is_ncd_candidate(record)):
+            stale_keys.append(key)
+            continue
+        review = _existing(watch["reviews"], aliases)
+        if not _current_approval(review, record):
+            held.add(key)
+        else:
+            reserved[key] = item
+    if stale_keys:
+        for key in stale_keys:
+            del watch["outbox"][key]
+        _save_watch(watch_path, watch)
+        print(f"NCD ineligible or duplicate unsent messages removed: {len(stale_keys)}")
+    accepted = failed = deferred = 0
     for key, item in watch["outbox"].items():
         if item["sent_at"] is not None:
+            continue
+        if key in held or accepted + failed >= limit:
+            deferred += 1
             continue
         message = NotificationMessage(item["title"], item["body"], item["url"])
         item["delivery_attempts"] += 1
@@ -406,7 +577,9 @@ def deliver_pending(
         else:
             failed += 1
         _save_watch(watch_path, watch)
-    return DeliveryStats(accepted, failed)
+    if deferred:
+        print(f"NCD messages deferred to the next run: {deferred}")
+    return DeliveryStats(accepted, failed, deferred)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -432,7 +605,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.watch, os.environ.get("BARK_TOKEN", ""), now,
                 state_path=args.state, lookback_days=config.collection.lookback_days,
             )
-            print(f"ncd_bark_accepted={stats.accepted} failed={stats.failed}")
+            print(f"ncd_bark_accepted={stats.accepted} failed={stats.failed} deferred={stats.deferred}")
             return int(stats.failed > 0)
         key = os.environ.get("DEEPSEEK_API_KEY")
         if not key:

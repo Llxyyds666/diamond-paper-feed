@@ -36,7 +36,7 @@ Diamond Paper Feed 是一个面向金刚石研究的高召回文献监测项目�
 所有适配器都转换为同一种 `PaperRecord`，后续筛选、去重和发布不依赖具体来源：
 
 1. `config/rss_sources.tsv` 保存经真实 GET 验证的官方 RSS/Atom 地址。
-2. OpenAlex、Crossref 和 arXiv 首次回溯 30 天，之后每轮从上次成功采集水位回看 30 天，覆盖延迟入库和月精度发表日期的论文。Crossref 同时使用 `from-index-date` 与 `from-pub-date`，两项都必须满足，避免历史论文仅因元数据近期更新而回流。论文保存的发表日期仍取原始元数据。OpenAlex 与 Crossref 使用数据库游标逐页抓取：每个来源每轮最多解析 2000 条；若仍有后页，`state.json` 会同时保存原始起始日期和不透明续页游标，不推进该来源水位，下一轮从该页继续。只有完整走完该日期范围后才清除续页并更新水位。
+2. OpenAlex、Crossref 和 arXiv 首次回溯 30 天，之后每轮从上次成功采集水位回看 30 天，覆盖延迟入库和月精度发表日期的论文。Crossref 同时使用 `from-index-date` 与 `from-pub-date`，两项都必须满足，避免历史论文仅因元数据近期更新而回流。OpenAlex 查询题名和摘要；有 `OPENALEX_API_KEY` 时使用数据库游标，无密钥时按编号翻页。Crossref 继续使用数据库游标。两者每来源每轮最多解析 2000 条；未读完就保存原始起始日期和续页位置，不推进该来源水位。切换 OpenAlex 分页模式时从原窗口起点重读，由已有去重规则吸收重复。
 3. 宽松规则产生高召回候选，DOI 优先去重；无 DOI 时按规范化题名和年份去重。旧摘要不会因重复采集而重新请求 AI，新补充的实质摘要仍按既有机制复核。
 4. 候选先写入 `state.json` 的 `pending_ai`，再由独立摘要任务按日限额消费。
 
@@ -114,7 +114,7 @@ python -m diamond_feed.summarize --config paper_feed_config.json --state state.j
 
 - `collection.lookback_days`：数据库首次回溯 30 天，后续每轮从上次成功采集水位重叠回看 30 天；续页始终保留原始起始日期。所有来源新入库、AI 待处理和 NCD 通知同时检查以当前 UTC 日期为基准的发表日期下限。
 - `collection.raw_feed_max_items`：原始 RSS 最多 2000 条。
-- OpenAlex 单页最多 200 条、Crossref 单页最多 1000 条；每来源每轮合计最多 2000 条，未完成范围由状态中的数据库游标续抓。
+- OpenAlex 单页最多 100 条、Crossref 单页最多 1000 条；每来源每轮合计最多 2000 条。若匿名 OpenAlex 窗口超过 10,000 条，会明确报告分页上限并保留进度，不会记成抓完。
 - `collection.http_timeout_seconds` / `http_attempts`：网络超时和有界重试。
 - `ai.base_url`：`https://api.deepseek.com`。
 - `ai.model`：`deepseek-v4-flash-vision-exp`。
@@ -126,11 +126,11 @@ python -m diamond_feed.summarize --config paper_feed_config.json --state state.j
 
 1. 在 GitHub 创建空的公开仓库 `Llxyyds666/diamond-paper-feed`，不要自动生成 README、License 或 `.gitignore`。
 2. 推送代码后打开仓库的 **Settings → Secrets and variables → Actions**。
-3. 分别选择 **New repository secret**，创建名为 `DEEPSEEK_API_KEY`、`SEMANTIC_SCHOLAR_API_KEY` 和 `BARK_TOKEN` 的 Repository Actions secrets；所有值只在 GitHub 页面内粘贴并保存。
+3. 分别选择 **New repository secret**，配置 `DEEPSEEK_API_KEY`、`SEMANTIC_SCHOLAR_API_KEY`、`BARK_TOKEN`；采集可另加 `OPENALEX_API_KEY`。
 4. `SEMANTIC_SCHOLAR_API_KEY` 用于补全缺失摘要；`BARK_TOKEN` 用于摘要成果成功发布后的两条 Bark 通知。
 5. 不要把 Secret 放进 Repository variables，也绝不要把它们的值粘贴到 tracked 文件、issue、日志、提交或聊天中。
 
-只有 `.github/workflows/summarize.yml` 读取这些 Secrets；采集工作流不接收 AI 或通知凭据。工作流使用 `${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}` 和 `${{ secrets.BARK_TOKEN }}` 这类 GitHub Secret 引用，不把字面值写入仓库。
+采集步骤只接收可选的 `OPENALEX_API_KEY`，通过认证头发送给 OpenAlex，不写进 URL、状态或失败报告。日报和 NCD 的 AI、摘要补全和通知步骤分别读取所需 Secret；采集步骤不接收这些凭据。
 
 ## Manual workflow runs
 
@@ -198,7 +198,9 @@ python -m diamond_feed.promote --report evaluations/34175877785/report.json --st
 
 该流程向 DeepSeek 提供完整原始摘要，缺失时先尝试已有的 Semantic Scholar/OpenAIRE 补全；仍缺摘要而题名明确属于 NCD 时，通知标明“仅据标题，缺少摘要”。中文与 NCD/UNCD 缩写也参与采集预筛。原有综合 RSS、三个器件方向 RSS、每日统计及每日最佳论文继续运行。
 
-每篇一条 Bark，包含标题、期刊、题录日期、中文摘要、NCD 入选依据和 DOI；点击通知进入 DOI 或论文网页。使用现有官方 Bark、金刚石图标和 `BARK_TOKEN` Secret。没有新增 NCD 时不额外发送空通知。
+每篇一条 Bark，包含标题、期刊、题录日期、中文摘要、NCD 入选依据和 DOI；点击通知进入 DOI 或论文网页。每轮最多尝试投递 10 条，其余保留待发；这个限制不减少筛选篇数，也不增加每日 API 请求总上限。没有新增 NCD 时不额外发送空通知。
+
+入选看实际研究的材料。一个示例：制备并表征 UNCD 神经电极的论文可以推；罗列多种电极材料、仅顺带提及 UNCD 的综述不推。薄膜厚度、种晶尺寸、期刊名和孤立的 `nanodiamond` 字样不能单独证明最终样品是 NCD。题名明确的 NCD 生长、热学和力学研究不用硬套三个器件方向。旧规则留下的待发条目须按当前题录重新获批；已发回执不重放。
 
 `ncd_watch.json` 保存部署时的历史基线、DeepSeek 判断、独立费用统计、待发消息和 Bark 服务接受回执，不含密钥。既有论文不集中补推；新发现的论文按稳定身份去重。判断失败的候选在下一轮重试，已排除的候选在标题或原始摘要补全后重新判断。NCD 筛选不设每日候选数/请求数上限，每个模型请求沿用瞬时错误重试。
 
@@ -210,6 +212,7 @@ python -m diamond_feed.promote --report evaluations/34175877785/report.json --st
 
 - 模型固定为 `deepseek-v4-flash-vision-exp`，Base URL 固定为 `https://api.deepseek.com`。
 - 正式日报每天最多选择 100 篇候选提交给 AI，按最旧待处理项优先。
+- 同一筛选批次的网络、JSON 和字段错误合计最多尝试 3 次，不是每层各 3 次。格式错误的批次可拆小继续筛；无法判定的单篇留在队列。不同子批次分别计数，`ai_usage.json` 记录实际请求和 token，不把尚未发送的候选算作当日已用。
 - 每批最多 10 篇，因此满额运行最多包含 10 个筛选批次；推荐和概览各是一个可选逻辑请求。
 - 不设置每日 DeepSeek 请求次数上限。每个逻辑请求只对瞬时错误最多尝试 3 次，永久 4xx 只尝试一次，所有实际尝试都计入 `ai_usage.json`。
 - 三个器件方向标签复用上述筛选请求，不增加请求次数；仅可能因输出标签而增加极少量 token。
@@ -236,7 +239,9 @@ python -m diamond_feed.promote --report evaluations/34175877785/report.json --st
 - 软失败：`timeout`、临时 `url_error`/`network_error`、HTTP 408/425/429/5xx 等瞬时网络问题，以及 `empty_feed`。这些来源保留在清单中，等待下轮恢复。
 - HTTP 403 可能是出版商反爬。没有经真实 GET 验证的官方替代时，期刊改由数据库覆盖。
 
-当全部来源失败时，采集以非零状态退出，不覆盖上一版 `filtered_feed.xml` 或 `state.json`。DeepSeek 认证、余额、限流、超时或 JSON 校验失败时，待处理论文不会丢失，最后一版有效的 `ai_summary_feed.xml`、`device_focus_feed.xml` 和 `ai_summary.html` 也不会被覆盖；部分成功只移除已成功处理的队列项。
+当全部来源失败时，采集工作流保持失败，不覆盖上一版 `filtered_feed.xml` 或 `state.json`。打开当次 GitHub Actions 运行，在 **Artifacts** 下载 `diamond-collection-failures-…` 即可查看本轮的 `diamond-fetch-failures.tsv`，保留 14 天。
+
+日报会校验完整及部分成功的输出。校验通过后才允许更新 RSS、网页和状态；如果校验失败，仅单独保存校验合格的 `ai_usage.json`，不发 Bark，工作流仍显示失败。运行的 `diamond-usage-…` 附件保留 14 天，便于核对当时的用量。无法判定的候选仍留在队列中。
 
 ## Adding sources
 

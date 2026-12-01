@@ -8,6 +8,8 @@ import pytest
 from diamond_feed import summarize
 from diamond_feed import evaluate
 from diamond_feed.evaluate import balance_change, read_balance, run_evaluation
+from diamond_feed.normalize import record_key
+from diamond_feed.state import FeedState, save_state
 
 
 def test_full_evaluation_preserves_production_queue_and_usage(
@@ -100,6 +102,52 @@ def test_failed_evaluation_keeps_diagnostics_and_usage(
     assert report["stats"]["failed"] is True
     assert report["stats"]["requests"] == 1
     assert json.loads((output / "ai_usage.json").read_text(encoding="utf-8"))[0]["requests"] == 1
+
+
+@pytest.mark.parametrize("bad_batch", ["surrogate", "foreign-key"])
+def test_evaluation_reports_only_reasons_from_validated_batches(
+    tmp_path, diamond_records, app_config, monkeypatch, bad_batch
+):
+    keys = [record_key(paper) for paper in diamond_records]
+    source = tmp_path / "source.json"
+    save_state(source, FeedState(dict(zip(keys, diamond_records)), keys))
+    source_before = source.read_bytes()
+    valid_reason = "Diamond refers to the geometry, not the material."
+    accepted = dict(key=keys[0], relevant=False, confidence=0.8, category="other-diamond",
+                    matched_topics=[], summary_zh="A geometric structure.", reason=valid_reason)
+    marker = "unvalidated-model-text"
+
+    def transport(self, url, headers, payload, timeout):
+        papers = json.loads(payload["messages"][-1]["content"])["papers"]
+        if [p["key"] for p in papers] == keys[:1]:
+            decisions = [accepted]
+        else:
+            # The second singleton even tries to overwrite the first paper's valid reason.
+            decisions = [accepted | {"reason": marker}, accepted | {"key": keys[1], "reason": marker}]
+            if bad_batch == "surrogate":
+                decisions[1]["reason"] += "\ud800"
+            else:
+                decisions.append(accepted | {"key": "doi:10.1000/foreign", "reason": marker})
+        return {"choices": [{"message": {"content": json.dumps({"decisions": decisions})}}],
+                "usage": {"prompt_tokens": 2, "completion_tokens": 1}}
+
+    monkeypatch.setattr(evaluate.DeepSeekClient, "_default_transport", transport)
+    report = run_evaluation(
+        app_config, source, evaluate.ObservedClient("fixture", app_config.ai),
+        datetime(2026, 9, 8, tzinfo=timezone.utc), output_dir=tmp_path / "evaluation",
+    )
+
+    assert [paper["ai_relevant"] for paper in report["papers"]] == [False, None]
+    assert [paper["reason"] for paper in report["papers"]] == [valid_reason, None]
+    assert marker.encode() not in json.dumps(report, ensure_ascii=False).encode("utf-8")
+    assert report["stats"]["processed"] == 1 and report["stats"]["selected"] == 0
+    assert report["stats"]["failed"] is False
+    assert report["stats"]["requests"] == len(report["calls"]) == 7
+    assert report["stats"]["total_tokens"] == 21
+    last_diagnostic = report["calls"][-1]["validation"]
+    assert last_diagnostic["code"] == ("decision_types" if bad_batch == "surrogate" else "foreign_key")
+    assert last_diagnostic["invalid_fields_at"] == ([1] if bad_batch == "surrogate" else [])
+    assert source.read_bytes() == source_before
 
 
 def test_balance_report_discloses_only_change_not_private_balances():

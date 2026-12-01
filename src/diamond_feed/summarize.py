@@ -14,7 +14,14 @@ import sys
 from typing import Protocol, Sequence
 from urllib.parse import urlsplit
 
-from diamond_feed.ai import CATEGORIES, DeepSeekClient, RequestCounter, screen_batch
+from diamond_feed.ai import (
+    CATEGORIES,
+    DeepSeekClient,
+    RequestCounter,
+    is_invalid_model_response,
+    is_model_text,
+    screen_batch,
+)
 from diamond_feed.atomic import (
     StagedFile,
     commit_staged,
@@ -254,7 +261,7 @@ class _SafeFragmentParser(HTMLParser):
 
 
 def _safe_fragment(raw: object) -> str | None:
-    if type(raw) is not dict or set(raw) != {"html"} or type(raw["html"]) is not str:
+    if type(raw) is not dict or set(raw) != {"html"} or not is_model_text(raw["html"]):
         return None
     parser = _SafeFragmentParser()
     try:
@@ -501,6 +508,77 @@ def _pending_groups_and_candidates(
     return pending_groups, keys
 
 
+@dataclass(frozen=True, slots=True)
+class _ScreeningOutcome:
+    decisions: list[AiDecision]
+    attempted_keys: set[str]
+    deferred_keys: list[str]
+    stopped: bool
+
+
+def _screen_candidate_groups(
+    candidate_keys: list[str],
+    pending_groups: dict[str, tuple[PaperRecord, list[str]]],
+    client: JsonClient,
+    config: AppConfig,
+    counter: RequestCounter,
+) -> _ScreeningOutcome:
+    """Split schema-invalid batches; never accept a partial model response.
+
+    A single paper that stays invalid is deferred to the next run so one bad
+    answer cannot block the whole daily digest. Authentication, HTTP and
+    transport failures stop the run, as does a multi-paper batch in which no
+    paper could be screened, because that points to a systemic model fault.
+    """
+    decisions: list[AiDecision] = []
+    attempted_keys: set[str] = set()
+    deferred_keys: list[str] = []
+
+    def screen(keys: list[str]) -> bool:
+        before = counter.used
+        failure: Exception | None = None
+        try:
+            batch = screen_batch(
+                [pending_groups[key][0] for key in keys], client, config.ai, counter
+            )
+        except (RuntimeError, ValueError) as error:
+            failure = error
+        finally:
+            # Charge only candidate groups that were actually submitted.
+            if counter.used > before:
+                attempted_keys.update(keys)
+        if failure is None:
+            by_key = {decision.key: decision for decision in batch}
+            decisions.extend(by_key[key] for key in keys)
+            return True
+        if not is_invalid_model_response(failure):
+            print(f"AI screening failed safely batch_size={len(keys)}: {failure}", file=sys.stderr)
+            return False
+        if len(keys) == 1:
+            print(
+                f"AI screening deferred batch_size=1: {failure}; kept pending for the next run",
+                file=sys.stderr,
+            )
+            deferred_keys.extend(keys)
+            return True
+        print(f"AI screening split batch_size={len(keys)}: {failure}", file=sys.stderr)
+        middle = len(keys) // 2
+        return screen(keys[:middle]) and screen(keys[middle:])
+
+    stopped = False
+    for offset in range(0, len(candidate_keys), config.ai.batch_size):
+        keys = candidate_keys[offset : offset + config.ai.batch_size]
+        decided_before = len(decisions)
+        if not screen(keys):
+            stopped = True
+            break
+        if len(keys) > 1 and len(decisions) == decided_before:
+            print("AI screening stopped: no paper in the batch could be screened", file=sys.stderr)
+            stopped = True
+            break
+    return _ScreeningOutcome(decisions, attempted_keys, deferred_keys, stopped)
+
+
 def run_summary(
     config: AppConfig,
     state_path: Path,
@@ -612,28 +690,15 @@ def run_summary(
 
     counter = RequestCounter()
     token_before = _client_token_totals(client)
-    decisions: list[AiDecision] = []
-    screening_failed = False
-    for offset in range(0, len(candidate_keys), config.ai.batch_size):
-        keys = candidate_keys[offset : offset + config.ai.batch_size]
-        try:
-            batch = screen_batch(
-                [pending_groups[key][0] for key in keys],
-                client,
-                config.ai,
-                counter,
-            )
-        except (RuntimeError, ValueError) as error:
-            print(f"AI screening failed safely: {error}", file=sys.stderr)
-            screening_failed = True
-            break
-        by_key = {decision.key: decision for decision in batch}
-        decisions.extend(by_key[key] for key in keys)
+    outcome = _screen_candidate_groups(
+        candidate_keys, pending_groups, client, config, counter
+    )
+    decisions = outcome.decisions
 
     token_after_screening = _client_token_totals(client)
     if not decisions:
         stats = _summary_stats(
-            candidates=len(candidate_keys),
+            candidates=len(outcome.attempted_keys),
             processed=0,
             selected=0,
             requests=counter.used,
@@ -665,7 +730,8 @@ def run_summary(
         group_state = FeedState(papers={key: state.papers[key] for key in member_keys})
         selected.extend(cumulative_records(group_state, withheld_aliases))
 
-    screening_complete = not screening_failed and len(decisions) == len(candidate_keys)
+    # Deferred single papers stay pending without suppressing the daily digest.
+    screening_complete = not outcome.stopped
     focus_pool = [
         record for record in selected if set(record.categories).intersection(FOCUS_LABELS)
     ]
@@ -702,12 +768,12 @@ def run_summary(
 
     token_after = _client_token_totals(client)
     stats = _summary_stats(
-        candidates=len(candidate_keys),
+        candidates=len(outcome.attempted_keys),
         processed=len(decisions),
         selected=len(selected),
         requests=counter.used,
         remaining=len(state.pending_ai),
-        failed=screening_failed or len(decisions) < len(candidate_keys),
+        failed=outcome.stopped,
         token_before=token_before,
         token_after=token_after,
     )
@@ -801,7 +867,7 @@ def main(argv: list[str] | None = None, *, now: datetime | None = None) -> int:
         notification_plan_path=args.notification_plan,
     )
     print(
-        f"processed={stats.processed} selected={stats.selected} "
+        f"candidates={stats.candidates} processed={stats.processed} selected={stats.selected} "
         f"requests={stats.requests} remaining={stats.remaining}"
     )
     return 0 if not stats.failed else 1

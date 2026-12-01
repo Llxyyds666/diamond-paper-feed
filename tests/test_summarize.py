@@ -371,9 +371,10 @@ def test_failed_attempt_is_persisted_and_reduces_same_day_candidate_allowance(
         datetime(2026, 9, 7, tzinfo=timezone.utc),
         output_dir=tmp_path,
     )
+    # Only the submitted first batch is charged against today's allowance.
     assert (first.failed, first.candidates, first.requests, first.processed) == (
         True,
-        100,
+        10,
         1,
         0,
     )
@@ -391,9 +392,9 @@ def test_failed_attempt_is_persisted_and_reduces_same_day_candidate_allowance(
     )
 
     usage = json.loads((tmp_path / "ai_usage.json").read_text(encoding="utf-8"))[-1]
-    assert (second.candidates, second.requests) == (0, 0)
-    assert second_client.payloads == []
-    assert (usage["candidates"], usage["requests"]) == (100, 1)
+    assert (second.candidates, second.processed, second.requests, second.failed) == (90, 90, 10, False)
+    assert sum("papers" in payload for payload in second_client.payloads) == 9
+    assert (usage["candidates"], usage["requests"]) == (100, 11)
 
 
 def test_next_utc_day_restores_candidate_limit(
@@ -498,7 +499,7 @@ def test_ai_failure_preserves_previous_outputs_and_queue(
     for name, contents in previous.items():
         assert (tmp_path / name).read_text(encoding="utf-8") == contents
     usage = json.loads((tmp_path / "ai_usage.json").read_text(encoding="utf-8"))
-    assert (usage[0]["candidates"], usage[0]["requests"]) == (100, 1)
+    assert (usage[0]["candidates"], usage[0]["requests"]) == (10, 1)
     assert configured_state_with_100_pending.read_text(encoding="utf-8") == before
     assert not list(tmp_path.glob("*.tmp"))
 
@@ -552,7 +553,7 @@ def test_later_batch_failure_publishes_successful_batch_and_leaves_rest_queued(
         app_config, configured_state_with_100_pending, client, NOW, output_dir=tmp_path
     )
 
-    assert stats.candidates == 100
+    assert stats.candidates == 20
     assert stats.processed == 10
     assert stats.selected == 10
     assert stats.requests == 2
@@ -642,7 +643,9 @@ def test_invalid_whole_batch_applies_no_partial_decisions(
         app_config, configured_state_with_100_pending, InvalidBatch(), NOW, output_dir=tmp_path
     )
 
-    assert (stats.processed, stats.requests, stats.failed) == (0, 3, True)
+    # The first batch is split down to single papers (19 nodes, three attempts
+    # each); no paper validates, so the run stops instead of trying 90 more.
+    assert (stats.candidates, stats.processed, stats.requests, stats.failed) == (10, 0, 57, True)
     assert configured_state_with_100_pending.read_text(encoding="utf-8") == before
     assert not (tmp_path / "ai_summary_feed.xml").exists()
 
@@ -770,16 +773,18 @@ def test_digest_request_contains_only_selected_metadata_and_chinese_summaries(
     assert "abstract" not in json.dumps(client.payloads[1], ensure_ascii=False)
 
 
+@pytest.mark.parametrize("digest_html", [
+    '<section onclick="steal()"><script>alert(1)</script></section>',
+    "<section><p>概览\udfff</p></section>",
+], ids=["unsafe-markup", "unpaired-surrogate"])
 def test_invalid_digest_html_falls_back_without_losing_valid_summary_or_allowing_injection(
-    tmp_path, diamond_records, app_config
+    tmp_path, diamond_records, app_config, digest_html
 ):
     record = diamond_records[0]
     record.title = '<script>alert("metadata")</script>'
     state_path = tmp_path / "state.json"
     _save_records(state_path, [record])
-    client = RecordingClient(
-        digest={"html": '<section onclick="steal()"><script>alert(1)</script></section>'}
-    )
+    client = RecordingClient(digest={"html": digest_html})
 
     stats = run_summary(app_config, state_path, client, NOW, output_dir=tmp_path)
     html = (tmp_path / "ai_summary.html").read_text(encoding="utf-8")
@@ -872,13 +877,18 @@ def test_broad_only_selection_writes_empty_focus_plan_without_recommendation(
     assert load_notification_plan(plan_path).messages[1].body == "今日无器件方向推荐"
 
 
+@pytest.mark.parametrize("bad_reason", [False, True], ids=["foreign-key", "unpaired-surrogate"])
 def test_invalid_recommendation_writes_failure_plan_without_rolling_back_feeds(
-    tmp_path, diamond_records, app_config, capsys
+    tmp_path, diamond_records, app_config, capsys, bad_reason
 ):
     state_path = tmp_path / "state.json"
     _save_records(state_path, diamond_records[:1])
     secret = "must-not-appear"
-    client = NotificationClient(recommendation={"key": secret, "reason": "理由。"})
+    recommendation = (
+        {"key": record_key(diamond_records[0]), "reason": "理由" + secret + "\ud800"}
+        if bad_reason else {"key": secret, "reason": "理由。"}
+    )
+    client = NotificationClient(recommendation=recommendation)
     plan_path = tmp_path / "notification.json"
 
     stats = run_summary(

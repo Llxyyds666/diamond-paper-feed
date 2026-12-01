@@ -14,7 +14,9 @@ from time import monotonic
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from diamond_feed.ai import CATEGORIES, DECISION_FIELDS, DeepSeekClient
+from diamond_feed.ai import (
+    DeepSeekClient, InvalidModelResponse, _validated_decision, _validated_screening_response,
+)
 from diamond_feed.config import load_config
 from diamond_feed.models import PaperRecord
 from diamond_feed.normalize import group_records, record_key
@@ -33,7 +35,7 @@ EVALUATION_CANDIDATE_LIMIT = 40
 class ObservedClient(DeepSeekClient):
     def __init__(self, key, config):
         self.calls = []
-        self.decisions = {}
+        self.validated_reasons = {}
         self.phase = "screening"
         super().__init__(key, config, transport=self._observed_transport)
 
@@ -70,30 +72,29 @@ class ObservedClient(DeepSeekClient):
         result = super().complete_json(messages, max_tokens, budget)
         if self.phase == "screening":
             decisions = result.get("decisions") if isinstance(result, dict) else result
+            expected = [paper["key"] for paper in request["papers"]]
             diagnostic = {"response_type": type(result).__name__}
             if isinstance(decisions, list):
-                self.decisions.update({d["key"]: d for d in decisions
-                                       if isinstance(d, dict) and type(d.get("key")) is str})
-                expected = {p["key"] for p in request["papers"]}
                 returned = [d.get("key") for d in decisions if isinstance(d, dict)]
                 diagnostic["decision_count"] = len(decisions)
                 diagnostic["keys_match"] = (
                     all(type(k) is str for k in returned)
                     and len(set(returned)) == len(returned)
-                    and set(returned) == expected
+                    and set(returned) == set(expected)
                 )
-                diagnostic["invalid_fields_at"] = [
-                    i for i, d in enumerate(decisions)
-                    if not isinstance(d, dict) or set(d) != DECISION_FIELDS
-                    or type(d.get("relevant")) is not bool
-                    or type(d.get("category")) is not str or d["category"] not in CATEGORIES
-                    or type(d.get("confidence")) not in (int, float)
-                    or not 0 <= d["confidence"] <= 1
-                    or type(d.get("matched_topics")) is not list
-                    or not all(type(t) is str for t in d["matched_topics"])
-                    or type(d.get("summary_zh")) is not str
-                    or type(d.get("reason")) is not str
-                ]
+                diagnostic["invalid_fields_at"] = []
+            try:
+                validated = _validated_screening_response(result, expected)
+            except InvalidModelResponse as error:
+                diagnostic["code"] = error.code
+                if isinstance(decisions, list):
+                    for index, decision in enumerate(decisions):
+                        try:
+                            _validated_decision(decision)
+                        except InvalidModelResponse:
+                            diagnostic["invalid_fields_at"].append(index)
+            else:
+                self.validated_reasons.update((d.key, d.reason) for d in validated)
             self.calls[-1]["validation"] = diagnostic
             print(json.dumps(diagnostic), flush=True)
         return result
@@ -202,7 +203,8 @@ def run_evaluation(config, state_path, client, now, *, output_dir, baseline_path
          "input_abstract": p.abstract[:config.ai.max_abstract_chars],
          "ai_relevant": p.ai_relevant, "ai_confidence": p.ai_confidence,
          "categories": p.categories, "summary_zh": p.summary_zh,
-         "reason": getattr(client, "decisions", {}).get(canonical[key], {}).get("reason"),
+         "reason": (getattr(client, "validated_reasons", {}).get(canonical[key])
+                    if key not in result.pending_ai else None),
          "baseline_relevant": next((item["ai_relevant"] for item in baseline["papers"]
                                     if item["key"] == key), None) if baseline else None}
         for key in keys for p in [result.papers[key]]

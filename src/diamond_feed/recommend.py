@@ -5,7 +5,7 @@ import json
 import re
 from typing import Protocol, Sequence
 
-from diamond_feed.ai import RequestCounter
+from diamond_feed.ai import RequestCounter, is_model_text
 from diamond_feed.config import AiConfig
 from diamond_feed.focus import FOCUS_LABELS
 from diamond_feed.models import PaperRecord
@@ -94,7 +94,7 @@ def recommend_one(
     if (
         type(key) is not str
         or key not in allowed
-        or type(reason) is not str
+        or not is_model_text(reason)
         or not reason.strip()
         or len(reason.strip()) > 60
         or _CJK.search(reason) is None

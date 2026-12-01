@@ -12,7 +12,7 @@ from typing import Callable, Iterable
 from diamond_feed.atomic import CommitResult, atomic_write_text, commit_staged, discard_staged, raise_with_cleanup, stage_text, validate_output_layout
 from diamond_feed.config import load_config
 from diamond_feed.filtering import QueryRules, load_rules, matches_rules
-from diamond_feed.http import FetchError, fetch_bytes
+from diamond_feed.http import FetchError, fetch_bytes, openalex_key_configured
 from diamond_feed.models import PaperRecord, SourceFailure
 from diamond_feed.normalize import group_records, merge_records, record_key
 from diamond_feed.publication import is_repository_artifact
@@ -146,6 +146,16 @@ def _collect_scholarly(
     limit = min(rows, 2000)
     original_from_date = continuation.from_date if continuation is not None else from_date
     cursor = continuation.cursor if continuation is not None else "*"
+    keyed = name == "openalex" and openalex_key_configured()
+    prefix = openalex.checkpoint_prefix(query, keyed) if name == "openalex" else ""
+    if name == "openalex":
+        if prefix and cursor.startswith(prefix):
+            cursor = cursor[len(prefix):]
+        elif prefix or not openalex.is_page_token(cursor):
+            # Legacy full-text cursors and other mode/query checkpoints are not interchangeable.
+            cursor = "*"
+        if not keyed and not openalex.is_page_token(cursor):
+            cursor = "*"
     records: list[PaperRecord] = []
     examined_items = 0
     pages_fetched = 0
@@ -162,33 +172,47 @@ def _collect_scholarly(
         except Exception as error:
             return ScholarlyHarvest(name, [], _failure(url, error), None, False, 0)
 
-    page_limit = {"openalex": 200, "crossref": 1000}[name]
+    def checkpoint() -> SourceContinuation:
+        return SourceContinuation(original_from_date, prefix + cursor)
+
+    def window_exhausted() -> ScholarlyHarvest:
+        failure = SourceFailure(
+            datetime.now(timezone.utc), "paging_limit", openalex.WORKS_URL,
+            "More than 10,000 matches; configure OPENALEX_API_KEY to finish this window.",
+        )
+        return ScholarlyHarvest(name, records, failure, checkpoint(), False, pages_fetched)
+
+    if name == "openalex" and not keyed and cursor != "*" and int(cursor) >= openalex.PAGING_WINDOW:
+        return window_exhausted()
+    page_limit = {"openalex": openalex.MAX_PAGE_SIZE, "crossref": 1000}[name]
     while len(records) < limit and examined_items < limit:
         requested_rows = min(limit - examined_items, page_limit)
-        url = module.build_url(query, original_from_date, requested_rows, cursor)
+        url = (openalex.build_url(query, original_from_date, requested_rows, cursor, keyed=keyed)
+               if name == "openalex" else module.build_url(query, original_from_date, requested_rows, cursor))
         try:
             result = fetcher(url)
             status = getattr(result, "status")
             if not 200 <= status < 300:
-                failure = SourceFailure(datetime.now(timezone.utc), f"http_{status}", url, f"HTTP {status}")
-                return ScholarlyHarvest(
-                    name,
-                    records,
-                    failure,
-                    SourceContinuation(original_from_date, cursor),
-                    False,
-                    pages_fetched,
-                )
-            page = module.parse_page(getattr(result, "body"))
+                raise FetchError(status=status, category=f"http_{status}", detail=f"HTTP {status}")
+            body = getattr(result, "body")
+            page = (openalex.parse_page(body, keyed=keyed, request_url=url)
+                    if name == "openalex" else module.parse_page(body))
         except Exception as error:
-            return ScholarlyHarvest(
-                name,
-                records,
-                _failure(url, error),
-                SourceContinuation(original_from_date, cursor),
-                False,
-                pages_fetched,
-            )
+            if name != "openalex":
+                failure = _failure(url, error)
+            else:
+                # Never persist arbitrary transport exception text, provider payloads or cursor URLs.
+                if isinstance(error, FetchError):
+                    category = error.category
+                    detail = f"HTTP {error.status}" if error.status else category
+                    if error.status in {401, 403}:
+                        action = "check the configured" if keyed else "configure"
+                        detail = f"{detail}; {action} OPENALEX_API_KEY."
+                else:
+                    category = "parse_error" if isinstance(error, ValueError) else "network_error"
+                    detail = "Invalid OpenAlex response." if category == "parse_error" else "OpenAlex request failed."
+                failure = SourceFailure(datetime.now(timezone.utc), category, openalex.WORKS_URL, detail)
+            return ScholarlyHarvest(name, records, failure, checkpoint(), False, pages_fetched)
 
         pages_fetched += 1
         examined_items += page.item_count
@@ -199,24 +223,26 @@ def _collect_scholarly(
             failure = SourceFailure(
                 datetime.now(timezone.utc),
                 "parse_error",
-                url,
+                openalex.WORKS_URL if name == "openalex" else url,
                 "pagination cursor did not advance",
             )
             return ScholarlyHarvest(
                 name,
                 records,
                 failure,
-                SourceContinuation(original_from_date, cursor),
+                checkpoint(),
                 False,
                 pages_fetched,
             )
         cursor = page.next_cursor
+        if name == "openalex" and not keyed and int(cursor) >= openalex.PAGING_WINDOW:
+            return window_exhausted()
 
     return ScholarlyHarvest(
         name,
         records,
         None,
-        SourceContinuation(original_from_date, cursor),
+        checkpoint(),
         False,
         pages_fetched,
     )
@@ -275,11 +301,16 @@ def main(argv: list[str] | None = None, *, now: Callable[[], datetime] | None = 
         from_date = continuation.from_date if continuation is not None else _watermark_date(
             state, name, current_time, config.collection.lookback_days
         )
+        source_fetcher = fetcher
+        if name == "openalex" and openalex_key_configured():
+            source_fetcher = lambda url: fetch_bytes(
+                url, config.collection.http_timeout_seconds, config.collection.http_attempts, openalex_auth=True
+            )
         harvest = _collect_scholarly(
             name,
             query,
             from_date,
-            fetcher,
+            source_fetcher,
             config.collection.raw_feed_max_items,
             continuation,
         )

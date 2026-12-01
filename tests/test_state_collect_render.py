@@ -549,25 +549,24 @@ def test_openalex_collection_paginates_to_aggregate_cap_and_returns_next_cursor(
     from diamond_feed.collect import _collect_scholarly
     from diamond_feed.http import HttpResult
 
-    requested: list[tuple[str, int]] = []
+    requested: list[tuple[int, int]] = []
 
     def fetcher(url):
         query = parse_qs(urlparse(url).query)
-        cursor = query["cursor"][0]
+        page = int(query["page"][0])
         page_size = int(query["per-page"][0])
-        requested.append((cursor, page_size))
-        page_index = 0 if cursor == "*" else int(cursor.removeprefix("oa-"))
+        requested.append((page, page_size))
         items = [
             {
-                "id": f"https://openalex.org/W{page_index * page_size + offset}",
+                "id": f"https://openalex.org/W{(page - 1) * page_size + offset}",
                 "type": "article",
-                "title": f"Diamond material {page_index * page_size + offset}",
+                "title": f"Diamond material {(page - 1) * page_size + offset}",
                 "publication_date": "2026-09-01",
             }
             for offset in range(page_size)
         ]
         body = json.dumps(
-            {"meta": {"count": 2500, "next_cursor": f"oa-{page_index + 1}"}, "results": items}
+            {"meta": {"count": 2500, "page": page, "per_page": page_size}, "results": items}
         ).encode()
         return HttpResult(body, 200, url)
 
@@ -578,36 +577,34 @@ def test_openalex_collection_paginates_to_aggregate_cap_and_returns_next_cursor(
     assert len(result.records) == 2000
     assert result.complete is False
     assert result.failure is None
-    assert result.continuation.cursor == "oa-10"
+    assert result.continuation.cursor == "2000"
     assert result.continuation.from_date.isoformat() == "2026-08-01"
-    assert requested == [("*", 200)] + [(f"oa-{index}", 200) for index in range(1, 10)]
+    assert requested == [(index, 100) for index in range(1, 21)]
 
 
 def test_openalex_collection_bounds_filtered_nonpapers_by_raw_item_count():
     from diamond_feed.collect import _collect_scholarly
     from diamond_feed.http import HttpResult
 
-    requested: list[str] = []
+    requested: list[int] = []
 
     def fetcher(url):
-        query = parse_qs(urlparse(url).query)
-        cursor = query["cursor"][0]
-        requested.append(cursor)
-        if len(requested) > 2:
+        page = int(parse_qs(urlparse(url).query)["page"][0])
+        requested.append(page)
+        if len(requested) > 4:
             raise AssertionError("filtered pages exceeded the raw item limit")
-        page_index = 0 if cursor == "*" else int(cursor.removeprefix("oa-"))
         items = [
             {
-                "id": f"https://openalex.org/D{page_index * 200 + offset}",
+                "id": f"https://openalex.org/D{(page - 1) * 100 + offset}",
                 "type": "dataset",
-                "title": f"Diamond dataset {page_index * 200 + offset}",
+                "title": f"Diamond dataset {(page - 1) * 200 + offset}",
                 "publication_date": "2026-09-01",
             }
-            for offset in range(200)
+            for offset in range(100)
         ]
         body = json.dumps(
             {
-                "meta": {"count": 5000, "next_cursor": f"oa-{page_index + 1}"},
+                "meta": {"count": 5000, "page": page, "per_page": 100},
                 "results": items,
             }
         ).encode()
@@ -619,8 +616,8 @@ def test_openalex_collection_bounds_filtered_nonpapers_by_raw_item_count():
 
     assert result.records == []
     assert result.complete is False
-    assert result.continuation.cursor == "oa-2"
-    assert requested == ["*", "oa-1"]
+    assert result.continuation.cursor == "400"
+    assert requested == [1, 2, 3, 4]
 
 
 def test_crossref_collection_paginates_with_1000_row_pages_until_completion():
@@ -665,23 +662,24 @@ def test_later_page_failure_keeps_records_and_retries_failed_cursor():
     from diamond_feed.collect import _collect_scholarly
     from diamond_feed.http import HttpResult
 
-    requested: list[str] = []
+    requested: list[int] = []
 
     def fetcher(url):
-        cursor = parse_qs(urlparse(url).query)["cursor"][0]
-        requested.append(cursor)
-        if cursor == "retry-this-page":
+        page = int(parse_qs(urlparse(url).query)["page"][0])
+        requested.append(page)
+        if page == 2:
             return HttpResult(b"failure", 503, url)
         body = json.dumps(
             {
-                "meta": {"count": 3, "next_cursor": "retry-this-page"},
+                "meta": {"count": 300, "page": 1, "per_page": 100},
                 "results": [
-                        {
-                            "id": "https://openalex.org/W-first",
-                            "type": "article",
-                            "title": "Diamond material first page",
+                    {
+                        "id": f"https://openalex.org/W-first-{offset}",
+                        "type": "article",
+                        "title": f"Diamond material first page {offset}",
                         "publication_date": "2026-09-01",
                     }
+                    for offset in range(100)
                 ],
             }
         ).encode()
@@ -691,12 +689,167 @@ def test_later_page_failure_keeps_records_and_retries_failed_cursor():
         "openalex", "diamond", datetime(2026, 8, 1).date(), fetcher, 2000
     )
 
-    assert [record.source_ids for record in result.records] == [["https://openalex.org/W-first"]]
+    assert len(result.records) == 100
     assert result.complete is False
     assert result.failure.category == "http_503"
-    assert result.continuation.cursor == "retry-this-page"
+    assert result.continuation.cursor == "100"
     assert result.pages_fetched == 1
-    assert requested == ["*", "retry-this-page"]
+    assert requested == [1, 2]
+
+
+def test_legacy_openalex_cursor_restarts_changed_query_at_original_date(tmp_path, monkeypatch):
+    from diamond_feed import collect
+    from diamond_feed.http import HttpResult
+    from diamond_feed.state import FeedState, SourceContinuation, load_state, save_state
+
+    paths = _collection_paths(tmp_path)
+    monkeypatch.setenv("OPENALEX_API_KEY", "")
+    _, sources, _, state_path, _, _ = paths
+    sources.write_text("name\tcategory\turl\n", encoding="utf-8")
+    state = FeedState.empty()
+    state.source_continuations["openalex"] = SourceContinuation(
+        datetime(2026, 10, 16).date(), "Ils1NC4zOTA3NTUsIDE3OTM1Nzc2MDAwMDAsICdodHRwczovL29wZW5hbGV4Lm9yZy9XNzE2NTM5MDk0MiddIg=="
+    )
+    save_state(state_path, state)
+    openalex_queries = []
+
+    def fetcher(url, *args):
+        parsed = urlparse(url)
+        if parsed.netloc == "api.openalex.org":
+            query = parse_qs(parsed.query)
+            openalex_queries.append((query["filter"][0], query["page"][0]))
+            items = [{
+                "id": "https://openalex.org/W1",
+                "type": "article",
+                "title": "Nanocrystalline diamond film growth",
+                "publication_date": "2026-11-20",
+                "doi": "https://doi.org/10.1000/openalex-restart",
+            }]
+            body = json.dumps({"meta": {"count": 1, "page": 1, "per_page": 200}, "results": items}).encode()
+        elif parsed.netloc == "api.crossref.org":
+            body = b'{"message": {"total-results": 0, "items": []}}'
+        else:
+            body = b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>'
+        return HttpResult(body, 200, url)
+
+    monkeypatch.setattr(collect, "fetch_bytes", fetcher)
+    now = datetime(2026, 12, 1, 3, tzinfo=timezone.utc)
+    assert collect.main(_collection_args(paths), now=lambda: now) == 0
+
+    loaded = load_state(state_path)
+    assert openalex_queries == [("from_publication_date:2026-10-16,title_and_abstract.search:diamond", "1")]
+    assert "openalex" not in loaded.source_continuations
+    assert loaded.source_watermarks["openalex"] == now.isoformat()
+    assert "doi:10.1000/openalex-restart" in loaded.papers
+
+
+def test_openalex_keyed_cursor_roundtrip_auth_failure_and_anonymous_transition(tmp_path, monkeypatch):
+    from diamond_feed import collect
+    from diamond_feed.http import FetchError, HttpResult
+    from diamond_feed.state import FeedState, SourceContinuation, load_state, save_state
+
+    paths = _collection_paths(tmp_path)
+    config, sources, _, state_path, feed, failures = paths
+    settings = json.loads(config.read_text(encoding="utf-8"))
+    settings["collection"]["raw_feed_max_items"] = 1
+    config.write_text(json.dumps(settings), encoding="utf-8")
+    sources.write_text("name\tcategory\turl\nA\tjournal\thttps://rss.example/feed\n", encoding="utf-8")
+    state = FeedState.empty()
+    floor = datetime(2026, 10, 16).date()
+    state.source_continuations["openalex"] = SourceContinuation(floor, "old-fulltext-cursor")
+    save_state(state_path, state)
+    sentinel = "offline-key-with-private-value"
+    monkeypatch.setenv("OPENALEX_API_KEY", sentinel)
+    requests = []
+    stage = 1
+
+    def fetcher(url, *args, openalex_auth=False):
+        host = urlparse(url).netloc
+        if host != "api.openalex.org":
+            assert not openalex_auth
+            body = (b'{"message":{"items":[]}}' if host == "api.crossref.org"
+                    else b'<feed xmlns="http://www.w3.org/2005/Atom"/>')
+            return HttpResult(body, 200, url)
+        params = parse_qs(urlparse(url).query)
+        requests.append((openalex_auth, params))
+        if stage != 3:
+            if stage == 2:
+                raise FetchError(status=401, category="http_401", detail=f"Bearer {sentinel} rejected")
+            meta = {"count": 2, "per_page": 1, "page": None, "next_cursor": "opaque/+?"}
+            items = [{"type": "article", "title": "Diamond film growth", "publication_date": "2026-11-22",
+                      "id": "https://openalex.org/W-keyed"}]
+        else:
+            meta = {"count": 0, "per_page": 1, "page": 1}
+            items = []
+        return HttpResult(json.dumps({"meta": meta, "results": items}).encode(), 200, url)
+
+    monkeypatch.setattr(collect, "fetch_bytes", fetcher)
+    now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    for stage in (1, 2, 3):
+        if stage == 3:
+            monkeypatch.setenv("OPENALEX_API_KEY", "")
+        assert collect.main(_collection_args(paths), now=lambda: now) == 0
+        loaded = load_state(state_path)
+        assert sentinel not in "".join(path.read_text(encoding="utf-8") for path in (state_path, feed, failures))
+        if stage <= 2:
+            assert loaded.source_continuations["openalex"].from_date == floor
+            assert "openalex" not in loaded.source_watermarks
+        else:
+            assert "openalex" not in loaded.source_continuations
+            assert loaded.source_watermarks["openalex"] == now.isoformat()
+        if stage == 2:
+            assert "OPENALEX_API_KEY" in failures.read_text(encoding="utf-8")
+    assert [(auth, params.get("cursor"), params.get("page")) for auth, params in requests] == [
+        (True, ["*"], None), (True, ["opaque/+?"], None), (False, None, ["1"])
+    ]
+    assert all(params["filter"] == ["from_publication_date:2026-10-16,title_and_abstract.search:diamond"]
+               for _, params in requests)
+
+
+def test_openalex_adding_key_migrates_basic_offset_and_never_skips_original_window(monkeypatch):
+    from diamond_feed.collect import _collect_scholarly
+    from diamond_feed.http import HttpResult
+    from diamond_feed.state import SourceContinuation
+
+    monkeypatch.setenv("OPENALEX_API_KEY", "offline-only")
+    saved = SourceContinuation(datetime(2026, 10, 16).date(), "10000")
+    requests = []
+
+    def fetcher(url):
+        requests.append(parse_qs(urlparse(url).query))
+        return HttpResult(b'{"meta":{"count":0,"next_cursor":null},"results":[]}', 200, url)
+
+    result = _collect_scholarly("openalex", "diamond", datetime(2026, 11, 24).date(), fetcher, 100, saved)
+    assert result.complete and not result.failure
+    assert requests[0]["cursor"] == ["*"] and "page" not in requests[0]
+    assert requests[0]["filter"][0].startswith("from_publication_date:2026-10-16,")
+
+
+def test_anonymous_openalex_page_limit_keeps_last_records_and_never_advances_watermark(monkeypatch):
+    from diamond_feed.collect import _collect_scholarly
+    from diamond_feed.http import HttpResult
+    from diamond_feed.state import SourceContinuation
+
+    monkeypatch.setenv("OPENALEX_API_KEY", "")
+    floor = datetime(2026, 10, 16).date()
+    saved = SourceContinuation(floor, "9999")
+    requests = []
+
+    def fetcher(url):
+        requests.append(parse_qs(urlparse(url).query))
+        item = {"id": "https://openalex.org/W-final", "publication_date": "2026-11-16",
+                "type": "article", "title": "Diamond film"}
+        return HttpResult(json.dumps({"meta": {"count": 12000, "page": 10000, "per_page": 1},
+                                      "results": [item]}).encode(), 200, url)
+
+    last = _collect_scholarly("openalex", "diamond", floor, fetcher, 100, saved)
+    assert not last.complete and last.pages_fetched == 1 and len(last.records) == 1
+    assert last.continuation == SourceContinuation(floor, "10000")
+    assert last.failure and "OPENALEX_API_KEY" in last.failure.detail
+    blocked = _collect_scholarly("openalex", "diamond", floor, fetcher, 100, last.continuation)
+    assert not blocked.complete and blocked.pages_fetched == 0 and blocked.failure
+    assert blocked.continuation == last.continuation
+    assert len(requests) == 1 and requests[0]["page"] == ["10000"]
 
 
 def test_collection_persists_partial_page_then_resumes_and_only_watermarks_on_completion(
@@ -715,7 +868,7 @@ def test_collection_persists_partial_page_then_resumes_and_only_watermarks_on_co
         encoding="utf-8",
     )
     start_date = datetime(2026, 8, 6).date()
-    next_page = SourceContinuation(start_date, "retry-this-page")
+    next_page = SourceContinuation(start_date, "200")
     first = _paper("Diamond material page one", "material", "10.1000/page-one", 1, source="openalex")
     second = _paper("Diamond material page two", "material", "10.1000/page-two", 2, source="openalex")
     seen: list[tuple[str, SourceContinuation | None]] = []
@@ -850,7 +1003,7 @@ def test_collection_recovers_late_indexed_month_date_and_does_not_repeat_ai_work
             }]
             body = json.dumps({"message": {"total-results": len(items), "items": items}}).encode()
         elif parsed.netloc == "api.openalex.org":
-            body = b'{"meta": {"count": 0, "next_cursor": null}, "results": []}'
+            body = b'{"meta": {"count": 0, "page": 1, "per_page": 200}, "results": []}'
         else:
             assert parsed.netloc == "export.arxiv.org"
             body = b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>'
@@ -918,7 +1071,7 @@ def test_crossref_active_cursor_resumes_original_window_until_completion(tmp_pat
                 "message": {"next-cursor": "retry-current-page", "items": items}
             }).encode()
         elif parsed.netloc == "api.openalex.org":
-            body = b'{"meta": {"count": 0, "next_cursor": null}, "results": []}'
+            body = b'{"meta": {"count": 0, "page": 1, "per_page": 200}, "results": []}'
         else:
             body = b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>'
         return HttpResult(body, 200, url)

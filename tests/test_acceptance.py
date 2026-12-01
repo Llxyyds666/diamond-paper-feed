@@ -266,11 +266,11 @@ def test_isolated_collection_continuation_completion_and_summary_lifecycle(
                 name,
                 [paper],
                 None,
-                SourceContinuation(date(2026, 8, 8), "next-page"),
+                SourceContinuation(date(2026, 8, 8), "200"),
                 False,
                 1,
             )
-        assert continuation == SourceContinuation(date(2026, 8, 8), "next-page")
+        assert continuation == SourceContinuation(date(2026, 8, 8), "200")
         return ScholarlyHarvest(name, [], None, None, True, 1)
 
     monkeypatch.setattr(collect, "_collect_scholarly", deterministic_harvest)
@@ -285,7 +285,7 @@ def test_isolated_collection_continuation_completion_and_summary_lifecycle(
 
     assert collect.main(args, now=lambda: datetime(2026, 9, 7, tzinfo=timezone.utc)) == 0
     first_state = load_state(state_path)
-    assert first_state.source_continuations["openalex"].cursor == "next-page"
+    assert first_state.source_continuations["openalex"].cursor == "200"
     assert not any((tmp_path / name).exists() for name in (
         "ai_summary_feed.xml", "ai_summary.html", "device_focus_feed.xml", "ai_usage.json"
     ))
@@ -412,7 +412,7 @@ def test_workflow_crons_and_secret_boundary_are_exact():
     assert "DEEPSEEK_API_KEY" not in collect_workflow
     assert "SEMANTIC_SCHOLAR_API_KEY" not in collect_workflow
     assert "BARK_TOKEN" not in collect_workflow
-    assert "secrets." not in collect_workflow
+    assert re.findall(r"secrets\.(\w+)", collect_workflow) == ["OPENALEX_API_KEY"]
     assert "python -m diamond_feed.summarize" not in collect_workflow
     assert "python -m diamond_feed.enrich" not in collect_workflow
     assert "python -m diamond_feed.recommend" not in collect_workflow
@@ -454,15 +454,16 @@ def test_workflow_crons_and_secret_boundary_are_exact():
     validation_step = _workflow_step(summary_workflow, "Validate generated publication")
     assert "id: validate" in validation_step
     assert "steps.summarize.outcome == 'success'" in validation_step
+    assert "steps.summarize.outcome == 'failure'" in validation_step
     assert "continue-on-error: true" in validation_step
     assert "test_repository_outputs_have_sustainable_cross_file_invariants" in validation_step
 
     publish_step = _workflow_step(summary_workflow, "Commit and push summary outputs")
     assert "id: publish" in publish_step
-    assert "if: ${{ always()" in publish_step
-    assert "steps.summarize.outcome == 'success'" in publish_step
-    assert "steps.summarize.outcome == 'failure'" in publish_step
+    assert "if: ${{ !cancelled()" in publish_step
     assert "steps.validate.outcome == 'success'" in publish_step
+    assert "steps.validate.outcome == 'failure'" in publish_step
+    assert 'allowed_outputs=("ai_usage.json")' in publish_step
     assert "git ls-files --error-unmatch" in publish_step
     assert 'git add -- "${existing_outputs[@]}"' in publish_step
     assert 'echo "pushed=false" >> "$GITHUB_OUTPUT"' in publish_step
