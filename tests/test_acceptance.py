@@ -154,9 +154,12 @@ def _assert_failure_report_contract(failures_path: Path, registry_path: Path) ->
     for row in failures:
         parsed = datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00"))
         assert parsed.tzinfo is not None and parsed.utcoffset() is not None
-        assert row["category"] in allowed_named_failures or re.fullmatch(
-            r"http_[1-5]\d\d", row["category"]
-        )
+        if row["category"] == "paging_limit":
+            assert row["url"] == "https://api.openalex.org/works"
+        else:
+            assert row["category"] in allowed_named_failures or re.fullmatch(
+                r"http_[1-5]\d\d", row["category"]
+            )
         parsed_url = urlsplit(row["url"])
         assert parsed_url.scheme == "https" and parsed_url.netloc
         assert row["url"] in registry_urls or parsed_url.hostname in DATABASE_FAILURE_HOSTS
@@ -210,6 +213,22 @@ def test_non_acs_registry_http_403_is_a_valid_recoverable_failure(tmp_path, monk
     monkeypatch.chdir(tmp_path)
 
     test_source_progress_and_failure_taxonomy_are_consistent()
+
+
+def test_anonymous_openalex_window_limit_report_is_valid_on_the_next_run(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENALEX_API_KEY", raising=False)
+    start = date(2026, 10, 30)
+    saved = SourceContinuation(start, "10000")
+
+    def no_request_needed(url):
+        raise AssertionError(f"an exhausted anonymous window should not be fetched again: {url}")
+
+    harvest = collect._collect_scholarly("openalex", "diamond", start, no_request_needed, 100, saved)
+    assert not harvest.complete and harvest.continuation == saved
+    assert harvest.failure is not None and harvest.failure.category == "paging_limit"
+    report_path = tmp_path / "fetch_failures.tsv"
+    collect._write_failures(report_path, [harvest.failure])
+    _assert_failure_report_contract(report_path, Path("config/rss_sources.tsv"))
 
 
 def test_isolated_collection_continuation_completion_and_summary_lifecycle(

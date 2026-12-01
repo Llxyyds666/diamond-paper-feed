@@ -145,7 +145,8 @@ def test_openalex_incomplete_search_must_not_be_treated_as_finished():
             openalex.parse_page(json.dumps({"meta": meta, "results": []}).encode())
 
 
-def test_openalex_empty_initial_cursor_page_with_positive_count_is_retryable(monkeypatch):
+@pytest.mark.parametrize("returned_count", [0, 1])
+def test_openalex_incomplete_initial_cursor_page_with_positive_count_is_retryable(monkeypatch, returned_count):
     from diamond_feed.collect import _collect_scholarly
     from diamond_feed.http import HttpResult
     from diamond_feed.state import SourceContinuation
@@ -153,7 +154,8 @@ def test_openalex_empty_initial_cursor_page_with_positive_count_is_retryable(mon
     monkeypatch.setenv("OPENALEX_API_KEY", "offline-only")
     floor = date(2026, 11, 1)
     prefix = openalex.checkpoint_prefix("diamond", keyed=True)
-    body = b'{"meta":{"count":7,"next_cursor":null},"results":[]}'
+    works = json.loads((FIXTURES / "openalex.json").read_bytes())["results"][:returned_count]
+    body = json.dumps({"meta": {"count": 7, "next_cursor": None}, "results": works}).encode()
     fetcher = lambda url: HttpResult(body, 200, url)
 
     first = _collect_scholarly("openalex", "diamond", floor, fetcher, 5)

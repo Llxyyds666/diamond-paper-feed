@@ -166,8 +166,10 @@ def parse_page(body: bytes, *, keyed: bool = False, request_url: str | None = No
         cursor = meta["next_cursor"]
         if cursor is not None and (not isinstance(cursor, str) or not cursor or not items):
             raise ValueError("invalid OpenAlex next cursor")
-        if not items and requested.get("cursor", ["*"]) == ["*"] and meta.get("count") != 0:
-            raise ValueError("incomplete initial OpenAlex cursor page")
+        if cursor is None and requested.get("cursor", ["*"]) == ["*"]:
+            count = meta.get("count")
+            if type(count) is not int or count != len(items):
+                raise ValueError("incomplete initial OpenAlex cursor page")
         return ScholarlyPage(parse_response(body), cursor, len(items))
 
     count, page, per_page = meta.get("count"), meta.get("page"), meta.get("per_page")
