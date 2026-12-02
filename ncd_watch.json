@@ -3566,25 +3566,6 @@
       "summary_zh": "该文研究基于交叉石墨烯纳米带的双栅单电子晶体管，利用石墨烯纳米带作为输运沟道和局域顶栅，未涉及纳米晶金刚石或超纳米晶金刚石材料。",
       "reason": "主题为石墨烯纳米带器件与量子输运，与NCD/UNCD无关。"
     },
-    "title:erasing chemical history fluorination driven surface engineering of detonation nanodiamonds:2026": {
-      "aliases": [
-        "title:erasing chemical history fluorination driven surface engineering of detonation nanodiamonds:2026"
-      ],
-      "fingerprint": "12dab5e6c8f99e4cd4de2839c44b93b1913475b04c92168665488f922d25fcbb",
-      "is_ncd": false,
-      "summary_zh": "该文研究爆轰纳米金刚石的氟化表面工程，属于孤立纳米金刚石颗粒的表面化学改性，未涉及NCD/UNCD薄膜材料或其形核生长。",
-      "reason": "仅涉及纳米金刚石颗粒表面改性，不符合NCD/UNCD材料研究范围。"
-    },
-    "doi:10.1016/j.diamond.2026.114387": {
-      "aliases": [
-        "doi:10.1016/j.diamond.2026.114387",
-        "title:systematic investigation of the relaxometric responses of fnds to sper no as a controlled radical challenge for nv nanodiamond quantum sensors:2027"
-      ],
-      "fingerprint": "9b3c395702584f6c10ae39f08e2097133b4a465494758a95166916595a561d11",
-      "is_ncd": false,
-      "summary_zh": "仅据标题，该文研究荧光纳米金刚石（FNDs）对SPER/NO的弛豫响应，用于NV纳米金刚石量子传感，未涉及NCD/UNCD薄膜或纳米晶金刚石材料。缺少摘要，无法确认任何NCD/UNCD相关内容。",
-      "reason": "标题指向孤立纳米金刚石颗粒的量子传感应用，未出现纳米晶/超纳米晶金刚石或纳米尺度晶粒描述，故排除。"
-    },
     "doi:10.1364/oe.618386": {
       "aliases": [
         "doi:10.1364/oe.618386",
@@ -3604,16 +3585,6 @@
       "is_ncd": false,
       "summary_zh": "该文研究亚微米晶（约150 nm晶粒）硼掺杂金刚石电极对海水氧化的选择性，属于亚微米晶金刚石而非纳米晶金刚石。",
       "reason": "晶粒尺寸约150 nm为亚微米晶，未使用nanocrystalline/ultrananocrystalline表述，不满足NCD判定。"
-    },
-    "doi:10.1016/j.freeradbiomed.2026.11.013": {
-      "aliases": [
-        "doi:10.1016/j.freeradbiomed.2026.11.013",
-        "title:using diamond relaxometry to measure free radicals on human single spermatozoa from boar to human:2027"
-      ],
-      "fingerprint": "7e310e9758b576e7373f002e862e419b30001311da8bfd5b7c3d6c20a0896266",
-      "is_ncd": false,
-      "summary_zh": "该文利用荧光纳米金刚石中氮空位中心的T1弛豫测量人类精子自由基，研究对象为孤立纳米金刚石颗粒。",
-      "reason": "仅涉及纳米金刚石颗粒的生物医学应用，未研究NCD/UNCD材料或其形核生长。"
     },
     "doi:10.1016/j.diamond.2026.114379": {
       "aliases": [
@@ -6047,16 +6018,6 @@
       "is_ncd": false,
       "summary_zh": "该文用密度泛函理论研究块体六方金刚石中的本征色心，面向光纤量子通信。",
       "reason": "研究对象为块体六方金刚石色心，未涉及纳米晶/超纳米晶金刚石材料或其生长、成核。"
-    },
-    "title:detrital remanent magnetization analysis at the particle scale implications for prebiotic origins of homochirality:2026": {
-      "aliases": [
-        "arxiv:2611.14905",
-        "title:detrital remanent magnetization analysis at the particle scale implications for prebiotic origins of homochirality:2026"
-      ],
-      "fingerprint": "f1f5639b63fca5d00506ba2e21415e3b2dd73f0e7a699497aaa87d4dda90b427",
-      "is_ncd": false,
-      "summary_zh": "该文用量子金刚石显微术测量沉积物中磁性颗粒的碎屑剩磁，讨论同手性起源。",
-      "reason": "量子金刚石显微术仅为测量手段，研究主体是磁性矿物颗粒与剩磁机制，非NCD/UNCD材料研究。"
     },
     "title:atomically dispersed fe modified graphitic carbon nitride nanosheets for enhanced visible light photocatalysis and polystyrene degradation:2026": {
       "aliases": [
@@ -10930,26 +10891,6 @@
       "summary_zh": "该条目为荧光纳米金刚石检测气态氧论文的勘误，非研究论文。",
       "reason": "勘误条目，且原研究为孤立纳米金刚石颗粒，不属于NCD/UNCD材料研究。"
     },
-    "title:electrostatic screening and nitrogen vacancy charge states in boron doped nitrogen doped diamond junctions:2026": {
-      "aliases": [
-        "arxiv:2611.22074",
-        "title:electrostatic screening and nitrogen vacancy charge states in boron doped nitrogen doped diamond junctions:2026"
-      ],
-      "fingerprint": "42d4b621fcc6ea4d61c5a03cef7a869659bf8e553ea9bf01777ba8eb1dfac5f6",
-      "is_ncd": false,
-      "summary_zh": "该文用自洽泊松-费米计算研究硼掺杂/氮掺杂金刚石结的静电屏蔽与NV色心电荷态，未涉及纳米晶或超纳米晶金刚石材料。",
-      "reason": "摘要仅讨论单晶掺杂金刚石结的静电学，无NCD/UNCD或纳米尺度晶粒描述，故排除。"
-    },
-    "title:frequency multiplexing of purcell enhanced optically coherent nv centers:2026": {
-      "aliases": [
-        "arxiv:2611.23046",
-        "title:frequency multiplexing of purcell enhanced optically coherent nv centers:2026"
-      ],
-      "fingerprint": "1207ee918c554d7cd81e460a02691cd6afd987d4ff65bade01a02c2ac420a36e",
-      "is_ncd": false,
-      "summary_zh": "该文将NV色心集成到单块金刚石光子晶体纳米腔中实现频率复用与Purcell增强，未研究纳米晶金刚石薄膜。",
-      "reason": "摘要聚焦单晶金刚石纳米腔中的NV色心量子光学，无NCD/UNCD材料或纳米晶粒证据。"
-    },
     "doi:10.1016/j.diamond.2026.114426": {
       "aliases": [
         "doi:10.1016/j.diamond.2026.114426",
@@ -10960,16 +10901,6 @@
       "summary_zh": "该标题聚焦单晶金刚石的表面工程及其与碳纳米管的共价集成，未涉及纳米晶或超纳米晶金刚石。",
       "reason": "研究对象为单晶金刚石，缺少NCD/UNCD或纳米尺度晶粒的证据。"
     },
-    "doi:10.1103/2r9y-xfmb": {
-      "aliases": [
-        "doi:10.1103/2r9y-xfmb",
-        "title:photoelectrical readout and ramsey interferometry of single shallowly implanted nv centers in diamond:2026"
-      ],
-      "fingerprint": "b497d45750e771376bd285b971655cfc1348825e65431322e37887fa2c40790b",
-      "is_ncd": false,
-      "summary_zh": "该文研究浅层注入NV色心的光电读出与Ramsey干涉，使用单晶金刚石衬底及金刚石覆盖层，未涉及纳米晶或超纳米晶金刚石材料。",
-      "reason": "内容为单晶金刚石中NV色心量子传感，无NCD/UNCD材料或纳米晶粒描述。"
-    },
     "doi:10.1186/s11671-026-05119-y": {
       "aliases": [
         "doi:10.1186/s11671-026-05119-y",
@@ -10979,16 +10910,6 @@
       "is_ncd": false,
       "summary_zh": "该综述讨论蓝宝石上异质外延单晶金刚石的生长、应力缺陷控制及器件应用。",
       "reason": "主题为单晶金刚石异质外延，未涉及纳米晶/超纳米晶金刚石。"
-    },
-    "title:raman induced kerr effect and heating in diamond:2026": {
-      "aliases": [
-        "arxiv:2611.24856",
-        "title:raman induced kerr effect and heating in diamond:2026"
-      ],
-      "fingerprint": "a239e4cce72f73509f966d56c22a285ed19c75a8f3349bab9ce3919a57e51bbb",
-      "is_ncd": false,
-      "summary_zh": "该文用泵浦-探测光谱表征金刚石晶体的三阶非线性极化率与拉曼加热。",
-      "reason": "研究对象为金刚石晶体光学非线性，无NCD/UNCD或纳米晶粒证据。"
     },
     "doi:10.3389/frqst.2026.1940172": {
       "aliases": [
@@ -11090,26 +11011,6 @@
       "summary_zh": "该文研究金刚石/Cu复合散热板的纳秒脉冲激光加工去除特性，标题未涉及纳米晶或超纳米晶金刚石。缺少摘要，无法证明其研究NCD/UNCD材料或其形核生长。",
       "reason": "标题为金刚石/Cu复合材料激光加工，无NCD/UNCD或纳米晶粒证据，且无摘要佐证。"
     },
-    "doi:10.1103/bkfq-z5mt": {
-      "aliases": [
-        "doi:10.1103/bkfq-z5mt",
-        "title:anomalous heat capacity and phonon density of states of superhard nanostructured cubic boron nitride:2026"
-      ],
-      "fingerprint": "323ea3f3445111c094e79cbf56ec48d12175e499ed2f556e63b68b0759082b56",
-      "is_ncd": false,
-      "summary_zh": "该文研究纳米结构多晶立方氮化硼（nano-cBN）的热容与声子态密度，仅在背景中提及金刚石硬度。",
-      "reason": "研究对象为立方氮化硼而非纳米晶金刚石，缺少NCD/UNCD材料证据。"
-    },
-    "title:signatures of kitaev quantum spin liquid states in α rucl 3 revealed by nitrogen vacancy spin noise spectroscopy:2026": {
-      "aliases": [
-        "arxiv:2611.33085",
-        "title:signatures of kitaev quantum spin liquid states in α rucl 3 revealed by nitrogen vacancy spin noise spectroscopy:2026"
-      ],
-      "fingerprint": "0153f7cdf6ec58b60631e475dc4048f9d941760ce9037d0c2f246b9fa42de9e5",
-      "is_ncd": false,
-      "summary_zh": "该文利用金刚石氮-空位色心自旋噪声谱探测α-RuCl3纳米片的量子自旋液体态。",
-      "reason": "金刚石仅作为NV色心探针使用，未研究NCD/UNCD薄膜材料或其形核生长。"
-    },
     "doi:10.1364/ol.614876": {
       "aliases": [
         "doi:10.1364/ol.614876",
@@ -11140,36 +11041,6 @@
       "summary_zh": "该文为磁性纳米金刚石表面聚合物包覆用于乳腺癌药物递送的生物医学研究，缺少摘要且未涉及NCD/UNCD材料或形核生长。",
       "reason": "仅涉及孤立纳米金刚石颗粒的药物递送应用，无NCD/UNCD材料研究证据。"
     },
-    "title:nitrogen vacancy nuclear magnetic resonance spectroscopy of 15 n spins in potassium nitrite solution:2026": {
-      "aliases": [
-        "arxiv:2611.33360",
-        "title:nitrogen vacancy nuclear magnetic resonance spectroscopy of 15 n spins in potassium nitrite solution:2026"
-      ],
-      "fingerprint": "c3034392b16e7dac48a058e384ea28605d1fda1ee9639a7a6d1dd25fb4218069",
-      "is_ncd": false,
-      "summary_zh": "该工作利用金刚石中浅层氮-空位（NV）色心对硝酸钾溶液中的15N自旋进行纳米尺度核磁共振探测，研究的是NV量子传感与表面吸附层，而非纳米晶金刚石或超纳米晶金刚石材料。",
-      "reason": "标题与摘要仅涉及金刚石NV色心量子传感，未涉及NCD/UNCD薄膜、生长、成核或晶粒尺度描述。"
-    },
-    "title:infrared absorption magnetometry in a diamond nanocavity demonstration and limits at the nanoscale:2026": {
-      "aliases": [
-        "arxiv:2611.33481",
-        "title:infrared absorption magnetometry in a diamond nanocavity demonstration and limits at the nanoscale:2026"
-      ],
-      "fingerprint": "5833d14f2a450e7574692de72a090be2f9378f8e278167c6e620760e229df523",
-      "is_ncd": false,
-      "summary_zh": "该文演示基于金刚石纳米腔中NV色心单态吸收的磁强计，并建立自旋相关腔响应模型，主题为金刚石量子传感与纳米光子学。",
-      "reason": "摘要聚焦NV色心吸收磁测量，未提及纳米晶/超纳米晶金刚石材料或其生长、成核与晶粒结构。"
-    },
-    "title:on the performance of nanoscale detection methods in nv center spectroscopy:2026": {
-      "aliases": [
-        "arxiv:2611.34321",
-        "title:on the performance of nanoscale detection methods in nv center spectroscopy:2026"
-      ],
-      "fingerprint": "de6b6e9d73bb11894fe103a9bdb52b7aac38168e4c84f0b61d2e0247905a7ba0",
-      "is_ncd": false,
-      "summary_zh": "该文在统一框架下比较Qdyne、CS、MCS与CASR等NV色心纳米尺度核磁共振探测协议的灵敏度，属于量子传感方法学研究。",
-      "reason": "内容为NV色心谱学检测协议性能分析，无NCD/UNCD材料或纳米晶金刚石相关证据。"
-    },
     "doi:10.1016/j.surfin.2026.111409": {
       "aliases": [
         "doi:10.1016/j.surfin.2026.111409",
@@ -11199,16 +11070,6 @@
       "is_ncd": true,
       "summary_zh": "该研究采用热丝CVD在Si3N4陶瓷基底上沉积单层微晶与纳米晶金刚石薄膜及交替多层金刚石薄膜，并评价其摩擦学性能。多层膜在测试条件下摩擦系数普遍低于单层膜，最低约0.016。",
       "reason": "标题与摘要明确涉及纳米晶金刚石薄膜的制备与摩擦学性能研究，属于NCD薄膜研究范畴。"
-    },
-    "doi:10.1002/advs.78782": {
-      "aliases": [
-        "doi:10.1002/advs.78782",
-        "title:dense fluorination of nanodiamonds for quantum sensing:2026"
-      ],
-      "fingerprint": "4202cb482dc812c753e5daaa5fe32a5b28a045a8e64a1ce1bd5684f1fcb0d80b",
-      "is_ncd": false,
-      "summary_zh": "该文标题为纳米金刚石致密氟化用于量子传感，摘要仅有期刊与EarlyView信息，未提供研究内容细节。",
-      "reason": "主题为孤立纳米金刚石颗粒的氟化与量子传感，缺少NCD/UNCD薄膜或块体纳米晶材料及其形核生长的证据。"
     },
     "doi:10.1002/smll.76977": {
       "aliases": [
@@ -11250,36 +11111,6 @@
       "summary_zh": "该文研究SAC305-xBi/Cu焊点中Cu6Sn5和Cu3Sn金属间化合物的微观特征与弹塑性参数，采用金刚石压头进行微纳压痕测试。",
       "reason": "主题为焊点金属间化合物的纳米压痕表征，金刚石仅作为压头材料，未涉及纳米晶金刚石或超纳米晶金刚石薄膜/材料。"
     },
-    "title:numerical investigation of avalanche interaction with obstacle arrays effects of obstacle height width and shape on flow dynamics:2026": {
-      "aliases": [
-        "arxiv:2611.35554",
-        "title:numerical investigation of avalanche interaction with obstacle arrays effects of obstacle height width and shape on flow dynamics:2026"
-      ],
-      "fingerprint": "9af7a98e160635b52cfd1b974a87a187ba3aa7986ea8d9a86732e87b9be98462",
-      "is_ncd": false,
-      "summary_zh": "该文数值研究颗粒雪崩与障碍物阵列的相互作用，考察障碍物高度、宽度和形状对流动动力学的影响。文中“diamond cuboid”仅指菱形障碍物形状，与纳米晶金刚石无关。",
-      "reason": "菱形障碍物形状并非NCD/UNCD材料研究，缺少纳米晶金刚石证据。"
-    },
-    "title:an ai scientist for autonomous quantum microscopy of magnetic minerals:2026": {
-      "aliases": [
-        "arxiv:2611.36672",
-        "title:an ai scientist for autonomous quantum microscopy of magnetic minerals:2026"
-      ],
-      "fingerprint": "e4437d5905edeff868242a403052b496e484600fbedb135182829f3a995a22fb",
-      "is_ncd": false,
-      "summary_zh": "该文开发AI科学家操作量子金刚石显微镜研究磁性矿物，属于量子传感与自主实验。量子金刚石显微镜使用金刚石中的NV色心，未涉及纳米晶金刚石薄膜材料研究。",
-      "reason": "仅使用金刚石NV色心作量子传感，未研究NCD/UNCD材料或其生长。"
-    },
-    "title:boundary controlled algebraic vorticity order in shakti artificial spin ice:2026": {
-      "aliases": [
-        "arxiv:2611.36877",
-        "title:boundary controlled algebraic vorticity order in shakti artificial spin ice:2026"
-      ],
-      "fingerprint": "10fa559e10cb6deb62a0f0d0f9b48b2e31146ac7a524b144b037f35955acde24",
-      "is_ncd": false,
-      "summary_zh": "该文研究Shakti人工自旋冰中的涡旋序与边界控制，涉及Aztec-diamond样品几何。Aztec diamond为数学晶格形状，与纳米晶金刚石材料无关。",
-      "reason": "Aztec-diamond为自旋冰晶格几何术语，非NCD/UNCD材料研究。"
-    },
     "title:mlgw a machine learning framework for accurate and scalable gw quasiparticle calculations:2026": {
       "aliases": [
         "arxiv:2611.38439",
@@ -11299,6 +11130,1054 @@
       "is_ncd": false,
       "summary_zh": "该文研究磷掺杂金刚石肖特基二极管中NV和SiV色心的电荷态电学操控，未提及纳米晶或超纳米晶金刚石。",
       "reason": "研究对象为单晶金刚石中的色心与器件，缺少纳米晶/超纳米晶金刚石的明确证据。"
+    },
+    "doi:10.1364/oe.611200": {
+      "aliases": [
+        "doi:10.1364/oe.611200",
+        "title:eu zn litao 3 and eu zr litao 3 ridge waveguides for the visible spectral range:2026"
+      ],
+      "fingerprint": "3ab4ca851fa6bf40ef15d4641cc05a06cc89c2f50f1263253c58cb7c2766e6ef",
+      "is_ncd": false,
+      "summary_zh": "该文研究Eu,Zn(Zr):LiTaO3脊形波导的制备与光学表征，仅使用金刚石刀片切割作为加工手段。",
+      "reason": "金刚石仅作为切割工具出现，未涉及纳米晶金刚石或超纳米晶金刚石材料研究。"
+    },
+    "doi:10.5281/zenodo.23898409": {
+      "aliases": [
+        "doi:10.5281/zenodo.23898409",
+        "title:ai mars autonomous multi material self replicating factory am srf advanced nuclear micro battery production for deep space ai infrastructure:2026"
+      ],
+      "fingerprint": "0403819eebbe1970e779aeb9e38025483bd2b94c85e13463b12aa67b3e05ad5d",
+      "is_ncd": false,
+      "summary_zh": "该文为深空自主制造工厂与核微电池的概念性方案，涉及多晶金刚石及碳-14/氚掺杂金刚石阴极。",
+      "reason": "仅泛泛提及多晶金刚石与金刚石晶格，无纳米晶/超纳米晶金刚石表述或纳米尺度晶粒描述，且属仓库概念文档。"
+    },
+    "doi:10.5281/zenodo.23899191": {
+      "aliases": [
+        "doi:10.5281/zenodo.23899191",
+        "title:dānaseq nanopore live real time processing of oxford nanopore metagenomic reads:2026"
+      ],
+      "fingerprint": "2f7e756f6af8947be9c2b35e602613f84080161f4da3fa45609d4b836a50c462",
+      "is_ncd": false,
+      "summary_zh": "该文介绍dānaSeq中nanopore_live实时处理Oxford Nanopore宏基因组读长的流程。",
+      "reason": "DIAMOND仅为蛋白数据库搜索工具名称，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.5281/zenodo.23899281": {
+      "aliases": [
+        "doi:10.5281/zenodo.23899281",
+        "title:project sovereign genesis master integration manifesto v6 0 the liberator platform starship a biomorphic cosmic organism breaking the tyranny of the rocket equation non magic tech hybrid field designable printable:2026"
+      ],
+      "fingerprint": "de227b54b9ed256af5987523a8e173469d3c33d2aa324d0f3555e5aad974198f",
+      "is_ncd": false,
+      "summary_zh": "该文为星际运输平台的概念性整合宣言，多处提及纳米金刚石晶须、金刚石粉尘等作为复合材料组分。",
+      "reason": "仅将纳米金刚石颗粒作为填料或组分提及，未研究NCD/UNCD材料本身或其形核生长，且属仓库概念文档。"
+    },
+    "doi:10.1007/s12678-026-01069-2": {
+      "aliases": [
+        "doi:10.1007/s12678-026-01069-2",
+        "title:photoelectrocatalysis photoelectro fenton coupling for methylparaben degradation using a tio2 nanotube photoanode:2026"
+      ],
+      "fingerprint": "42f8b50dfd806fdb505bfb1cbc4460459f8e99d98685805c9d0e4e97af61bae9",
+      "is_ncd": false,
+      "summary_zh": "该文以TiO2纳米管光阳极进行光电芬顿降解甲基对羟基苯甲酸酯，并与硼掺杂金刚石阳极对比。",
+      "reason": "仅使用硼掺杂金刚石电极作对照，未涉及纳米晶金刚石材料研究。"
+    },
+    "doi:10.5281/zenodo.23904804": {
+      "aliases": [
+        "doi:10.5281/zenodo.23904804",
+        "title:project sovereign genesis manifesto of the phoenix class vanguard guardian of the nine realms:2026"
+      ],
+      "fingerprint": "cdd80c29415027bfb296bc8683d359df9324dd520dd41cfed029f1a56468650c",
+      "is_ncd": false,
+      "summary_zh": "该文为Phoenix级航天器概念宣言，提及纳米金刚石晶须网络与单晶金刚石透镜等组分。",
+      "reason": "纳米金刚石仅作为复合材料组分被提及，未研究NCD/UNCD材料或其生长，且属仓库概念文档。"
+    },
+    "doi:10.5281/zenodo.23919798": {
+      "aliases": [
+        "doi:10.5281/zenodo.23919798",
+        "title:the rose mhd fluid hbn saturated rose s metal recipe for the 130 000 rpm diamond basin vortex:2026"
+      ],
+      "fingerprint": "598e8c1dfc76a09fdf0922b7dd9389de84c7f076ec37b2aac74519ec412079de",
+      "is_ncd": false,
+      "summary_zh": "该文记录Rose MHD流体配方，用于金刚石盆涡旋装置，含hBN及多种金属纳米颗粒。",
+      "reason": "金刚石仅作为盆体材料，未涉及纳米晶金刚石材料研究，且属仓库技术笔记。"
+    },
+    "doi:10.1016/j.diamond.2026.114363": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114363",
+        "title:towards spatially selective plasma modification of three dimensional carbon based microelectrode arrays:2026"
+      ],
+      "fingerprint": "7c7ccd17b0a5ad0cbee8a45cb5a4078b80a95649bed89807c542602b9c6ead3d",
+      "is_ncd": true,
+      "summary_zh": "该文提出利用样品几何与衬底支架设计实现三维碳基微电极阵列的空间选择性等离子体改性，并演示了导电B-NCD-like涂层的选择性沉积与Parylene-C的选择性刻蚀。",
+      "reason": "明确涉及类硼掺杂纳米晶金刚石（B-NCD-like）涂层的等离子体沉积与图案化，属NCD材料加工研究。"
+    },
+    "doi:10.1039/d6cp02578a": {
+      "aliases": [
+        "doi:10.1039/d6cp02578a",
+        "title:thermal rectification by nanoscale design overcoming bulk limitations:2026"
+      ],
+      "fingerprint": "310584b901e117d5df68bee62b6681fb50258e5aa1255e3cb1c7d806c640b0c3",
+      "is_ncd": true,
+      "summary_zh": "该文结合晶格动力学与Callaway输运模型，利用纳米晶硅与纳米晶金刚石中声子边界散射导致的非单调尺寸依赖热导率，实现硅-金刚石结最大整流比1.913。",
+      "reason": "明确研究纳米晶金刚石（晶粒120-220 nm）的热输运与热整流性质，属NCD材料物性研究。"
+    },
+    "title:unraveling hidden magnetic carriers in geological archives with a single spin quantum sensor:2026": {
+      "aliases": [
+        "title:unraveling hidden magnetic carriers in geological archives with a single spin quantum sensor:2026"
+      ],
+      "fingerprint": "7e517215bdc3ff5cf2142960b0f3ec5d2507b3037d5fd9eb36c7e54e39bbfeb1",
+      "is_ncd": false,
+      "summary_zh": "该文利用金刚石中单个氮-空位色心的量子扫描磁力术，对斜长石晶体中纳米尺度磁性包裹体进行成像。",
+      "reason": "金刚石仅作为NV色心量子传感器的宿主材料，未研究纳米晶金刚石材料本身。"
+    },
+    "doi:10.1016/j.mtadv.2026.101042": {
+      "aliases": [
+        "doi:10.1016/j.mtadv.2026.101042",
+        "title:graphene integrated zr aln tic metasurface polarization insensitive ultra broadband solar absorber for renewable mining applications:2026"
+      ],
+      "fingerprint": "c2ee2ba74e36f814b222e0ade807f92201d706ef6987490cd31ba7bc49596160",
+      "is_ncd": false,
+      "summary_zh": "该文研究石墨烯集成的Zr-AlN-TiC超表面太阳能吸收器，用于采矿应用，其“Diamond”仅指谐振器形状。",
+      "reason": "文中未涉及纳米晶或超纳米晶金刚石材料，仅为其他材料的菱形结构。"
+    },
+    "doi:10.15407/iopt.2026.61.087": {
+      "aliases": [
+        "doi:10.15407/iopt.2026.61.087",
+        "title:diagnostics of semiconductor crystals and heterostructures by modulation electroreflection spectroscopy method review:2026"
+      ],
+      "fingerprint": "396096671f5773a788b067c4402961e02ac20f886810f791a39ece36b55dc3d1",
+      "is_ncd": false,
+      "summary_zh": "该综述讨论电反射光谱法诊断半导体晶体与异质结构，仅提及金刚石线切割表面处理。",
+      "reason": "金刚石仅作为切割工具背景出现，未研究NCD/UNCD材料。"
+    },
+    "doi:10.20944/preprints202611.0607.v1": {
+      "aliases": [
+        "doi:10.20944/preprints202611.0607.v1",
+        "title:high pressure high temperature transformation of oganic and heteroorganic systems as a universal platform for engineering nanodiamond materials with tailored quantum optical isotopic and biomedical functionalities:2026"
+      ],
+      "fingerprint": "2e263afbcacd1c14dbc47806ae29dce8c5f4262a2f2e02e50691255b8651139c",
+      "is_ncd": false,
+      "summary_zh": "该预印本综述HPHT转化有机体系合成纳米金刚石材料，聚焦纳米金刚石颗粒的色心与量子功能。",
+      "reason": "主体为孤立纳米金刚石颗粒及其功能化，未研究NCD/UNCD薄膜或块体材料。"
+    },
+    "doi:10.5281/zenodo.23967142": {
+      "aliases": [
+        "doi:10.5281/zenodo.23967142",
+        "title:project genesis quantum tetrahedral hybrid propulsion manifesto gen 1 part 1 foundations of boundary layer fluid dynamics:2026"
+      ],
+      "fingerprint": "7ceb4b8d770a81f4e1f36ecbd7d7989c06325b4f5f2556d58fd392f81ce9655f",
+      "is_ncd": false,
+      "summary_zh": "该文为量子四面体混合推进系统宣言，仅提及亚微米金刚石粉尘用于电磁屏蔽。",
+      "reason": "属仓库文档且金刚石粉尘仅为次要组分，非NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.23968822": {
+      "aliases": [
+        "doi:10.5281/zenodo.23968822",
+        "title:project genesis quantum tetrahedral hybrid propulsion manifesto gen 2 part 2 integrated armor and bio composite optimization:2026"
+      ],
+      "fingerprint": "be5d725dc08940187994f167adc1dd7ad8b3934652ba478274c714c341e19544",
+      "is_ncd": false,
+      "summary_zh": "该推进系统宣言提及亚微米金刚石粉尘作为装甲组分，未涉及纳米晶金刚石材料研究。",
+      "reason": "仓库文档，金刚石粉尘仅为背景组分，非NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.23970267": {
+      "aliases": [
+        "doi:10.5281/zenodo.23970267",
+        "title:project genesis quantum tetrahedral hybrid propulsion manifesto gen 3 part 3 triple twisted bio upgrade wire full first gen integration:2026"
+      ],
+      "fingerprint": "5483da1f33a11cac0c9a9ffdf95e1114c95ba2f2827c8863d14c2ef0449259b9",
+      "is_ncd": false,
+      "summary_zh": "该推进系统宣言再次提及亚微米金刚石粉尘用于装甲与电磁屏蔽。",
+      "reason": "仓库文档，金刚石粉尘仅为次要组分，非NCD/UNCD研究。"
+    },
+    "title:machine learning molecular dynamics applied to tribochemistry atomistic mechanisms of lubrication and wear:2026": {
+      "aliases": [
+        "title:machine learning molecular dynamics applied to tribochemistry atomistic mechanisms of lubrication and wear:2026"
+      ],
+      "fingerprint": "decb0a6ef33b8e86faa06ec156d6f809c8865afc22ee09b470aea22714d491ef",
+      "is_ncd": false,
+      "summary_zh": "该博士论文用机器学习分子动力学研究摩擦化学，涉及DLC涂层与金刚石纳米凸起磨损。",
+      "reason": "研究DLC及单晶金刚石磨损，未涉及纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.1103/jc77-2nvb": {
+      "aliases": [
+        "doi:10.1103/jc77-2nvb",
+        "title:surface adsorbates suppress low frequency noise for shallow nitrogen vacancy centers:2026"
+      ],
+      "fingerprint": "5e3facb7f2b1ac8f034d0eeda0bbddd08b5792d5918b268d5ada123c1be85f8d",
+      "is_ncd": false,
+      "summary_zh": "该文研究超高真空下浅层氮空位色心的表面吸附物对低频噪声的影响。",
+      "reason": "研究对象为金刚石中NV色心量子传感，未涉及NCD/UNCD材料本身。"
+    },
+    "doi:10.5281/zenodo.23992388": {
+      "aliases": [
+        "doi:10.5281/zenodo.23992388",
+        "title:probing low energy quantum vacuum fluctuations and non additive forces via ultracold neutron scattering in bounded nano cavities:2026"
+      ],
+      "fingerprint": "3121375df58c41f89765f5adc754e12bd9a8b3a62eda4948ba7ec735575f3378",
+      "is_ncd": false,
+      "summary_zh": "该文提出用超冷中子散射探测量子真空涨落，仅使用金刚石压砧作为实验装置。",
+      "reason": "金刚石压砧仅为实验工具，非NCD/UNCD材料研究。"
+    },
+    "doi:10.5772/intechopen.1018015": {
+      "aliases": [
+        "doi:10.5772/intechopen.1018015",
+        "title:tribochemical interactions at transition metal interfaces:2026"
+      ],
+      "fingerprint": "9c18c5d65f4113334fc72bfaaf2628c4f764ec53e5e446e9bd183baa41d71892",
+      "is_ncd": false,
+      "summary_zh": "该章节研究单晶金刚石与过渡金属界面的摩擦化学反应及刀具磨损。",
+      "reason": "研究对象为单晶金刚石，未涉及纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.5281/zenodo.24031864": {
+      "aliases": [
+        "doi:10.5281/zenodo.24031864",
+        "title:project genesis the molecularly grown multi chambered air ecosystem:2026"
+      ],
+      "fingerprint": "9f822c6ca5f11cbc736c6e3f8f0028362d7432bc06cc60636a78adb4d561058d",
+      "is_ncd": false,
+      "summary_zh": "该文是便携式高压气体存储系统的工程蓝图，涉及碳纳米纤维、蜘蛛丝复合材料和金刚石-钨编织结构，但未研究纳米晶金刚石或超纳米晶金刚石薄膜。",
+      "reason": "仅提及金刚石-钨编织作为结构增强，无NCD/UNCD材料研究证据。"
+    },
+    "doi:10.5281/zenodo.24062898": {
+      "aliases": [
+        "doi:10.5281/zenodo.24062898",
+        "title:effect of reinforcement content and consolidation procedures on properties of aluminum boron carbide nano composites:2026"
+      ],
+      "fingerprint": "06ad2d52498b72c3cd6d658f9f28fd39c43b7a44d66f6802bd5ca114e7ab4915",
+      "is_ncd": false,
+      "summary_zh": "该文研究铝-碳化硼纳米复合材料的力学性能，仅在背景中提及金刚石作为硬度参照。",
+      "reason": "主题为Al-B4C复合材料，金刚石仅为背景比较，非NCD/UNCD研究。"
+    },
+    "doi:10.1021/acs.nanolett.6c04198": {
+      "aliases": [
+        "doi:10.1021/acs.nanolett.6c04198",
+        "title:resolving overlapping signals in quantum relaxometry enabled by spectral hole burning:2026"
+      ],
+      "fingerprint": "dbfc220b77704149fe2d4dd3d1264c00cad682f068e891ae25a702d94fbab181",
+      "is_ncd": false,
+      "summary_zh": "该文利用金刚石中氮-空位色心进行量子弛豫测量，并提及纳米金刚石基弛豫测量，但未研究纳米晶金刚石薄膜材料本身。",
+      "reason": "研究对象为NV色心量子传感，纳米金刚石仅作为测量平台提及，非NCD/UNCD材料研究。"
+    },
+    "doi:10.1177/0021955x261508693": {
+      "aliases": [
+        "doi:10.1177/0021955x261508693",
+        "title:anisotropic performance of fdm printed abs mwcnt nanocomposites investigating the influence of production direction on mechanical properties and electrical conductivity:2026"
+      ],
+      "fingerprint": "7c2ef55b71d5e0a98118bfd9ff378786e7180b3d5077cb3a1380c2b65627dcb5",
+      "is_ncd": false,
+      "summary_zh": "该文研究FDM打印ABS/MWCNT纳米复合材料的各向异性力学与电学性能，其中Diamond指TPMS晶格拓扑结构。",
+      "reason": "Diamond为晶格几何名称，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.1016/j.apsusc.2026.168923": {
+      "aliases": [
+        "doi:10.1016/j.apsusc.2026.168923",
+        "title:erasing chemical history fluorination driven surface engineering of detonation nanodiamonds:2026"
+      ],
+      "fingerprint": "a7f466eb9d0b4b2b9bace878b52d197d0ed8d884dc78a0b7f2cc9584e736f143",
+      "is_ncd": false,
+      "summary_zh": "该文研究爆轰纳米金刚石的氟化表面工程与表面重构，属于孤立纳米金刚石颗粒的表面化学研究。",
+      "reason": "研究对象为爆轰纳米金刚石颗粒表面化学，未涉及NCD/UNCD薄膜或块体材料及其形核生长。"
+    },
+    "doi:10.1126/sciadv.aej0287": {
+      "aliases": [
+        "doi:10.1126/sciadv.aej0287",
+        "title:controllable fabrication of visible spectrum 3d photonic crystals:2026"
+      ],
+      "fingerprint": "ce22848aa99a91890752afa50711c538d5ae7bdd88f0c9ed271edf741bd90587",
+      "is_ncd": false,
+      "summary_zh": "该文利用双光子聚合制备可见光谱三维光子晶体，其中diamond指金刚石晶格结构。",
+      "reason": "Diamond为光子晶体晶格类型，非纳米晶金刚石材料研究。"
+    },
+    "doi:10.1177/00219983261507335": {
+      "aliases": [
+        "doi:10.1177/00219983261507335",
+        "title:the local mechanical effects of uv degradation on tubular braided composites intended for low earth orbit applications:2026"
+      ],
+      "fingerprint": "16e7261f5edaf7242e819464802e660a663bac5ad19343a35f121cb8205de73b",
+      "is_ncd": false,
+      "summary_zh": "该文研究低地球轨道紫外辐照对管状编织复合材料局部力学性能的影响，其中diamond指二维编织结构。",
+      "reason": "Diamond为编织拓扑名称，与纳米晶金刚石无关。"
+    },
+    "doi:10.17816/dent720036": {
+      "aliases": [
+        "doi:10.17816/dent720036",
+        "title:evaluation of the cumulative effect of surface polishability of a microhybrid nanocluster light curing composite by rotary tool systems:2026"
+      ],
+      "fingerprint": "6abb74b7345b5ad267ba9b50f59a8889a0fa82f01740d5a9344701beb6ee4611",
+      "is_ncd": false,
+      "summary_zh": "该文评价微混合纳米簇光固化复合树脂经旋转工具抛光后的表面性能，Diamond为抛光系统商品名。",
+      "reason": "Diamond为牙科抛光工具品牌，非纳米晶金刚石材料研究。"
+    },
+    "doi:10.3389/fgene.2026.1996339": {
+      "aliases": [
+        "doi:10.3389/fgene.2026.1996339",
+        "title:chromosome level genome assembly and annotation of female acrossocheilus kreyenbergii:2026"
+      ],
+      "fingerprint": "4c12df85f462228a714236d8f434974bafe69eae1f01ef746170460220c218bf",
+      "is_ncd": false,
+      "summary_zh": "该文报道光唇鱼染色体水平基因组组装与注释，与纳米晶金刚石无关。",
+      "reason": "主题为鱼类基因组学，无NCD/UNCD相关内容。"
+    },
+    "doi:10.48550/arxiv.2611.14905": {
+      "aliases": [
+        "arxiv:2611.14905",
+        "doi:10.48550/arxiv.2611.14905",
+        "title:detrital remanent magnetization analysis at the particle scale implications for prebiotic origins of homochirality:2026"
+      ],
+      "fingerprint": "e5e3d03f31c92470aff30e85f44b9dc0c861db6e2c33d36978819c831d011423",
+      "is_ncd": false,
+      "summary_zh": "该文利用量子金刚石显微术研究沉积剩磁的颗粒尺度机制，金刚石仅作为NV色心传感平台。",
+      "reason": "研究对象为古地磁剩磁机制，量子金刚石为测量工具，非NCD/UNCD材料研究。"
+    },
+    "doi:10.5281/zenodo.24125137": {
+      "aliases": [
+        "doi:10.5281/zenodo.24125137",
+        "title:project genesis phase iii universal cryogenic high pressure gas zero spoilage liquid ecosystem security protocol open source sovereign infrastructure:2026"
+      ],
+      "fingerprint": "160261b91682b292884ff19b634ff6f9d12f16995c9c832d4ce3889cd90bd038",
+      "is_ncd": false,
+      "summary_zh": "该文为开源硬件技术宣言，涉及低温高压气体与液体储存系统，仅在防护材料中提及“diamond-infused”编织层。",
+      "reason": "未研究纳米晶或超纳米晶金刚石薄膜/材料，仅为含金刚石的复合材料背景提及，不构成NCD研究。"
+    },
+    "doi:10.1016/j.ijplas.2026.104885": {
+      "aliases": [
+        "doi:10.1016/j.ijplas.2026.104885",
+        "title:chemical and interface confinement effects in promoting plastic co deformation in high strength nano scale eutectics:2026"
+      ],
+      "fingerprint": "55115b0470bc563a22962d706b85f0223bb5b681cbb9c928fae96ce70152d38e",
+      "is_ncd": false,
+      "summary_zh": "研究激光快速凝固Al–(Si,Ge)共晶复合材料的塑性协同变形，其中(Si,Ge)纤维为金刚石立方结构。",
+      "reason": "“diamond-cubic”指金刚石立方晶体结构，非纳米晶金刚石材料，与NCD无关。"
+    },
+    "doi:10.1039/d6nr02309f": {
+      "aliases": [
+        "doi:10.1039/d6nr02309f",
+        "title:boron based materials in advanced oxidation processes from electron deficiency to catalytic versatility:2026"
+      ],
+      "fingerprint": "5af507fbb38b03752368064fc86c81380a2ab88e92a4f51976fbb6ce758f3af8",
+      "is_ncd": false,
+      "summary_zh": "综述硼基材料在高级氧化过程中的应用，涵盖元素硼、金属硼化物、硼掺杂金刚石(BDD)和氮化硼。",
+      "reason": "涉及的是硼掺杂金刚石(BDD)，非纳米晶/超纳米晶金刚石，且NCD非主题。"
+    },
+    "doi:10.5281/zenodo.24150109": {
+      "aliases": [
+        "doi:10.5281/zenodo.24150109",
+        "title:two sides of a horizon on the sqg substrate mirror states modular time the euclidean clock the photon teleportation and one sided chirality:2026"
+      ],
+      "fingerprint": "dcd4de9df83e007839796743ee3c969cc6372de6d68371548648f24384416314",
+      "is_ncd": false,
+      "summary_zh": "讨论SQG框架下的镜像态、模时间、光子与隐形传态等理论物理问题，提及“diamond network”作为格点模型。",
+      "reason": "“diamond network”为格点/网络结构术语，非纳米晶金刚石材料研究。"
+    },
+    "doi:10.5281/zenodo.24164456": {
+      "aliases": [
+        "doi:10.5281/zenodo.24164456",
+        "title:project sovereign genesis the true silver laen law crystal zero g cold forge architecture gen 2 part 5 the silver diamond icosahedral core quantum ground state matrix:2026"
+      ],
+      "fingerprint": "482e7f967a05f19a14a67e0bdeeb3c27938d8a7e33f3407ba31241a2d8ceac0b",
+      "is_ncd": false,
+      "summary_zh": "开源硬件宣言，描述含Lonsdaleite-纳米金刚石、POSS-二氧化硅和钛酸钡的混合晶格核心。",
+      "reason": "仅将纳米金刚石作为复合晶格组分提及，未研究NCD/UNCD薄膜的生长、成核或性质，属背景性提及。"
+    },
+    "title:theoretical modeling of electronic friction and transport in bulk and nanostructured solids:2026": {
+      "aliases": [
+        "title:theoretical modeling of electronic friction and transport in bulk and nanostructured solids:2026"
+      ],
+      "fingerprint": "2eab9f5fcaa03bc895c3b473baeb9dd3f257a6bf0763dd339109a7321bc4f2d5",
+      "is_ncd": false,
+      "summary_zh": "理论建模研究bcc铁的spin–lattice热输运及Al–Si纳米接触的能量耗散，提及Si的金刚石晶格结构。",
+      "reason": "“diamond lattice”指硅的金刚石型晶体结构，非纳米晶金刚石材料。"
+    },
+    "doi:10.1021/acsnano.6c14052": {
+      "aliases": [
+        "doi:10.1021/acsnano.6c14052",
+        "title:decoupling laser intensity and laser heating effects in plasmonic photocatalysis reveals the temperature rise plays a dominant yet nonexclusive role:2026"
+      ],
+      "fingerprint": "cc88dc01d4bc5b8f256ddc940eab1c6ca120aa02bd1ec15ff3dfe2f79c570ebd",
+      "is_ncd": false,
+      "summary_zh": "研究等离激元光催化中激光强度与热效应的解耦，使用超高导热金刚石衬底。",
+      "reason": "金刚石衬底为块体/单晶高导热材料，未涉及纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.1021/acsnanoscienceau.6c00148": {
+      "aliases": [
+        "doi:10.1021/acsnanoscienceau.6c00148",
+        "title:fabrication and utilization of nv flakes for high pressure quantum sensing above 1 5 megabar:2026"
+      ],
+      "fingerprint": "63417b227e4feb9aa5d9420d3f6639d056c6ca9ea53a1a675e6e38026f375de1",
+      "is_ncd": false,
+      "summary_zh": "制备并利用NV色心薄片进行1.5兆巴以上高压量子传感，检测YBCO薄膜迈斯纳效应。",
+      "reason": "研究对象为含NV色心的单晶金刚石薄片，非纳米晶/超纳米晶金刚石材料。"
+    },
+    "doi:10.1201/9781003778851-8": {
+      "aliases": [
+        "doi:10.1201/9781003778851-8",
+        "title:thermal nanosensors:2026"
+      ],
+      "fingerprint": "326a35bd7bd5ec412466dd262d8a679c036168acaa46f81f4fe2c61ac4da663b",
+      "is_ncd": false,
+      "summary_zh": "综述各类热纳米传感器，包括碳纳米线-金刚石结构等温度传感方案。",
+      "reason": "仅将金刚石作为传感器结构组分提及，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.5281/zenodo.24189899": {
+      "aliases": [
+        "doi:10.5281/zenodo.24189899",
+        "title:sovereign sentinel infrastructure blueprint the tatra mk 3 multi role off grid logistics recovery matrix:2026"
+      ],
+      "fingerprint": "023f2db01b0b7a13e1f7970753a0137eae4887a1c3ca6a0652e853e41c01277b",
+      "is_ncd": false,
+      "summary_zh": "开源硬件蓝图，描述多用途越野物流车辆架构，装甲中含金刚石粉尘材料。",
+      "reason": "仅为含金刚石粉尘的防护材料背景提及，与纳米晶金刚石研究无关。"
+    },
+    "doi:10.54899/iij.v20i4.1304": {
+      "aliases": [
+        "doi:10.54899/iij.v20i4.1304",
+        "title:encoded in patterns the cultural dna of the inanong:2026"
+      ],
+      "fingerprint": "fda3ac05dfb2e57dd2674568677bf3b21d4faf2d5c20b48745eb44bdb629d031",
+      "is_ncd": false,
+      "summary_zh": "该文研究Inanong纺织传统及其文化纹样，其中“diamond-shaped eyes”仅指菱形图案，与纳米晶金刚石无关。",
+      "reason": "标题和摘要均无NCD/UNCD材料研究内容，属其他领域的菱形结构。"
+    },
+    "doi:10.5281/zenodo.24220680": {
+      "aliases": [
+        "doi:10.5281/zenodo.24220680",
+        "title:project andromeda the removable foundation dissolving the gd2o3 base of angelica gan on si to move transistors onto diamond and other carriers a computational survey to the edge of experiment:2026"
+      ],
+      "fingerprint": "79cf91c4561e952ddde6a635ff8ccd57ea43b94f33192ea055edf5ecdc786e56",
+      "is_ncd": false,
+      "summary_zh": "该文讨论GaN-on-Si经牺牲层转移至金刚石衬底的计算方案，但未涉及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "仅泛称diamond衬底，无纳米晶/超纳米晶表述或纳米尺度晶粒描述，证据不足。"
+    },
+    "doi:10.1016/j.matdes.2026.117519": {
+      "aliases": [
+        "doi:10.1016/j.matdes.2026.117519",
+        "title:topology and gradient dependent microstructure superelasticity and permeability of additively manufactured niti tpms metamaterials:2026"
+      ],
+      "fingerprint": "3986fb45eca9e59c38079492a0ff9656bba0fdd85b3ffe6bb9e2ed1e4fd43af1",
+      "is_ncd": false,
+      "summary_zh": "该文研究增材制造的NiTi Gyroid与Diamond型TPMS超材料，Diamond指拓扑结构而非金刚石材料。",
+      "reason": "Diamond为TPMS拓扑名称，与纳米晶金刚石无关。"
+    },
+    "doi:10.5281/zenodo.24242637": {
+      "aliases": [
+        "doi:10.5281/zenodo.24242637",
+        "title:diamond light source bending magnet critical energy and total radiated power at 3 gev:2026"
+      ],
+      "fingerprint": "7f08bf67437ca6ee16526a3659883893a46eed445753c267debb5da0f224b9f6",
+      "is_ncd": false,
+      "summary_zh": "该文重算Diamond Light Source同步辐射光源的临界能量与辐射功率，Diamond为设施名称。",
+      "reason": "Diamond指光源装置，非金刚石材料研究。"
+    },
+    "doi:10.1063/5.0331815": {
+      "aliases": [
+        "doi:10.1063/5.0331815",
+        "title:ultraviolet emission of color centers in various polytypes of 2d boron nitride high pressure study:2026"
+      ],
+      "fingerprint": "78fbee2aa0071d703ee5370cbb115e9d11221cf0e87063586c274523948a399e",
+      "is_ncd": false,
+      "summary_zh": "该文用金刚石压砧研究二维氮化硼多型的缺陷发光，金刚石仅作为高压装置。",
+      "reason": "金刚石仅为压砧工具，研究对象是氮化硼，非NCD/UNCD。"
+    },
+    "doi:10.1103/2r9y-xfmb": {
+      "aliases": [
+        "doi:10.1103/2r9y-xfmb",
+        "title:photoelectrical readout and ramsey interferometry of single shallowly implanted nv centers in diamond:2026"
+      ],
+      "fingerprint": "f37ad847ab73dbf1496e4dea3d70dbd59f973dc2ad4a6bfe6a8f0e4949487693",
+      "is_ncd": false,
+      "summary_zh": "该文研究金刚石中浅植入NV色心的光电读出与Ramsey干涉，属单晶金刚石色心量子器件。",
+      "reason": "未涉及纳米晶/超纳米晶金刚石材料，仅单晶金刚石色心研究。"
+    },
+    "doi:10.1103/hyrk-1ftz": {
+      "aliases": [
+        "doi:10.1103/hyrk-1ftz",
+        "title:collective many body dynamics in a solid state quantum sensor controlled through nanoscale magnetic gradients:2026"
+      ],
+      "fingerprint": "9f715440b560a5659f3afd96c95a9803e5ae545a36454145ca416aeca8dd3d3a",
+      "is_ncd": false,
+      "summary_zh": "该文在金刚石中利用纳米尺度磁场梯度实现稠密电子自旋系综的集体多体动力学。",
+      "reason": "研究对象为金刚石中自旋系综，无NCD/UNCD材料内容。"
+    },
+    "doi:10.1103/physics.19.153": {
+      "aliases": [
+        "doi:10.1103/physics.19.153",
+        "title:winding spins toward better quantum sensing:2026"
+      ],
+      "fingerprint": "48bd15e053df31854162e676b5128359373ea69e30901f166015290725107b2c",
+      "is_ncd": false,
+      "summary_zh": "该文为关于金刚石中自旋螺旋实现稳健集体自旋动力学的观点/新闻短文。",
+      "reason": "非NCD/UNCD材料研究，且属评论性短文。"
+    },
+    "doi:10.1130/g54920.1": {
+      "aliases": [
+        "doi:10.1130/g54920.1",
+        "title:carbonated magmatic wehrlite in the continental lithospheric mantle a birthplace of ferropericlase and native carbon:2026"
+      ],
+      "fingerprint": "1393dc1c0cff9c516e91ee90bffbaa656722cc7c2b708995c5f8607faa1ef68a",
+      "is_ncd": false,
+      "summary_zh": "该文研究西伯利亚金伯利岩中碳酸盐化伟晶岩包体及地幔金刚石形成环境，涉及天然金刚石包裹体。",
+      "reason": "讨论天然金刚石成因与包裹体，非纳米晶/超纳米晶金刚石材料。"
+    },
+    "doi:10.47469/jees.2026.v16.170": {
+      "aliases": [
+        "doi:10.47469/jees.2026.v16.170",
+        "title:current prospective of electrochemical oxidation for the removal of pharmaceutically active compounds from wastewater current issues environmental risks and future strategies:2026"
+      ],
+      "fingerprint": "2bc024bb29808ab47d43eed8f24321a1644c3eab7f92639af6e3b9c2fbf2908a",
+      "is_ncd": false,
+      "summary_zh": "该文综述电化学氧化去除废水中药物活性化合物，硼掺杂金刚石仅作为电极材料之一被提及。",
+      "reason": "BDD为电极背景提及，非NCD/UNCD材料研究主题。"
+    },
+    "doi:10.2478/mspe-2026-0058": {
+      "aliases": [
+        "doi:10.2478/mspe-2026-0058",
+        "title:linking scaffold architecture ion transport and biofilm formation in functionalized tpms scaffolds using a digital twin framework:2026"
+      ],
+      "fingerprint": "a73ab265959cb3a311b16dc5fb8620dc0c134bf96c6956d6ec1425faed30027e",
+      "is_ncd": false,
+      "summary_zh": "该研究使用TPMS羟基磷灰石支架，其中\"diamond\"指金刚石拓扑结构，而非纳米晶金刚石材料。",
+      "reason": "文中的diamond是支架几何构型名称，与NCD/UNCD无关。"
+    },
+    "doi:10.48550/arxiv.2611.22074": {
+      "aliases": [
+        "arxiv:2611.22074",
+        "doi:10.48550/arxiv.2611.22074",
+        "title:electrostatic screening and nitrogen vacancy charge states in boron doped nitrogen doped diamond junctions:2026"
+      ],
+      "fingerprint": "a1020adecee2604a96e2886e23fde4c0d7de1dcac6a67f7fe484e286e6fd9c31",
+      "is_ncd": false,
+      "summary_zh": "该文研究硼掺杂/氮掺杂金刚石结中NV色心的静电屏蔽与电荷态，未涉及纳米晶或超纳米晶金刚石。",
+      "reason": "摘要未出现纳米晶/超纳米晶金刚石或纳米尺度晶粒描述，仅为单晶金刚石掺杂结研究。"
+    },
+    "doi:10.48550/arxiv.2611.23046": {
+      "aliases": [
+        "arxiv:2611.23046",
+        "doi:10.48550/arxiv.2611.23046",
+        "title:frequency multiplexing of purcell enhanced optically coherent nv centers:2026"
+      ],
+      "fingerprint": "039d12f05800e6318eead69145501fb0ac50a204c4f1f4d232b9ad87569f99fa",
+      "is_ncd": false,
+      "summary_zh": "该文将NV色心集成到单片金刚石光子晶体纳米腔中，未涉及纳米晶或超纳米晶金刚石材料。",
+      "reason": "缺少NCD/UNCD或纳米晶粒的明确证据。"
+    },
+    "doi:10.5281/zenodo.24320155": {
+      "aliases": [
+        "doi:10.5281/zenodo.24320155",
+        "title:mechanics of the unified elastic field deterministic derivation of the elementary particle mass spectrum fundamental coupling constants nuclear stereometry and relativistic gravity from two invariants of a cosserat continuum:2026"
+      ],
+      "fingerprint": "09608f67843aaade7177131cd50b622f8ffbfb7b4a6114d114c1f727bc02a54e",
+      "is_ncd": false,
+      "summary_zh": "该文提出统一弹性场理论，仅在折射率举例中提及金刚石，与纳米晶金刚石研究无关。",
+      "reason": "金刚石仅为背景性举例，非NCD/UNCD主题。"
+    },
+    "doi:10.5539/sar.v16n1p8": {
+      "aliases": [
+        "doi:10.5539/sar.v16n1p8",
+        "title:soil phosphorus dynamics plant phosphorus concentrations and yield across 45 rice genotypes in south florida:2026"
+      ],
+      "fingerprint": "c4b5b56e87bc2018526ae16b19530c383b334afd29858a3f8a45ab496c126f23",
+      "is_ncd": false,
+      "summary_zh": "该文研究水稻基因型磷动态，其中\"Diamond\"为水稻品种名称。",
+      "reason": "与纳米晶金刚石无关，Diamond仅为品种名。"
+    },
+    "doi:10.64898/2026.11.16.767033": {
+      "aliases": [
+        "doi:10.64898/2026.11.16.767033",
+        "title:quantification of spin fluctuations during stem cell differentiation using diamond nanopillars:2026"
+      ],
+      "fingerprint": "4bd39a14e7783afc629f3d474d3328d3db273e4114c516e4f4e80dae08d68306",
+      "is_ncd": false,
+      "summary_zh": "该文使用含NV色心的金刚石纳米柱进行量子传感，未研究纳米晶或超纳米晶金刚石材料本身。",
+      "reason": "缺少NCD/UNCD材料或纳米晶粒证据，属NV色心生物传感应用。"
+    },
+    "doi:10.20944/preprints202611.1794.v1": {
+      "aliases": [
+        "doi:10.20944/preprints202611.1794.v1",
+        "title:preparation and performance characterization of superhydrophobic ni diamond composite coatings by magnetic field assisted jet electrodeposition:2026"
+      ],
+      "fingerprint": "71c6e7101b973084f9fe71dbbfc8b3c018aa41cb70b9542cd264b19a35a61c01",
+      "is_ncd": false,
+      "summary_zh": "该文制备镍-金刚石复合镀层，其中金刚石为颗粒填料，未研究NCD/UNCD材料。",
+      "reason": "金刚石颗粒作为复合镀层填料，非纳米晶金刚石膜或材料研究。"
+    },
+    "doi:10.48550/arxiv.2611.24856": {
+      "aliases": [
+        "arxiv:2611.24856",
+        "doi:10.48550/arxiv.2611.24856",
+        "title:raman induced kerr effect and heating in diamond:2026"
+      ],
+      "fingerprint": "0edffe06b175cdc19179de3a5949a263ada7db7f05adfe8e570901a2862ac0f4",
+      "is_ncd": false,
+      "summary_zh": "该文表征金刚石晶体的三阶非线性极化率与拉曼加热，未涉及纳米晶或超纳米晶金刚石。",
+      "reason": "摘要无NCD/UNCD或纳米晶粒描述，为块体金刚石光学研究。"
+    },
+    "doi:10.5281/zenodo.24338146": {
+      "aliases": [
+        "doi:10.5281/zenodo.24338146",
+        "title:nano thermo q phase 1 independent micromagnetic validation and a proposed diamond spin phonon magnon quantum architecture:2026"
+      ],
+      "fingerprint": "09be1922758d225abad99d64b2a086f3d39cc0773f5ebbb4efa07216cefc9561",
+      "is_ncd": false,
+      "summary_zh": "该文为含金刚石色心自旋的量子架构可行性报告，未研究纳米晶或超纳米晶金刚石材料。",
+      "reason": "金刚石仅作为色心自旋载体，缺少NCD/UNCD材料证据。"
+    },
+    "doi:10.1021/acs.cgd.6c00881": {
+      "aliases": [
+        "doi:10.1021/acs.cgd.6c00881",
+        "title:growth of orthorhombic carbon grains on a quasi free sustained substrate at low vacuum conditions:2026"
+      ],
+      "fingerprint": "919c51e0a47e71d04fea1bc6eeb68536d1b3f26296f7304598d19685d253be15",
+      "is_ncd": false,
+      "summary_zh": "该文在离子液体基底上生长正交碳C16与立方金刚石混合晶粒，晶粒约5–10 nm，但未明确为纳米晶金刚石膜或超纳米晶金刚石材料。",
+      "reason": "虽含纳米尺度金刚石晶粒，但主体为正交碳C16相生长，未以NCD/UNCD材料为研究对象，证据不足。"
+    },
+    "doi:10.1038/s41467-026-78803-3": {
+      "aliases": [
+        "doi:10.1038/s41467-026-78803-3",
+        "title:quantum sensing enabled deuterium nmr spectroscopy with nanoscale sensitivity at low magnetic fields:2026"
+      ],
+      "fingerprint": "288ed50941b0e246038269ee6d500b403497ff3fc3a3047f443da8b74fdbf5c8",
+      "is_ncd": false,
+      "summary_zh": "该研究利用金刚石中的氮空位色心实现纳米尺度氘核磁共振谱学，属于量子传感方法学。",
+      "reason": "研究对象是单晶金刚石中的NV色心量子传感，未涉及纳米晶或超纳米晶金刚石材料本身。"
+    },
+    "doi:10.5281/zenodo.24364714": {
+      "aliases": [
+        "doi:10.5281/zenodo.24364714",
+        "title:nano thermo q phase 2 quantum diamond thermal magnonic research computational verification and concept architecture:2026"
+      ],
+      "fingerprint": "96ce636689173519979fbc5fe2651347107f8ed929f757e6a06796cc012ebba9",
+      "is_ncd": false,
+      "summary_zh": "该报告为NV色心与磁振子、热梯度混合量子架构的计算可行性研究，属概念性预印本。",
+      "reason": "讨论工程化金刚石中的NV缺陷量子架构，未研究纳米晶/超纳米晶金刚石材料；且为Zenodo概念报告。"
+    },
+    "doi:10.1016/j.enceco.2026.11.003": {
+      "aliases": [
+        "doi:10.1016/j.enceco.2026.11.003",
+        "title:from microplastic and nanoplastic capture to carbon mineralization in aquatic systems a critical review of treatment technologies:2026"
+      ],
+      "fingerprint": "d0115cbef969d2d82fda153db88b04110efce9959a9d18eb5f11a537d45b7e03",
+      "is_ncd": false,
+      "summary_zh": "该综述评述水中微塑料与纳米塑料的处理技术，包括硼掺杂金刚石阳极氧化。",
+      "reason": "主题为微塑料处理，仅提及硼掺杂金刚石电极，未涉及纳米晶金刚石材料研究。"
+    },
+    "doi:10.1080/26941112.2026.2763204": {
+      "aliases": [
+        "doi:10.1080/26941112.2026.2763204",
+        "title:diamond and related carbon based materials for biomedical devices processing surface engineering and functional interfaces:2026"
+      ],
+      "fingerprint": "894014094551ab6aaa24719487ec68c87802ca404a4402fb510142d8b24a1255",
+      "is_ncd": false,
+      "summary_zh": "该综述广泛讨论晶体金刚石、纳米金刚石、纳米晶与超纳米晶金刚石等多种碳基材料在生物医学器件中的应用。",
+      "reason": "虽提及纳米晶/超纳米晶金刚石，但综述主体是金刚石及碳基材料生物医学器件的广泛主题，NCD/UNCD并非其核心研究对象。"
+    },
+    "doi:10.1103/4y9n-4kww": {
+      "aliases": [
+        "doi:10.1103/4y9n-4kww",
+        "title:transparent conductive electrodes for electrical spin readout in solid state systems:2026"
+      ],
+      "fingerprint": "5b1261b965d3722f1388422de80a0a3778c3938de80b9331f87f4a076edf2007",
+      "is_ncd": false,
+      "summary_zh": "该工作演示在金刚石表面沉积ITO透明电极以实现NV色心自旋的电学读出。",
+      "reason": "研究金刚石表面透明电极与NV色心自旋读出，未涉及纳米晶/超纳米晶金刚石材料。"
+    },
+    "doi:10.5281/zenodo.24392874": {
+      "aliases": [
+        "doi:10.5281/zenodo.24392874",
+        "title:nano thermo q phase 3 multiscale diamond nv magnon thermal architecture verified computational evidence and experimental falsification:2026"
+      ],
+      "fingerprint": "ea4824c3a3c379fe5f7d80de86e80eaf0b9dbbdbaa128e29d95df597b8f9641e",
+      "is_ncd": false,
+      "summary_zh": "该预印本报告金刚石NV自旋与YIG磁振子/热界面的多尺度计算可行性研究。",
+      "reason": "主题为NV色心量子架构计算研究，未研究纳米晶/超纳米晶金刚石材料；且为Zenodo技术预印本。"
+    },
+    "doi:10.5281/zenodo.24430513": {
+      "aliases": [
+        "doi:10.5281/zenodo.24430513",
+        "title:the causal set inverse problem on p g star z prec z discrete cartan soldering galois phason confinement and emergent 4d lorentzian geometry:2026"
+      ],
+      "fingerprint": "76342b5f0762588d4fbfd6f2db0a4c68d8a38e5a7aafc7fc635298f0c16d12f7",
+      "is_ncd": false,
+      "summary_zh": "该文研究因果集理论中的逆问题与离散几何重建。",
+      "reason": "主题为因果集理论与离散洛伦兹几何，与纳米晶金刚石无关。"
+    },
+    "doi:10.5281/zenodo.24447951": {
+      "aliases": [
+        "doi:10.5281/zenodo.24447951",
+        "title:smearing lengths required by targeted coherence in diósi penrose type classical gravity with gaussian smearing:2026"
+      ],
+      "fingerprint": "f3e6ec20d9ae41b0e78d6c7c5b151c77a537d4337667a92b6bca168999e53413",
+      "is_ncd": false,
+      "summary_zh": "该文计算Diósi-Penrose型经典引力模型中所需的高斯抹平长度阈值。",
+      "reason": "主题为量子引力退相干模型，仅以金刚石球作为质量示例，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.21203/rs.3.rs-11426116/v1": {
+      "aliases": [
+        "doi:10.21203/rs.3.rs-11426116/v1",
+        "title:multi pass focused helium ion beam processing for reducing ga fib induced surface damage in single crystal diamond:2026"
+      ],
+      "fingerprint": "314d48af62a5dbebbe8543e6e015e5de762d0a9c1439dd9951969f9226664de7",
+      "is_ncd": false,
+      "summary_zh": "该研究考察聚焦氦离子束后处理以减少单晶金刚石中Ga-FIB诱导的表面损伤。",
+      "reason": "研究对象为单晶金刚石，未涉及纳米晶/超纳米晶金刚石材料。"
+    },
+    "doi:10.5281/zenodo.24459393": {
+      "aliases": [
+        "doi:10.5281/zenodo.24459393",
+        "title:nanocrystalline diamond microbridges with siv centers fabrication characterization and thermal response:2026"
+      ],
+      "fingerprint": "0ea584ae15c8c7cc9729a1998e417d1e21bbf240ce0a321a4e7fe25bc579109f",
+      "is_ncd": true,
+      "summary_zh": "仅据标题，缺少摘要：该工作涉及含SiV-色心的纳米晶金刚石微桥的制备、表征与热响应。",
+      "reason": "标题明确为纳米晶金刚石微桥的制备与表征研究，符合NCD材料研究范围；因缺摘要仅据标题判断。"
+    },
+    "doi:10.1039/d6tb00874g": {
+      "aliases": [
+        "doi:10.1039/d6tb00874g",
+        "title:enhanced odmr thermometry of fluorescent nanodiamonds via nacl assisted oxidation role of particle morphology and surface states:2026"
+      ],
+      "fingerprint": "21d5c70df8c22314609544600d3abc5e082b9932ba4551107c34807c2a0a191c",
+      "is_ncd": false,
+      "summary_zh": "研究荧光纳米金刚石颗粒经氧化处理后的ODMR测温性能，关注颗粒形貌与表面态。",
+      "reason": "研究对象为孤立纳米金刚石颗粒的传感应用，未涉及NCD/UNCD薄膜材料或其形核生长。"
+    },
+    "doi:10.48550/arxiv.2611.33085": {
+      "aliases": [
+        "arxiv:2611.33085",
+        "doi:10.48550/arxiv.2611.33085",
+        "title:signatures of kitaev quantum spin liquid states in α rucl 3 revealed by nitrogen vacancy spin noise spectroscopy:2026"
+      ],
+      "fingerprint": "5a36b7ae802f0930748eed0fdf8553b2be099a7aa2340e646093b64792426ea3",
+      "is_ncd": false,
+      "summary_zh": "利用金刚石NV色心自旋噪声谱探测α-RuCl3纳米片中的Kitaev量子自旋液体特征。",
+      "reason": "金刚石仅作为NV色心量子传感探针，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.48550/arxiv.2611.33360": {
+      "aliases": [
+        "arxiv:2611.33360",
+        "doi:10.48550/arxiv.2611.33360",
+        "title:nitrogen vacancy nuclear magnetic resonance spectroscopy of 15 n spins in potassium nitrite solution:2026"
+      ],
+      "fingerprint": "525ca5d2bfdd9e6fb3619598739d6e4aa52c0fe005d52372d384ccc55d45bc64",
+      "is_ncd": false,
+      "summary_zh": "基于金刚石浅层NV色心的微流控平台检测亚硝酸钾溶液中15N核磁共振信号。",
+      "reason": "金刚石作为NV量子传感基底，未涉及NCD/UNCD材料研究。"
+    },
+    "doi:10.48550/arxiv.2611.33481": {
+      "aliases": [
+        "arxiv:2611.33481",
+        "doi:10.48550/arxiv.2611.33481",
+        "title:infrared absorption magnetometry in a diamond nanocavity demonstration and limits at the nanoscale:2026"
+      ],
+      "fingerprint": "1118e24c7307b24a6a73e8ac3e5bc4e9b85b44babae6c2205e221dddc42937fa",
+      "is_ncd": false,
+      "summary_zh": "在金刚石纳米腔中利用NV单态吸收实现红外吸收磁强计并分析其纳米尺度极限。",
+      "reason": "聚焦金刚石纳米腔NV色心磁传感，未研究NCD/UNCD薄膜材料。"
+    },
+    "doi:10.5281/zenodo.24501231": {
+      "aliases": [
+        "doi:10.5281/zenodo.24501231",
+        "title:离散光魂模型 精确结构 可证伪边界与两次自我否证 exact structure and falsification tests for a discrete light soul model of the muon mass ratio y8 1 中英双语版:2026"
+      ],
+      "fingerprint": "bd24d8a0cc556bc51366a294d28bf1e1ff23d33ba1e066f5dac6bd8855748b33",
+      "is_ncd": false,
+      "summary_zh": "提出离散光魂模型解释缪子质量比，并在三维金刚石格点上做蒙特卡洛否证测试。",
+      "reason": "金刚石格点仅为理论模型晶格，与NCD/UNCD材料无关。"
+    },
+    "doi:10.1103/bkfq-z5mt": {
+      "aliases": [
+        "doi:10.1103/bkfq-z5mt",
+        "title:anomalous heat capacity and phonon density of states of superhard nanostructured cubic boron nitride:2026"
+      ],
+      "fingerprint": "8106c42c6e73be6e75cad3331eb78f414601b7a303753693307731d5d5a2dc24",
+      "is_ncd": false,
+      "summary_zh": "研究超硬纳米结构立方氮化硼的异常热容与声子态密度。",
+      "reason": "研究对象为纳米结构cBN，金刚石仅作硬度参照，非NCD/UNCD。"
+    },
+    "doi:10.48550/arxiv.2611.34321": {
+      "aliases": [
+        "arxiv:2611.34321",
+        "doi:10.48550/arxiv.2611.34321",
+        "title:on the performance of nanoscale detection methods in nv center spectroscopy:2026"
+      ],
+      "fingerprint": "f5b8d1af2cd98ca1066e6490b0efa41b51c5ca2c5d08bce300d462a1c957c4ba",
+      "is_ncd": false,
+      "summary_zh": "统一比较Qdyne、CS、MCS和CASR等NV色心纳米尺度核磁检测协议的灵敏度。",
+      "reason": "讨论金刚石NV色心传感协议，未研究NCD/UNCD材料。"
+    },
+    "doi:10.1007/s42405-026-01328-y": {
+      "aliases": [
+        "doi:10.1007/s42405-026-01328-y",
+        "title:optimization of monolithic flexure supported structures of optical mirror:2026"
+      ],
+      "fingerprint": "bd4392eea2ad1f2721986693420d7c14a992d6f50d02adecfc5ed62f0f7e85fd",
+      "is_ncd": false,
+      "summary_zh": "优化光学反射镜的单体柔性支撑结构以降低面形误差。",
+      "reason": "仅使用金刚石车削加工工艺，与NCD/UNCD材料无关。"
+    },
+    "doi:10.48550/arxiv.2611.35554": {
+      "aliases": [
+        "arxiv:2611.35554",
+        "doi:10.48550/arxiv.2611.35554",
+        "title:numerical investigation of avalanche interaction with obstacle arrays effects of obstacle height width and shape on flow dynamics:2026"
+      ],
+      "fingerprint": "bf256cc0d0ea4dc21bc572ba369b58acd601e283b71c855a1390d050c1683867",
+      "is_ncd": false,
+      "summary_zh": "数值研究雪崩与障碍物阵列相互作用，比较圆柱、薄长方体与菱形长方体障碍物。",
+      "reason": "菱形障碍物为宏观几何形状，与纳米晶金刚石无关。"
+    },
+    "doi:10.48550/arxiv.2611.36672": {
+      "aliases": [
+        "arxiv:2611.36672",
+        "doi:10.48550/arxiv.2611.36672",
+        "title:an ai scientist for autonomous quantum microscopy of magnetic minerals:2026"
+      ],
+      "fingerprint": "b864cb208b0b474f58bfe3305310cf73d77bca41f1b54b7c894284689addd5ea",
+      "is_ncd": false,
+      "summary_zh": "开发AI科学家自主操作量子金刚石显微镜研究磁性矿物。",
+      "reason": "金刚石作为量子显微成像平台，未涉及NCD/UNCD材料研究。"
+    },
+    "doi:10.5281/zenodo.24546724": {
+      "aliases": [
+        "doi:10.5281/zenodo.24546724",
+        "title:when solid state qubits meet biological qubits a pulsed quantum microscope for single cells:2026"
+      ],
+      "fingerprint": "d7a1af63793206904b9e0e567b1fac363967e50d33620444a4ebbf57034e4d5b",
+      "is_ncd": false,
+      "summary_zh": "该文报道脉冲量子显微镜，同时成像细胞内生物量子比特与纳米金刚石中的NV色心，纳米金刚石仅作为NV传感器载体使用。",
+      "reason": "研究主体是量子显微成像平台与NV色心传感，未涉及纳米晶金刚石/超纳米晶金刚石薄膜的制备、生长或材料性质，纳米金刚石颗粒只是被动使用，故不符合。"
+    },
+    "doi:10.5281/zenodo.24547202": {
+      "aliases": [
+        "doi:10.5281/zenodo.24547202",
+        "title:project genesis icosahedral triple core micro fusion coaxial relay infrastructure technical manifesto generation iv compact aneutronic power relay architecture:2026"
+      ],
+      "fingerprint": "43e54fe2b7bb17355f3fca1ce3cb9d85c9c55054ed96a58e306d9e75b9d8e44e",
+      "is_ncd": false,
+      "summary_zh": "该文为聚变-中继基础设施技术宣言，仅在CVD金刚石窗口、金刚石超表面和同位素纯12C纳米金刚石表皮等处提及金刚石。",
+      "reason": "金刚石仅作为器件窗口/光学元件材料被顺带提及，未研究纳米晶或超纳米晶金刚石材料本身，且无晶粒尺度证据，故排除。"
+    },
+    "doi:10.5281/zenodo.24547243": {
+      "aliases": [
+        "doi:10.5281/zenodo.24547243",
+        "title:nv quantum sensors track the microenvironment of living cells at super resolution:2026"
+      ],
+      "fingerprint": "f9a78cb241b11495b9f51f1bae5ae53a5efb7b1819ca4592478d3d843b5625d5",
+      "is_ncd": false,
+      "summary_zh": "该文将荧光纳米金刚石中的NV色心与结构光照明显微结合，实现细胞内超分辨量子传感。",
+      "reason": "研究对象是纳米金刚石颗粒中的NV色心作为生物传感器，未涉及NCD/UNCD薄膜或块体材料的生长、成核与性质，故不符合。"
+    },
+    "doi:10.5281/zenodo.24548113": {
+      "aliases": [
+        "doi:10.5281/zenodo.24548113",
+        "title:molecular quantum sensors measure temperature differences inside cancer cell nuclei:2026"
+      ],
+      "fingerprint": "390f96fa58a6dceb6881c8993ebb8bc41760dd676ae443d9b70531c4088be567",
+      "is_ncd": false,
+      "summary_zh": "该文用并五苯分子自旋传感器测量癌细胞核内温度，纳米金刚石仅作为对比参照。",
+      "reason": "核心材料是分子量子传感器而非纳米晶金刚石，纳米金刚石只用于性能比较，未研究NCD/UNCD材料，故排除。"
+    },
+    "doi:10.5281/zenodo.24549618": {
+      "aliases": [
+        "doi:10.5281/zenodo.24549618",
+        "title:nanodiamonds enable two dimensional nv spin imaging along the intestine of living c elegans:2026"
+      ],
+      "fingerprint": "aff0c3533f993e4c727de36ac58afcc8dc44c4a1de777e5389c4b36ea72c5b36",
+      "is_ncd": false,
+      "summary_zh": "该文通过调控聚甘油包覆纳米金刚石的表面电荷，在秀丽隐杆线虫肠道内实现NV自旋的二维ODMR成像。",
+      "reason": "研究聚焦纳米金刚石颗粒的表面修饰与体内量子传感应用，未涉及NCD/UNCD薄膜或块体材料的生长与性质，故不符合。"
+    },
+    "doi:10.5281/zenodo.24550988": {
+      "aliases": [
+        "doi:10.5281/zenodo.24550988",
+        "title:diamond quantum sensors detect spin fluctuations associated with stem cell differentiation:2026"
+      ],
+      "fingerprint": "b0c45b6444b2d7e84fe8f90d320f0f132c942fd43d30bef2923d912abe6fa429",
+      "is_ncd": false,
+      "summary_zh": "该文在金刚石纳米柱中固定NV色心，配对测量干细胞分化相关的自旋涨落。",
+      "reason": "所用材料为单晶金刚石纳米柱中的NV色心传感器，未涉及纳米晶/超纳米晶金刚石材料研究，故排除。"
+    },
+    "doi:10.5281/zenodo.24551334": {
+      "aliases": [
+        "doi:10.5281/zenodo.24551334",
+        "title:diamond quantum sensors improve deuterium nmr spin number sensitivity by up to eight orders of magnitude:2026"
+      ],
+      "fingerprint": "9099852bbc391d5ae3aa03b4c1bd5761c884bf3b5e257c7164d99020f5186bb4",
+      "is_ncd": false,
+      "summary_zh": "该文利用金刚石近表面NV色心实现低场氘核四极NMR谱检测，灵敏度提升多个数量级。",
+      "reason": "研究主体是NV色心量子传感与NMR方法，金刚石为同位素富集单晶衬底，未研究NCD/UNCD材料，故不符合。"
+    },
+    "doi:10.5281/zenodo.24571983": {
+      "aliases": [
+        "doi:10.5281/zenodo.24571983",
+        "title:integrating energy efficient light sources and sensors with room temperature quantum devices applications in medical diagnostics battery monitoring and quantum communications 省エネ光源 センサ技術と常温量子デバイスの統合 医療計測 バッテリー診断 通信分野への応用展望:2026"
+      ],
+      "fingerprint": "2062a215eb6ce9ab0a9664b5250feca5fd0a4691bfb6d1708da44adf12369ed2",
+      "is_ncd": false,
+      "summary_zh": "该文提出节能光源与常温量子器件（以金刚石NV色心为代表）集成的应用框架，涉及医疗、电池与通信。",
+      "reason": "属系统应用展望，金刚石NV色心仅作为常温量子器件示例，未研究纳米晶金刚石材料本身，故排除。"
+    },
+    "doi:10.1002/adom.72122": {
+      "aliases": [
+        "doi:10.1002/adom.72122",
+        "title:high pressure spin spectroscopy and sensing in monolithic silicon carbide anvil cells:2026"
+      ],
+      "fingerprint": "c1baef4610534d5513a9141478af9ff57a44c909fb5006b0f2cf74e0c27f8df9",
+      "is_ncd": false,
+      "summary_zh": "该文研制单片碳化硅压砧电池，在砧面下约30 nm植入自旋缺陷，实现高压下的ODMR自旋谱与传感。",
+      "reason": "材料平台为碳化硅而非金刚石，虽提及金刚石NV压砧作为背景，但未研究NCD/UNCD材料，故不符合。"
+    },
+    "doi:10.48550/arxiv.2611.36877": {
+      "aliases": [
+        "arxiv:2611.36877",
+        "doi:10.48550/arxiv.2611.36877",
+        "title:boundary controlled algebraic vorticity order in shakti artificial spin ice:2026"
+      ],
+      "fingerprint": "f38993bc231eedf6db344393ec93f2d504b60882d00f362ebe0b06989f0a36c8",
+      "is_ncd": false,
+      "summary_zh": "该文研究Shakti人工自旋冰基态中的涡量代数序及其与边界和Aztec-diamond几何的关系。",
+      "reason": "研究对象是纳米磁岛阵列自旋冰，标题中的diamond指样品几何形状，与纳米晶金刚石材料无关，故排除。"
+    },
+    "doi:10.5281/zenodo.24576024": {
+      "aliases": [
+        "doi:10.5281/zenodo.24576024",
+        "title:project genesis the chaos key architecture a technical manifesto on passive multi domain cryptographic access systems:2026"
+      ],
+      "fingerprint": "0f9f41d89997f81b759d2a3d2e44dbdd5e81a5a25b1915f6ec09fef34c08b6bf",
+      "is_ncd": false,
+      "summary_zh": "该文为密码访问控制系统的技术宣言，仅提及金刚石粉尘PUF与金刚石陶瓷外壳，未研究纳米晶或超纳米晶金刚石薄膜材料。",
+      "reason": "金刚石仅作为器件装饰/防伪材料被提及，无NCD/UNCD材料研究证据。"
+    },
+    "doi:10.5281/zenodo.24581202": {
+      "aliases": [
+        "doi:10.5281/zenodo.24581202",
+        "title:project genesis the chaos eternal clock temporal lock architecture a technical manifesto on self powered nuclear chronometry biomimetic armor and relativistic spacetime navigation:2026"
+      ],
+      "fingerprint": "84c985a2edfd07d98e282d354afa6849cae07e821db292f3e61bedf2f829801c",
+      "is_ncd": false,
+      "summary_zh": "该文为核钟与时间锁架构宣言，仅提及金刚石陶瓷与金刚石粉尘PUF，未涉及纳米晶金刚石材料研究。",
+      "reason": "金刚石仅为外壳材料背景提及，非NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.24584095": {
+      "aliases": [
+        "doi:10.5281/zenodo.24584095",
+        "title:updates from the beilstein institut:2026"
+      ],
+      "fingerprint": "209f55792591edc960422dc2333e0836d224ca9f3471ecdc5f0213da81c3d01a",
+      "is_ncd": false,
+      "summary_zh": "该文介绍Beilstein-Institut的开放获取期刊与标准化项目，与纳米晶金刚石研究无关。",
+      "reason": "内容为出版机构动态，无NCD/UNCD材料内容。"
+    },
+    "doi:10.1002/advs.78782": {
+      "aliases": [
+        "doi:10.1002/advs.78782",
+        "title:dense fluorination of nanodiamonds for quantum sensing:2026"
+      ],
+      "fingerprint": "34e38a5c0446456451d1236127230c8a8460eb295c3af97d1217088a71a56f51",
+      "is_ncd": false,
+      "summary_zh": "该文研究高压高温纳米金刚石颗粒的氟化表面处理以稳定NV色心用于量子传感，主体为孤立纳米金刚石颗粒。",
+      "reason": "研究对象为纳米金刚石颗粒表面化学，未研究NCD/UNCD薄膜或块体材料。"
+    },
+    "doi:10.5281/zenodo.24612489": {
+      "aliases": [
+        "doi:10.5281/zenodo.24612489",
+        "title:project sovereign genesis neural skin interface v2 0 gen hex a comprehensive cern ohl s technical manifesto in bio solar mechatronics parts 1 6:2026"
+      ],
+      "fingerprint": "e3b0a20a09833be718a8c0b3366b88098ba6e3f91a73e045f42d33db12947b10",
+      "is_ncd": false,
+      "summary_zh": "该文为神经皮肤接口技术宣言，仅提及金刚石相关屏蔽与陶瓷材料，未研究纳米晶金刚石。",
+      "reason": "金刚石仅为器件材料背景提及，无NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.24646460": {
+      "aliases": [
+        "doi:10.5281/zenodo.24646460",
+        "title:project sovereign genesis a gaia initiative manifesto gen hex bio solar mechatronics the dynamic horticultural sphere:2026"
+      ],
+      "fingerprint": "95e399941f601d9bd6f63d634d0c831ce1b9307978aacc76df8cc1aaa86f8c7f",
+      "is_ncd": false,
+      "summary_zh": "该文为园艺球体开放硬件宣言，仅提及金刚石掺杂陶瓷膜，未涉及纳米晶金刚石材料研究。",
+      "reason": "金刚石仅为背景材料提及，非NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.24661411": {
+      "aliases": [
+        "doi:10.5281/zenodo.24661411",
+        "title:arbok tegasic tega sic:2026"
+      ],
+      "fingerprint": "4b9c7bb58b40f303f0bbc2398cc563a57133fbfa3b3d0b47b6b803489b7cd6c4",
+      "is_ncd": false,
+      "summary_zh": "该文介绍碳化硅陶瓷增韧复合材料，仅将金刚石作为硬度参照提及，未研究纳米晶金刚石。",
+      "reason": "主体为SiC复合材料，金刚石仅为对比背景。"
+    },
+    "doi:10.1063/5.0349986": {
+      "aliases": [
+        "doi:10.1063/5.0349986",
+        "title:optically modulated nonlinear electrical transport of α ga2o3 boron doped diamond heterojunction in deep ultraviolet region with indirect tunneling effect:2026"
+      ],
+      "fingerprint": "b0a8289a31819974f7316c698c928fd0b0919d9c53cf145adccc2dd45755e3c7",
+      "is_ncd": false,
+      "summary_zh": "该文研究α-Ga2O3/重硼掺杂金刚石异质结深紫外光电探测器，金刚石为单晶重掺杂衬底，未涉及纳米晶金刚石。",
+      "reason": "使用重硼掺杂金刚石衬底，无NCD/UNCD材料证据。"
+    },
+    "doi:10.1063/5.0365345": {
+      "aliases": [
+        "doi:10.1063/5.0365345",
+        "title:a wavelength controlled three terminal hybrid lateral vertical diamond photoconductive switch:2026"
+      ],
+      "fingerprint": "1acc6f5a366b1402f8fd48dee89f248ca3920748eee1d20191ea9c84afe5b8f6",
+      "is_ncd": false,
+      "summary_zh": "该文演示本征金刚石衬底上的三端混合横向-纵向光电导开关，未涉及纳米晶或超纳米晶金刚石。",
+      "reason": "使用本征金刚石衬底，无NCD/UNCD材料描述。"
+    },
+    "doi:10.1088/1402-4896/aec907": {
+      "aliases": [
+        "doi:10.1088/1402-4896/aec907",
+        "title:optical and thermal design of diamond add drop microring resonators for multi band integrated photonics:2026"
+      ],
+      "fingerprint": "13d275a9a55931a85fc9b9f1e3c6efd786cd865337139934756c559bb968a376",
+      "is_ncd": false,
+      "summary_zh": "该文设计金刚石add-drop微环谐振器的光学与热学特性，未涉及纳米晶或超纳米晶金刚石材料。",
+      "reason": "仅讨论金刚石光子器件设计，无NCD/UNCD证据。"
+    },
+    "doi:10.1016/j.diamond.2026.114387": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114387",
+        "title:systematic investigation of the relaxometric responses of fnds to sper no as a controlled radical challenge for nv nanodiamond quantum sensors:2027"
+      ],
+      "fingerprint": "543884218f877f8fb9d981d7ad55c781cbe77bea076da1cbce52eb3bc49f1369",
+      "is_ncd": false,
+      "summary_zh": "该研究系统考察荧光纳米金刚石（FNDs）中NV色心对SPER/NO自由基的T1弛豫响应，用于量子传感方法学优化。",
+      "reason": "研究对象为含NV色心的纳米金刚石颗粒用于量子传感，未涉及NCD/UNCD薄膜、涂层或块体纳米晶材料的生长、成核或性质，属于孤立纳米金刚石颗粒应用，不符合纳入标准。"
+    },
+    "doi:10.1016/j.diamond.2026.114457": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114457",
+        "title:study of photoionization and optical recharging of nv centers in n irradiated diamond via photoluminescence spectroscopy:2027"
+      ],
+      "fingerprint": "b5f1756394e5cf2821d6969b86fbf507b1002853beba49e85658ef04c08d3922",
+      "is_ncd": false,
+      "summary_zh": "该工作研究氮离子注入CVD单晶金刚石中NV色心的光致电离与光学再充电，通过光致发光谱评估电荷态分布。",
+      "reason": "研究材料为CVD单晶金刚石（体单晶），未使用纳米晶/超纳米晶表述或纳米尺度晶粒描述，不能确立NCD/UNCD，故排除。"
+    },
+    "doi:10.1016/j.freeradbiomed.2026.11.013": {
+      "aliases": [
+        "doi:10.1016/j.freeradbiomed.2026.11.013",
+        "title:using diamond relaxometry to measure free radicals on human single spermatozoa from boar to human:2027"
+      ],
+      "fingerprint": "bdc27dedcc13be242a8442d5f61eede3f2daae8340c846148547896e60f28654",
+      "is_ncd": false,
+      "summary_zh": "该研究将基于荧光纳米金刚石NV色心的金刚石弛豫测量法优化并转化用于人类单个精子细胞自由基检测。",
+      "reason": "属于孤立纳米金刚石颗粒在生物医学传感中的应用，未研究NCD/UNCD材料本身或其成核/生长，不符合纳入标准。"
+    },
+    "doi:10.1016/j.fusengdes.2026.116134": {
+      "aliases": [
+        "doi:10.1016/j.fusengdes.2026.116134",
+        "title:a novel tungsten coated diamond composite design for nuclear fusion applications:2027"
+      ],
+      "fingerprint": "4a29336f3c4b8101459df3e6f749c07c61b0579d7e41d753c0e80802e7cd0932",
+      "is_ncd": false,
+      "summary_zh": "该研究在CVD金刚石基底上制备钨涂层复合材料，并表征界面结合与热性能，面向聚变等离子体 facing 材料。",
+      "reason": "所用基底为CVD金刚石，未明确为纳米晶/超纳米晶金刚石，也无纳米尺度晶粒描述，不能确立NCD/UNCD，故排除。"
     }
   },
   "outbox": {
@@ -14156,6 +15035,42 @@
       "created_at": "2026-11-27T21:40:32.929090+00:00",
       "sent_at": "2026-11-27T21:40:38.223888+00:00",
       "delivery_attempts": 1
+    },
+    "doi:10.1016/j.diamond.2026.114363": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114363",
+        "title:towards spatially selective plasma modification of three dimensional carbon based microelectrode arrays:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "Towards spatially selective plasma modification of three-dimensional carbon-based microelectrode arrays\n期刊：Diamond and Related Materials\n题录日期：2026-11-04\n摘要：该文提出利用样品几何与衬底支架设计实现三维碳基微电极阵列的空间选择性等离子体改性，并演示了导电B-NCD-like涂层的选择性沉积与Parylene-C的选择性刻蚀。\n入选依据：明确涉及类硼掺杂纳米晶金刚石（B-NCD-like）涂层的等离子体沉积与图案化，属NCD材料加工研究。\nDOI：10.1016/j.diamond.2026.114363",
+      "url": "https://doi.org/10.1016/j.diamond.2026.114363",
+      "created_at": "2026-12-02T03:41:02.042717+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
+    },
+    "doi:10.1039/d6cp02578a": {
+      "aliases": [
+        "doi:10.1039/d6cp02578a",
+        "title:thermal rectification by nanoscale design overcoming bulk limitations:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "Thermal rectification by nanoscale design: overcoming bulk limitations\n期刊：Physical Chemistry Chemical Physics\n题录日期：2026-11-04\n摘要：该文结合晶格动力学与Callaway输运模型，利用纳米晶硅与纳米晶金刚石中声子边界散射导致的非单调尺寸依赖热导率，实现硅-金刚石结最大整流比1.913。\n入选依据：明确研究纳米晶金刚石（晶粒120-220 nm）的热输运与热整流性质，属NCD材料物性研究。\nDOI：10.1039/d6cp02578a",
+      "url": "https://doi.org/10.1039/d6cp02578a",
+      "created_at": "2026-12-02T03:41:02.042717+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
+    },
+    "doi:10.5281/zenodo.24459393": {
+      "aliases": [
+        "doi:10.5281/zenodo.24459393",
+        "title:nanocrystalline diamond microbridges with siv centers fabrication characterization and thermal response:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "Nanocrystalline diamond microbridges with SiV- centers: fabrication, characterization and thermal response\n期刊：Zenodo (CERN European Organization for Nuclear Research)\n题录日期：2026-11-23\n摘要：仅据标题，缺少摘要：该工作涉及含SiV-色心的纳米晶金刚石微桥的制备、表征与热响应。\n入选依据：标题明确为纳米晶金刚石微桥的制备与表征研究，符合NCD材料研究范围；因缺摘要仅据标题判断。\nDOI：10.5281/zenodo.24459393",
+      "url": "https://doi.org/10.5281/zenodo.24459393",
+      "created_at": "2026-12-02T03:41:02.042717+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
     }
   },
   "usage": [
@@ -14341,6 +15256,14 @@
       "prompt_tokens": 1010,
       "completion_tokens": 222,
       "total_tokens": 1232,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-02",
+      "requests": 12,
+      "prompt_tokens": 85098,
+      "completion_tokens": 9951,
+      "total_tokens": 95049,
       "token_usage_complete": true
     }
   ]
