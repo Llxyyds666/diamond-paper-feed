@@ -15045,8 +15045,8 @@
       "body": "Towards spatially selective plasma modification of three-dimensional carbon-based microelectrode arrays\n期刊：Diamond and Related Materials\n题录日期：2026-11-04\n摘要：该文提出利用样品几何与衬底支架设计实现三维碳基微电极阵列的空间选择性等离子体改性，并演示了导电B-NCD-like涂层的选择性沉积与Parylene-C的选择性刻蚀。\n入选依据：明确涉及类硼掺杂纳米晶金刚石（B-NCD-like）涂层的等离子体沉积与图案化，属NCD材料加工研究。\nDOI：10.1016/j.diamond.2026.114363",
       "url": "https://doi.org/10.1016/j.diamond.2026.114363",
       "created_at": "2026-12-02T03:41:02.042717+00:00",
-      "sent_at": null,
-      "delivery_attempts": 0
+      "sent_at": "2026-12-02T03:42:10.675668+00:00",
+      "delivery_attempts": 1
     },
     "doi:10.1039/d6cp02578a": {
       "aliases": [
@@ -15057,8 +15057,8 @@
       "body": "Thermal rectification by nanoscale design: overcoming bulk limitations\n期刊：Physical Chemistry Chemical Physics\n题录日期：2026-11-04\n摘要：该文结合晶格动力学与Callaway输运模型，利用纳米晶硅与纳米晶金刚石中声子边界散射导致的非单调尺寸依赖热导率，实现硅-金刚石结最大整流比1.913。\n入选依据：明确研究纳米晶金刚石（晶粒120-220 nm）的热输运与热整流性质，属NCD材料物性研究。\nDOI：10.1039/d6cp02578a",
       "url": "https://doi.org/10.1039/d6cp02578a",
       "created_at": "2026-12-02T03:41:02.042717+00:00",
-      "sent_at": null,
-      "delivery_attempts": 0
+      "sent_at": "2026-12-02T03:42:10.675668+00:00",
+      "delivery_attempts": 1
     },
     "doi:10.5281/zenodo.24459393": {
       "aliases": [
@@ -15069,8 +15069,8 @@
       "body": "Nanocrystalline diamond microbridges with SiV- centers: fabrication, characterization and thermal response\n期刊：Zenodo (CERN European Organization for Nuclear Research)\n题录日期：2026-11-23\n摘要：仅据标题，缺少摘要：该工作涉及含SiV-色心的纳米晶金刚石微桥的制备、表征与热响应。\n入选依据：标题明确为纳米晶金刚石微桥的制备与表征研究，符合NCD材料研究范围；因缺摘要仅据标题判断。\nDOI：10.5281/zenodo.24459393",
       "url": "https://doi.org/10.5281/zenodo.24459393",
       "created_at": "2026-12-02T03:41:02.042717+00:00",
-      "sent_at": null,
-      "delivery_attempts": 0
+      "sent_at": "2026-12-02T03:42:10.675668+00:00",
+      "delivery_attempts": 1
     }
   },
   "usage": [
