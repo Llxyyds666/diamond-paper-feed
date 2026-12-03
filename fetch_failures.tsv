@@ -1,4 +1,12 @@
 timestamp	category	url	detail
-2026-12-02T02:38:32.591167+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10427&sortOrder=newest	feed contained no entries
-2026-12-02T02:38:34.275804+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=543&sortOrder=newest	feed contained no entries
-2026-12-02T02:38:58.654934+00:00	http_403	https://export.arxiv.org/api/query?search_query=%28all%3A%22diamond%22%29+AND+submittedDate%3A%5B202611010000+TO+300001010000%5D&start=0&max_results=2000&sortBy=submittedDate&sortOrder=descending	HTTP 403
+2026-12-03T07:27:36.167323+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10836&sortOrder=newest	feed contained no entries
+2026-12-03T07:27:47.189262+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10853&sortOrder=newest	feed contained no entries
+2026-12-03T07:27:58.244582+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10854&sortOrder=newest	feed contained no entries
+2026-12-03T07:28:09.479158+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=11051&sortOrder=newest	feed contained no entries
+2026-12-03T07:28:20.576087+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=11664&sortOrder=newest	feed contained no entries
+2026-12-03T07:28:31.636480+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=12274&sortOrder=newest	feed contained no entries
+2026-12-03T07:28:42.770850+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=12598&sortOrder=newest	feed contained no entries
+2026-12-03T07:28:53.866634+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=340&sortOrder=newest	feed contained no entries
+2026-12-03T07:29:04.944220+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=40823&sortOrder=newest	feed contained no entries
+2026-12-03T07:29:43.590337+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10427&sortOrder=newest	feed contained no entries
+2026-12-03T07:29:54.634375+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=543&sortOrder=newest	feed contained no entries
