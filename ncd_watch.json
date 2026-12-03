@@ -15193,8 +15193,8 @@
       "body": "Nanodiamond Thin Film Growth Inside an Inverse Mold\n期刊：arXiv\n题录日期：2026-11-30\n摘要：该文研究在三角形沟槽反模具内进行纳米金刚石薄膜沉积，提出沟槽填充不均匀、空洞形成与夹断的机制，并建立生长动力学模型。\n入选依据：标题与摘要明确涉及纳米金刚石薄膜生长及成核/沉积动力学，属于NCD生长研究。\nDOI：暂无 DOI",
       "url": "https://arxiv.org/abs/2612.00557",
       "created_at": "2026-12-03T08:21:42.399567+00:00",
-      "sent_at": null,
-      "delivery_attempts": 0
+      "sent_at": "2026-12-03T08:21:52.829595+00:00",
+      "delivery_attempts": 1
     },
     "doi:10.21203/rs.3.rs-11854079/v1": {
       "aliases": [
@@ -15205,8 +15205,8 @@
       "body": "Fabrication and electrochemical performance of boron-doped diamond electrodes on silicate–SiC composite ceramic substrates\n期刊：Research Square\n题录日期：2026-12-01\n摘要：该文在硅酸盐–SiC复合陶瓷衬底上经纳米金刚石播种后以MPCVD沉积硼掺杂金刚石电极，并表征其结构与电化学性能。\n入选依据：明确涉及纳米金刚石播种与金刚石薄膜沉积，属于NCD成核/生长及应用研究。\nDOI：10.21203/rs.3.rs-11854079/v1",
       "url": "https://doi.org/10.21203/rs.3.rs-11854079/v1",
       "created_at": "2026-12-03T08:21:42.399567+00:00",
-      "sent_at": null,
-      "delivery_attempts": 0
+      "sent_at": "2026-12-03T08:21:52.829595+00:00",
+      "delivery_attempts": 1
     }
   },
   "usage": [
