@@ -138,7 +138,8 @@ python -m diamond_feed.summarize --config paper_feed_config.json --state state.j
 
 1. 选择 **Collect diamond literature**，点击 **Run workflow**，分支选 `main`。它会测试、采集并仅提交 `filtered_feed.xml`、`state.json` 和 `fetch_failures.tsv`。
 2. 等采集完成后选择 **Summarize diamond literature**，点击 **Run workflow**，分支选 `main`。它会按每日 100 篇候选上限处理队列，并仅提交 `ai_summary_feed.xml`、`ai_summary.html`、`device_focus_feed.xml`、`ai_usage.json` 和 `state.json`。
-3. 在日志和 `ai_usage.json` 中确认 `candidates <= 100`，检查实际 `requests` 和 token 用量，并确认工作流没有输出凭据。`requests` 是实际尝试次数，不再作为停止任务的每日配额。
+3. 选择 **Track all NCD papers through Bark** 可独立筛选 NCD/UNCD，并更新 `ncd_feed.xml`；该步照常处理 Bark 待发队列，不需要借此重新发送历史成功通知。
+4. 在日志和 `ai_usage.json` 中确认 `candidates <= 100`，检查实际 `requests` 和 token 用量，并确认工作流没有输出凭据。`requests` 是实际尝试次数，不再作为停止任务的每日配额。
 
 定时计划为：采集每 6 小时一次；摘要每天 UTC 00:00，即 Asia/Shanghai 08:00。两个工作流共用同一并发组并在推送前 rebase，避免同一分支重叠写状态。
 
@@ -168,6 +169,7 @@ Bark 通过官方 JSON 端点 `https://api.day.app/push` 发送固定两条消�
 - 高召回 RSS：<https://llxyyds666.github.io/diamond-paper-feed/filtered_feed.xml>
 - AI 精选 RSS：<https://llxyyds666.github.io/diamond-paper-feed/ai_summary_feed.xml>
 - 三个器件方向精选 RSS：<https://llxyyds666.github.io/diamond-paper-feed/device_focus_feed.xml>
+- NCD/UNCD 专项 RSS：<https://llxyyds666.github.io/diamond-paper-feed/ncd_feed.xml>
 - 中文摘要页：<https://llxyyds666.github.io/diamond-paper-feed/ai_summary.html>
 
 在 Zotero 中选择 **File → New Library → New Feed → From URL**（中文界面为“文件 → 新建文献库 → 新建订阅 → 从 URL”），粘贴上面的任一 RSS 地址并保存。刚入门且主要跟踪导师指定方向时，建议优先订阅三个器件方向精选 RSS；需要观察整个金刚石领域时再订阅综合 AI RSS 或高召回 RSS。若 Pages 刚启用返回 404，等待本次 Pages 部署完成后刷新。
@@ -192,17 +194,17 @@ python -m diamond_feed.promote --report evaluations/34175877785/report.json --st
 
 此命令不需要 API Key，不请求模型；它先校验报告完成状态、记录身份、标题/摘要输入及重复别名的一致性，再同步既有判定并移除已处理队列项。综合 RSS、HTML、器件方向 RSS 和状态作为同一组原子发布，反复导入不产生重复。`ai_usage.json` 不会改写：评测已产生的请求和费用仍保存在原评测目录，不能记成离线同步的新消费。原始评测结果保持不变。
 
-## NCD/UNCD 全量 Bark 追踪
+## NCD/UNCD Bark 追踪和专项 RSS
 
 从 2026-11-06 起，新增独立的 `Track all NCD papers through Bark` 工作流，每六小时检查完整采集库中的近期论文（默认真实发表日期最近 30 天；不因近期重索引而补推多年旧文）。DeepSeek 对 NCD/UNCD 候选逐篇判断，覆盖生长、成核、加工、热学、掺杂、器件、电化学及其他应用；符合条件的研究论文、综述、会议论文、学位论文和预印本全部推送，不做每日最佳排名，不受综合日报每天 100 篇候选或三个器件方向限制。只有纳米金刚石分散颗粒、数据附件、封面目录及无关缩写等不会作为 NCD 论文推送。覆盖范围以现有采集来源可获取的题名、摘要为准。
 
-该流程向 DeepSeek 提供完整原始摘要，缺失时先尝试已有的 Semantic Scholar/OpenAIRE 补全；仍缺摘要而题名明确属于 NCD 时，通知标明“仅据标题，缺少摘要”。中文与 NCD/UNCD 缩写也参与采集预筛。原有综合 RSS、三个器件方向 RSS、每日统计及每日最佳论文继续运行。
+该流程向 DeepSeek 提供完整原始摘要，缺失时先尝试已有的 Semantic Scholar/OpenAIRE 补全；仍缺摘要而题名明确属于 NCD 时，通知标明“仅据标题，缺少摘要”。中文与 NCD/UNCD 缩写也参与采集预筛。另有独立 `ncd_feed.xml`，仅列出 NCD 审核通过的论文，不包含单纯推送测试。
 
 每篇一条 Bark，包含标题、期刊、题录日期、中文摘要、NCD 入选依据和 DOI；点击通知进入 DOI 或论文网页。每轮最多尝试投递 10 条，其余保留待发；这个限制不减少筛选篇数，也不增加每日 API 请求总上限。没有新增 NCD 时不额外发送空通知。
 
 入选看实际研究的材料。一个示例：制备并表征 UNCD 神经电极的论文可以推；罗列多种电极材料、仅顺带提及 UNCD 的综述不推。薄膜厚度、种晶尺寸、期刊名和孤立的 `nanodiamond` 字样不能单独证明最终样品是 NCD。题名明确的 NCD 生长、热学和力学研究不用硬套三个器件方向。旧规则留下的待发条目须按当前题录重新获批；已发回执不重放。
 
-`ncd_watch.json` 保存部署时的历史基线、DeepSeek 判断、独立费用统计、待发消息和 Bark 服务接受回执，不含密钥。既有论文不集中补推；新发现的论文按稳定身份去重。判断失败的候选在下一轮重试，已排除的候选在标题或原始摘要补全后重新判断。NCD 筛选不设每日候选数/请求数上限，每个模型请求沿用瞬时错误重试。
+`ncd_watch.json` 保存部署时的历史基线、DeepSeek 判断、独立费用统计、待发消息和 Bark 服务接受回执，不含密钥。既有论文不集中补推；新发现的论文按稳定身份去重。专项 RSS 首次只纳入最近 30 天内且审核仍有效的论文，此后随每轮筛选逐步累计，通过已发布 RSS 保留更早条目；早期 Bark 历史不回填到 RSS。判断失败的候选在下一轮重试，已排除的候选在标题或原始摘要补全后重新判断。NCD 筛选不设每日候选数/请求数上限，每个模型请求沿用瞬时错误重试。
 
 推送前先把待发送队列提交到 GitHub，每篇服务接受后立即保存结果，最后提交所有回执。失败的消息保持待发，下轮只补发未接受项。服务返回接受代表 Bark 接收请求，手机端显示仍取决于设备；网络超时或接受后回执尚未持久化时进程中断可能造成一次重复，因此采用至少一次投递语义。不要删除或重建此文件，否则会丢失去重和补发依据。恢复时从最近已验证提交还原。
 

@@ -81,6 +81,15 @@ def _assert_repository_output_contract(root: Path) -> None:
     assert set(state.pending_ai) <= set(state.papers)
     assert not (set(state.source_watermarks) & set(state.source_continuations))
 
+    ncd_feed = root / "ncd_feed.xml"
+    if ncd_feed.exists():
+        ncd_root = ElementTree.parse(ncd_feed).getroot()
+        ncd_guids = [item.findtext("guid") for item in ncd_root.findall("./channel/item")]
+        assert ncd_root.tag == "rss" and ncd_root.attrib == {"version": "2.0"}
+        assert ncd_root.findtext("./channel/title") == "Nanocrystalline Diamond (NCD/UNCD) Papers"
+        assert ncd_root.findtext("./channel/link") == EXPECTED_BASE_URL
+        assert None not in ncd_guids and len(ncd_guids) == len(set(ncd_guids))
+
     summary_rss = root / "ai_summary_feed.xml"
     summary_html = root / "ai_summary.html"
     focus_rss = root / "device_focus_feed.xml"
@@ -381,6 +390,7 @@ def test_public_config_readme_and_database_only_table_describe_exact_limits():
         "filtered_feed.xml",
         "ai_summary_feed.xml",
         "device_focus_feed.xml",
+        "ncd_feed.xml",
         "ai_summary.html",
     ):
         assert f"{EXPECTED_BASE_URL}/{output}" in readme

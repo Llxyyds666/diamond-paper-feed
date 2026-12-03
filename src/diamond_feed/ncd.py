@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
+from email.utils import format_datetime, parsedate_to_datetime
 import hashlib
 from html import unescape
 import json
@@ -13,6 +14,7 @@ from pathlib import Path
 import re
 import sys
 import unicodedata
+from xml.etree import ElementTree
 
 from diamond_feed.ai import DeepSeekClient, RequestCounter, is_invalid_model_response, is_model_text, screen_attempt_budget
 from diamond_feed.atomic import atomic_write_text, validate_output_layout
@@ -35,6 +37,11 @@ MESSAGE_FIELDS = {"aliases", "title", "body", "url", "created_at", "sent_at", "d
 USAGE_FIELDS = {"date", "requests", "prompt_tokens", "completion_tokens", "total_tokens", "token_usage_complete"}
 # A burst of new papers is spread over later six-hourly runs instead of one flood.
 DELIVERY_LIMIT_PER_RUN = 10
+NCD_FEED_NAME = "ncd_feed.xml"
+NCD_FEED_TITLE = "Nanocrystalline Diamond (NCD/UNCD) Papers"
+NCD_XML_NS = "https://llxyyds666.github.io/diamond-paper-feed/xml/ncd"
+ElementTree.register_namespace("ncd", NCD_XML_NS)
+_DC_NS = "http://purl.org/dc/elements/1.1/"
 # Titles this long are specific enough to treat as one paper across copies whose
 # dates differ, such as a ScienceDirect RSS item and its later DOI record.
 _MIN_DEDUP_TITLE_WORDS = 6
@@ -384,13 +391,188 @@ def _outbox_entry(record, decision, aliases, now, smoke):
     }
 
 
+def _ncd_rss_abstract(item: ElementTree.Element) -> str:
+    element = item.find(f"{{{NCD_XML_NS}}}abstract")
+    return element.text or "" if element is not None else item.findtext("description", "")
+
+
+def _record_from_ncd_item(item: ElementTree.Element, guid: str) -> PaperRecord:
+    title = item.findtext("title", "")
+    url = item.findtext("link", "")
+    publication_date = item.findtext("pubDate")
+    if not title or not url or not publication_date:
+        raise ValueError("NCD feed item is missing its stable citation fields")
+    try:
+        published_at = parsedate_to_datetime(publication_date).astimezone(timezone.utc)
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError("NCD feed item has an invalid publication date") from error
+    sources = item.findall(f"{{{_DC_NS}}}source")
+    creators = item.findall(f"{{{_DC_NS}}}creator")
+    identifier = item.findtext(f"{{{_DC_NS}}}identifier")
+    return PaperRecord(
+        title=title,
+        abstract=_ncd_rss_abstract(item),
+        authors=[author.text or "" for author in creators],
+        journal=sources[0].text or "" if sources else "",
+        published_at=published_at,
+        doi=identifier,
+        url=url,
+        sources=[source.text or "" for source in sources[1:]],
+        source_ids=[guid],
+    )
+
+
+def _current_review_record(state: FeedState, review: dict) -> PaperRecord | None:
+    matches = {
+        record_key(record): record
+        for alias in review["aliases"]
+        for record in state.papers.values()
+        if alias in _aliases(record)
+    }
+    return next(
+        (record for record in matches.values() if _current_approval(review, record)),
+        None,
+    )
+
+
+def _matching_review_records(state: FeedState, review: dict) -> list[PaperRecord]:
+    return list({
+        record_key(record): record
+        for alias in review["aliases"]
+        for record in state.papers.values()
+        if alias in _aliases(record)
+    }.values())
+
+
+def _ncd_feed_items(
+    state: FeedState, watch: dict, now: datetime, lookback_days: int,
+    feed_path: Path, withheld: set[str],
+) -> list[tuple[str, PaperRecord, dict]]:
+    """Keep currently approved feed history and seed current recent approvals."""
+    items: list[tuple[str, PaperRecord, dict]] = []
+    published_aliases: set[str] = set()
+    published_titles: set[str] = set()
+    if feed_path.is_file():
+        root = ElementTree.parse(feed_path).getroot()
+        if root.tag != "rss" or root.attrib.get("version") != "2.0":
+            raise ValueError("invalid NCD feed; restore a verified version")
+        seen: set[str] = set()
+        for item in root.findall("./channel/item"):
+            guid = item.findtext("guid")
+            if not guid or guid.startswith("smoke:") or guid in seen:
+                raise ValueError("NCD feed contains a missing, duplicate or test identity")
+            seen.add(guid)
+            review = next(
+                (
+                    candidate
+                    for candidate in watch["reviews"].values()
+                    if candidate["is_ncd"]
+                    and guid in candidate["aliases"]
+                ),
+                None,
+            )
+            if review is None or not review["is_ncd"] or set(review["aliases"]) & withheld:
+                continue
+            record = _current_review_record(state, review)
+            if record is None:
+                if _matching_review_records(state, review):
+                    continue
+                record = _record_from_ncd_item(item, guid)
+                if not _current_approval(review, record):
+                    continue
+            aliases = set(review["aliases"]) | _aliases(record)
+            if (
+                aliases & withheld
+                or not is_ncd_candidate(record)
+                or is_repository_artifact(record)
+                or not _scope_decision(record, {"is_ncd": True})["is_ncd"]
+            ):
+                continue
+            titles = _title_identities(aliases)
+            if aliases & published_aliases or titles & published_titles:
+                continue
+            items.append((guid, record, review))
+            published_aliases.update(aliases)
+            published_titles.update(titles)
+
+    recent = _recent_by_alias(state, now, lookback_days)
+    for key, review in watch["reviews"].items():
+        if not review["is_ncd"] or set(review["aliases"]) & withheld:
+            continue
+        record = _current_review_record(state, review)
+        if (
+            record is None
+            or not is_recent_publication(record, now, lookback_days)
+            or not any(record in recent.get(alias, ()) for alias in review["aliases"])
+            or not is_ncd_candidate(record)
+            or is_repository_artifact(record)
+            or not _scope_decision(record, {"is_ncd": True})["is_ncd"]
+        ):
+            continue
+        aliases = _aliases(record)
+        titles = _title_identities(aliases)
+        if aliases & published_aliases or titles & published_titles:
+            continue
+        items.append((key, record, review))
+        published_aliases.update(aliases)
+        published_titles.update(titles)
+    return items
+
+
+def _render_ncd_feed(
+    items: list[tuple[str, PaperRecord, dict]], title: str, base_url: str,
+) -> str:
+    root = ElementTree.Element("rss", {"version": "2.0"})
+    channel = ElementTree.SubElement(root, "channel")
+    for name, value in (("title", title), ("link", base_url), ("description", title)):
+        ElementTree.SubElement(channel, name).text = value
+    for guid, record, review in sorted(items, key=lambda item: item[1].published_at, reverse=True):
+        item = ElementTree.SubElement(channel, "item")
+        ElementTree.SubElement(item, "title").text = record.title
+        ElementTree.SubElement(item, "link").text = record.url
+        identifier = ElementTree.SubElement(item, "guid", {"isPermaLink": "false"})
+        identifier.text = guid
+        ElementTree.SubElement(item, "description").text = (
+            f"中文摘要：{review['summary_zh']}\n"
+            f"入选依据：{review['reason']}\n"
+            f"原始摘要：{record.abstract or '暂无原始摘要'}"
+        )
+        ElementTree.SubElement(item, f"{{{NCD_XML_NS}}}abstract").text = record.abstract
+        ElementTree.SubElement(item, "pubDate").text = format_datetime(record.published_at, usegmt=True)
+        for author in record.authors:
+            ElementTree.SubElement(item, f"{{{_DC_NS}}}creator").text = author
+        if record.journal:
+            ElementTree.SubElement(item, f"{{{_DC_NS}}}source").text = record.journal
+        for source in record.sources:
+            ElementTree.SubElement(item, f"{{{_DC_NS}}}source").text = source
+        if record.doi:
+            ElementTree.SubElement(item, f"{{{_DC_NS}}}identifier").text = record.doi
+    return ElementTree.tostring(root, encoding="unicode", xml_declaration=True)
+
+
+def publish_ncd_feed(
+    state_path: Path, watch_path: Path, feed_path: Path, now: datetime,
+    lookback_days: int, title: str, base_url: str,
+) -> int:
+    """Publish recent positive NCD approvals and keep prior feed items cumulative."""
+    state_path, watch_path, feed_path = Path(state_path), Path(watch_path), Path(feed_path)
+    validate_output_layout((state_path, watch_path, feed_path))
+    state, watch = load_state(state_path), load_watch(watch_path)
+    withheld = load_withheld_aliases(state_path.parent / "config/ai_publication.json")
+    items = _ncd_feed_items(state, watch, now, lookback_days, feed_path, withheld)
+    contents = _render_ncd_feed(items, title, base_url)
+    atomic_write_text(feed_path, contents)
+    return len(items)
+
+
 def run_screening(
     config: AppConfig, state_path: Path, watch_path: Path, client, now: datetime,
-    *, enricher=None, smoke_paper_key: str | None = None,
+    *, enricher=None, smoke_paper_key: str | None = None, feed_path: Path | None = None,
 ) -> ScreeningStats:
     """Screen all new candidates, retaining valid batches and failed work."""
     state_path, watch_path = Path(state_path), Path(watch_path)
-    validate_output_layout((state_path, watch_path))
+    feed_path = Path(feed_path) if feed_path is not None else state_path.with_name(NCD_FEED_NAME)
+    validate_output_layout((state_path, watch_path, feed_path))
     day = _timestamp(now)[:10]
     watch, state = load_watch(watch_path), load_state(state_path)
     baseline = set(watch["baseline_aliases"])
@@ -507,6 +689,10 @@ def run_screening(
                     watch["outbox"][outbox_key] = _outbox_entry(record, decision, aliases, now, smoke_paper_key is not None)
         _add_usage(watch, day, counter.used - before_requests, before, _token_snapshot(client))
         _save_watch(watch_path, watch)
+    publish_ncd_feed(
+        state_path, watch_path, feed_path, now, config.collection.lookback_days,
+        NCD_FEED_TITLE, config.publication.base_url,
+    )
     return ScreeningStats(processed, selected, counter.used, failed)
 
 
@@ -588,6 +774,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--initialize", action="store_true")
     mode.add_argument("--screen", action="store_true")
     mode.add_argument("--deliver", action="store_true")
+    mode.add_argument("--publish-feed", action="store_true")
     parser.add_argument("--config", type=Path, default=Path("paper_feed_config.json"))
     parser.add_argument("--state", type=Path, default=Path("state.json"))
     parser.add_argument("--watch", type=Path, default=Path("ncd_watch.json"))
@@ -598,6 +785,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.initialize:
             initialize_watch(args.state, args.watch, now)
             print("NCD history baseline initialized; no model request or notification")
+            return 0
+        if args.publish_feed:
+            config = load_config(args.config)
+            count = publish_ncd_feed(
+                args.state, args.watch, args.state.with_name(NCD_FEED_NAME), now,
+                config.collection.lookback_days, NCD_FEED_TITLE,
+                config.publication.base_url,
+            )
+            print(f"ncd_feed_items={count}")
             return 0
         if args.deliver:
             config = load_config(args.config)

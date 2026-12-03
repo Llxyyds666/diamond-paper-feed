@@ -348,6 +348,8 @@ def test_ncd_workflow_screens_without_general_quota_and_persists_each_delivery_p
     deliver = _workflow_step(workflow, "Deliver pending NCD papers through Bark")
     receipts = _workflow_step(workflow, "Publish NCD delivery receipts")
     failure = _workflow_step(workflow, "Propagate NCD failures")
+    assert 'git add -- "ncd_watch.json" "ncd_feed.xml"' in publish
+    assert 'git add -- "ncd_watch.json" "ncd_feed.xml"' in receipts
     assert "diamond_feed.ncd --screen" in screen
     assert "DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}" in screen
     assert "SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}" in screen
@@ -356,8 +358,6 @@ def test_ncd_workflow_screens_without_general_quota_and_persists_each_delivery_p
     assert "NCD_SMOKE_PAPER_KEY: ${{ inputs.smoke_paper_key }}" in screen
     assert '"${{ inputs.smoke_paper_key }}"' not in screen
     assert "always()" in publish and "steps.screen.outcome" in publish
-    assert 'git add -- "ncd_watch.json"' in publish
-    assert 'git add -- "ncd_watch.json"' in receipts
     assert "BARK_TOKEN: ${{ secrets.BARK_TOKEN }}" in deliver
     assert "DEEPSEEK_API_KEY" not in deliver
     assert "SEMANTIC_SCHOLAR_API_KEY" not in deliver
@@ -372,3 +372,9 @@ def test_ncd_workflow_screens_without_general_quota_and_persists_each_delivery_p
     assert "steps.deliver.outcome == 'failure'" in failure
     assert workflow.index("Screen every new NCD paper") < workflow.index("Publish NCD outbox before sending") < workflow.index("Deliver pending NCD papers through Bark") < workflow.index("Publish NCD delivery receipts")
     assert "git add -A" not in workflow and "git add -- ." not in workflow
+
+
+def test_readme_documents_the_independent_ncd_feed_url():
+    readme = Path("README.md").read_text(encoding="utf-8")
+    assert "https://llxyyds666.github.io/diamond-paper-feed/ncd_feed.xml" in readme
+    assert "NCD/UNCD 专项 RSS" in readme

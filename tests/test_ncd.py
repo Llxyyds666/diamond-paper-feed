@@ -4,6 +4,7 @@ import hashlib
 import importlib
 import importlib.util
 import json
+from xml.etree import ElementTree
 
 import pytest
 
@@ -162,6 +163,230 @@ def test_all_directions_selected_and_particle_only_rejected(tmp_path, diamond_re
     assert watch["usage"][0]["requests"] == 1
     assert watch["usage"][0]["total_tokens"] == 150
     assert "test-secret" not in watch_path.read_text(encoding="utf-8")
+
+
+def test_ncd_feed_seeds_recent_approved_papers_and_accumulates_without_duplicates(
+    tmp_path, diamond_records, app_config
+):
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    feed_path = tmp_path / "ncd_feed.xml"
+    records = [
+        paper(diamond_records, 1),
+        paper(diamond_records, 2),
+        paper(diamond_records, 3, title="Nanodiamond particles for drug delivery"),
+    ]
+    store(state_path, [old, *records])
+    first = ncd_module().run_screening(
+        app_config, state_path, watch_path,
+        client(app_config.ai, ModelTransport(rejected=[record_key(records[2])])), NOW,
+        feed_path=feed_path,
+    )
+
+    first_items = ElementTree.parse(feed_path).findall("./channel/item")
+    assert first.processed == 3 and len(first_items) == 2
+    assert {item.findtext("guid") for item in first_items} == {
+        record_key(records[0]), record_key(records[1])
+    }
+
+    aging_record = replace(records[0], published_at=NOW - timedelta(days=40))
+    newcomer = paper(diamond_records, 4, published_at=NOW - timedelta(days=1))
+    store(state_path, [old, aging_record, records[1], records[2], newcomer])
+    second = ncd_module().run_screening(
+        app_config, state_path, watch_path, client(app_config.ai, ModelTransport()),
+        NOW + timedelta(days=1), feed_path=feed_path,
+    )
+
+    final_items = ElementTree.parse(feed_path).findall("./channel/item")
+    guids = [item.findtext("guid") for item in final_items]
+    assert second.processed == 1
+    assert len(guids) == len(set(guids)) == 3
+    assert record_key(aging_record) in guids
+    assert record_key(newcomer) in guids
+    assert "smoke:" not in " ".join(guids)
+
+
+def test_smoke_only_screening_does_not_add_a_test_paper_to_ncd_feed(
+    tmp_path, diamond_records, app_config
+):
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    test_paper = paper(diamond_records, 22)
+    store(state_path, [old, test_paper])
+    feed_path = tmp_path / "ncd_feed.xml"
+
+    ncd_module().run_screening(
+        app_config, state_path, watch_path, client(app_config.ai, ModelTransport()), NOW,
+        smoke_paper_key=record_key(test_paper), feed_path=feed_path,
+    )
+
+    assert ElementTree.parse(feed_path).findall("./channel/item") == []
+
+
+def test_first_ncd_feed_seed_excludes_old_positive_reviews(tmp_path, diamond_records):
+    state_path, watch_path = tmp_path / "state.json", tmp_path / "watch.json"
+    historical = paper(
+        diamond_records, 30, published_at=NOW - timedelta(days=60)
+    )
+    store(state_path, [historical])
+    ncd_module().initialize_watch(state_path, watch_path, NOW)
+    watch = ncd_module().load_watch(watch_path)
+    key = record_key(historical)
+    watch["reviews"][key] = {
+        "aliases": sorted(ncd_module()._aliases(historical)),
+        "fingerprint": ncd_module()._fingerprint(historical, positive=True),
+        "is_ncd": True,
+        "summary_zh": "近期审核通过时留下的摘要。",
+        "reason": "题名和摘要明确研究 NCD 薄膜。",
+    }
+    ncd_module()._save_watch(watch_path, watch)
+    feed_path = tmp_path / "ncd_feed.xml"
+
+    count = ncd_module().publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW, 30,
+        ncd_module().NCD_FEED_TITLE, "https://example.test/feed",
+    )
+
+    assert count == 0
+    assert ElementTree.parse(feed_path).findall("./channel/item") == []
+
+
+def test_ncd_feed_preserves_guid_when_a_title_record_gains_a_doi(tmp_path, diamond_records):
+    state_path, watch_path = tmp_path / "state.json", tmp_path / "watch.json"
+    original = paper(
+        diamond_records, 31, doi=None, url="https://publisher.example/paper",
+    )
+    store(state_path, [original])
+    ncd_module().initialize_watch(state_path, watch_path, NOW)
+    watch = ncd_module().load_watch(watch_path)
+    key = record_key(original)
+    watch["reviews"][key] = {
+        "aliases": sorted(ncd_module()._aliases(original)),
+        "fingerprint": ncd_module()._fingerprint(original, positive=True),
+        "is_ncd": True,
+        "summary_zh": "摘要",
+        "reason": "题名和摘要确认 NCD。",
+    }
+    ncd_module()._save_watch(watch_path, watch)
+    feed_path = tmp_path / "ncd_feed.xml"
+    ncd_module().publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW, 30,
+        ncd_module().NCD_FEED_TITLE, "https://example.test/feed",
+    )
+    initial = ElementTree.parse(feed_path).getroot().find("./channel/item")
+    original_guid = initial.findtext("guid")
+
+    upgraded = replace(original, doi="10.1000/ncd.upgraded", url="https://doi.org/10.1000/ncd.upgraded")
+    store(state_path, [upgraded])
+    ncd_module().publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW + timedelta(days=1), 30,
+        ncd_module().NCD_FEED_TITLE, "https://example.test/feed",
+    )
+
+    updated = ElementTree.parse(feed_path).getroot().find("./channel/item")
+    assert updated.findtext("guid") == original_guid
+    assert updated.findtext("title") == upgraded.title
+    assert updated.findtext("{http://purl.org/dc/elements/1.1/}identifier") == upgraded.doi
+    assert "摘要" in updated.findtext("description")
+    assert "题名和摘要确认 NCD" in updated.findtext("description")
+
+    store(state_path, [replace(upgraded, published_at=NOW.replace(year=2027))])
+    ncd_module().publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW + timedelta(days=2), 30,
+        ncd_module().NCD_FEED_TITLE, "https://example.test/feed",
+    )
+    assert ElementTree.parse(feed_path).findtext("./channel/item/guid") == original_guid
+
+
+def test_ncd_feed_retains_published_metadata_when_collection_record_is_absent(
+    tmp_path, diamond_records, app_config
+):
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    record = paper(diamond_records, 32)
+    store(state_path, [old, record])
+    feed_path = tmp_path / "ncd_feed.xml"
+    ncd_module().run_screening(
+        app_config, state_path, watch_path, client(app_config.ai, ModelTransport()),
+        NOW, feed_path=feed_path,
+    )
+    published = feed_path.read_bytes()
+    store(state_path, [])
+    ncd_module().publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW + timedelta(days=40), 30,
+        ncd_module().NCD_FEED_TITLE, app_config.publication.base_url,
+    )
+    assert feed_path.read_bytes() == published
+
+
+def test_ncd_feed_removes_a_current_negative_correction(tmp_path, diamond_records, app_config):
+    module = ncd_module()
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    record = paper(diamond_records, 33)
+    store(state_path, [old, record])
+    feed_path = tmp_path / "ncd_feed.xml"
+    module.run_screening(
+        app_config, state_path, watch_path, client(app_config.ai, ModelTransport()),
+        NOW, feed_path=feed_path,
+    )
+    watch = module.load_watch(watch_path)
+    review = watch["reviews"][record_key(record)]
+    review.update(is_ncd=False, fingerprint=module._fingerprint(record, positive=False))
+    module._save_watch(watch_path, watch)
+    module.publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW, 30, module.NCD_FEED_TITLE,
+        app_config.publication.base_url,
+    )
+    assert ElementTree.parse(feed_path).findall("./channel/item") == []
+
+
+def test_ncd_feed_drops_old_entry_when_its_positive_review_becomes_stale(
+    tmp_path, diamond_records, app_config
+):
+    module = ncd_module()
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    record = paper(diamond_records, 36)
+    store(state_path, [old, record])
+    feed_path = tmp_path / "ncd_feed.xml"
+    module.run_screening(
+        app_config, state_path, watch_path, client(app_config.ai, ModelTransport()),
+        NOW, feed_path=feed_path,
+    )
+    changed = replace(record, abstract=record.abstract + " Updated abstract evidence.")
+    store(state_path, [old, changed])
+
+    module.publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW, 30, module.NCD_FEED_TITLE,
+        app_config.publication.base_url,
+    )
+
+    assert ElementTree.parse(feed_path).findall("./channel/item") == []
+
+
+def test_ncd_feed_honors_withheld_aliases_for_old_items_and_recent_approvals(
+    tmp_path, diamond_records, app_config
+):
+    module = ncd_module()
+    state_path, watch_path, old = initialized(tmp_path, diamond_records)
+    existing = paper(diamond_records, 34)
+    new = paper(diamond_records, 35)
+    store(state_path, [old, existing, new])
+    feed_path = tmp_path / "ncd_feed.xml"
+    module.run_screening(
+        app_config, state_path, watch_path, client(app_config.ai, ModelTransport()),
+        NOW, feed_path=feed_path,
+    )
+    guids = {record_key(existing), record_key(new)}
+    aliases = sorted(module._aliases(existing))
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "ai_publication.json").write_text(
+        json.dumps({"version": 1, "withheld_identity_aliases": aliases}),
+        encoding="utf-8",
+    )
+
+    module.publish_ncd_feed(
+        state_path, watch_path, feed_path, NOW, 30, module.NCD_FEED_TITLE,
+        app_config.publication.base_url,
+    )
+
+    assert {item.findtext("guid") for item in ElementTree.parse(feed_path).findall("./channel/item")} == {record_key(new)}
 
 
 def test_ncd_is_not_subject_to_general_100_candidate_limit(tmp_path, diamond_records, app_config):

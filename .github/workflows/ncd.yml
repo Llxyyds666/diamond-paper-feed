@@ -59,7 +59,7 @@ jobs:
         if: ${{ always() && (steps.screen.outcome == 'success' || steps.screen.outcome == 'failure') }}
         shell: bash
         run: |
-          git add -- "ncd_watch.json"
+          git add -- "ncd_watch.json" "ncd_feed.xml"
           if git diff --cached --quiet; then
             echo "NCD outbox is already published."
             exit 0
@@ -91,7 +91,7 @@ jobs:
         if: ${{ always() && (steps.deliver.outcome == 'success' || steps.deliver.outcome == 'failure') }}
         shell: bash
         run: |
-          git add -- "ncd_watch.json"
+          git add -- "ncd_watch.json" "ncd_feed.xml"
           if git diff --cached --quiet; then
             echo "No new NCD delivery receipts."
             exit 0
