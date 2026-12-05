@@ -550,7 +550,7 @@ def test_all_tracked_text_is_free_of_credentials_and_local_machine_paths():
         "SEMANTIC_SCHOLAR" + "_API_KEY",
     )
     credential_patterns = (
-        re.compile(re.escape(secret_prefix) + r"[A-Za-z0-9_-]{10,}"),
+        re.compile(r"(?<![A-Za-z0-9_])" + re.escape(secret_prefix) + r"[A-Za-z0-9_-]{10,}"),
         re.compile(r"(?i)authorization\s*:\s*bearer\s+[A-Za-z0-9._-]{10,}"),
     )
     assignment_patterns = tuple(
@@ -569,6 +569,14 @@ def test_all_tracked_text_is_free_of_credentials_and_local_machine_paths():
         "${{ secrets." + key_names[1] + " }}",
         "${{ secrets." + key_names[2] + " }}",
     )
+
+    key_pattern, bearer_pattern = credential_patterns
+    fake_key = secret_prefix + "a2b3c4d5e6f7g8h9"
+    assert key_pattern.search(f'deepseek_key="{fake_key}"')
+    assert key_pattern.search(f"?api_key={fake_key}&page=1")
+    assert key_pattern.search(fake_key)
+    assert bearer_pattern.search("Authorization: Bearer " + "example_bearer_value")
+    assert not key_pattern.search("A risk-stratification model and mask-programmable circuits")
 
     assert all(
         any(pattern.search(value) for pattern in assignment_patterns)
