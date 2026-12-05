@@ -12180,16 +12180,6 @@
       "summary_zh": "该文提出机器学习GW框架mlGW，用于预测分子、晶体、缺陷和硅纳米团簇的准粒子能，并提及金刚石与硅的带隙重整化。",
       "reason": "金刚石仅作为测试材料之一被提及，未研究纳米晶或超纳米晶金刚石薄膜及其生长、成核或性质。"
     },
-    "doi:10.5281/zenodo.24648247": {
-      "aliases": [
-        "doi:10.5281/zenodo.24648247",
-        "title:phenomenological hypothesis of a dynamic informational contribution to gravitational mass the orlov formula:2026"
-      ],
-      "fingerprint": "23dd9867a48e1242e222c61d4f82fe53ad50f0ef0c9c88bd5f6d0e4348780653",
-      "is_ncd": false,
-      "summary_zh": "该文提出引力质量信息贡献的现象学假说，并设想以单晶金刚石衬底与石墨烯纳米量热计构建低温平台。",
-      "reason": "涉及的是单晶金刚石衬底，与纳米晶/超纳米晶金刚石材料无关，且主题为引力物理。"
-    },
     "doi:10.70237/jafrisci.2026.v3.i13.04": {
       "aliases": [
         "doi:10.70237/jafrisci.2026.v3.i13.04",
@@ -12290,6 +12280,177 @@
       "is_ncd": false,
       "summary_zh": "该文为生物仿生避孕与医疗材料宣言，涉及纳米纤维素、气凝胶及“diamond-dust”陶瓷外壳等。",
       "reason": "仅出现金刚石粉尘/陶瓷外壳等背景性材料描述，未研究NCD/UNCD薄膜或其形核生长。"
+    },
+    "doi:10.5281/zenodo.24648247": {
+      "aliases": [
+        "doi:10.5281/zenodo.24648247",
+        "title:non equilibrium thermalization delay of landauer dissipation in cryogenic diamond graphene computing platforms operationalization of irreversible bit erasure rates microscopic retention channels and differential bolometric protocols at millikelvin temperatures:2026",
+        "title:phenomenological hypothesis of a dynamic informational contribution to gravitational mass the orlov formula:2026"
+      ],
+      "fingerprint": "1a79777252ea47563d095fdbd6aa8b0ace0cd1d3cc3abe23f63218746971cba5",
+      "is_ncd": false,
+      "summary_zh": "该预印本讨论低温金刚石–石墨烯计算平台的Landauer耗散与热化协议，使用单晶金刚石衬底和单晶金刚石膜。",
+      "reason": "仅涉及单晶金刚石衬底/膜，未涉及纳米晶或超纳米晶金刚石材料及其生长、成核或性质。"
+    },
+    "title:3d моделювання напружено деформованого та теплового стану системи алмазне зерно зв язка пнтм методом скінченних елементів:2026": {
+      "aliases": [
+        "title:3d моделювання напружено деформованого та теплового стану системи алмазне зерно зв язка пнтм методом скінченних елементів:2026"
+      ],
+      "fingerprint": "f484907eb35dc64d3100a2be911db568e963e9955e1b56d3dfcfc789081739bf",
+      "is_ncd": false,
+      "summary_zh": "该文用有限元法模拟“合成聚晶金刚石–金刚石磨粒–金属相–砂轮结合剂”体系的应力应变与热状态。",
+      "reason": "研究对象为聚晶金刚石磨粒与结合剂复合材料，未明确涉及纳米晶/超纳米晶金刚石，聚晶金刚石本身不足以判定为NCD。"
+    },
+    "doi:10.1126/sciadv.aej8717": {
+      "aliases": [
+        "doi:10.1126/sciadv.aej8717",
+        "title:formation of biophotonic single gyroid nanostructures in the parides sesostris butterfly:2026"
+      ],
+      "fingerprint": "f6adaff49e2cb636f60b5958912b12721d09cd9a566722c09a7f0ac9d719cd07",
+      "is_ncd": false,
+      "summary_zh": "该文研究蝴蝶翅鳞中生物光子单螺旋（gyroid）纳米结构的形成，其中提及single diamond结构。",
+      "reason": "single diamond为生物光子螺旋网络结构名称，并非纳米晶金刚石材料研究。"
+    },
+    "doi:10.48550/arxiv.2612.04484": {
+      "aliases": [
+        "arxiv:2612.04484",
+        "doi:10.48550/arxiv.2612.04484",
+        "title:strain tuning of diamond group iv color centers coherently coupled to nanophotonic cavities:2026"
+      ],
+      "fingerprint": "73d73d5931c4b5971aec84b0adaacc83a5ee1a4f41026e373aa3efe1480e88bf",
+      "is_ncd": false,
+      "summary_zh": "该文研究金刚石IV族色心与纳米光子腔的应变调谐，采用MEMS鱼骨腔结构。",
+      "reason": "研究金刚石色心与光子腔，未涉及纳米晶/超纳米晶金刚石薄膜或材料本身。"
+    },
+    "doi:10.5281/zenodo.24738246": {
+      "aliases": [
+        "doi:10.5281/zenodo.24738246",
+        "title:project sovereign genesis gaia initiative gen hex cardiac regenerative architecture document classification open source biomimetic regenerative medical metamaterial architecture:2026"
+      ],
+      "fingerprint": "ed21d779d7d07e4df84fd0eafef061225a21409f7aea4986c781c11c8cbb7957",
+      "is_ncd": false,
+      "summary_zh": "该文提出心脏再生医学材料架构，仅在制造设备中提及石英-纳米金刚石激光阻抗计量。",
+      "reason": "主体为生物医学水凝胶支架，纳米金刚石仅为附带提及，未研究NCD/UNCD材料。"
+    },
+    "doi:10.5281/zenodo.24745464": {
+      "aliases": [
+        "doi:10.5281/zenodo.24745464",
+        "title:continuum tensor mechanics of quantum path indistinguishability ricci flow manifold suturing rank collapse transitions and dirichlet barrier engineering:2026"
+      ],
+      "fingerprint": "cf16dd639bcd29c59f8213af26eb423e5d5c999958533217adae78969cb43b40",
+      "is_ncd": false,
+      "summary_zh": "该预印本提出量子路径不可区分性的连续张量力学理论，仅提及硅–金刚石热界面层。",
+      "reason": "金刚石仅作为热界面层示例出现，未涉及纳米晶/超纳米晶金刚石材料研究。"
+    },
+    "doi:10.1021/acsanm.6c05417": {
+      "aliases": [
+        "doi:10.1021/acsanm.6c05417",
+        "title:pressure driven transformation of c60 and its suppression by molecular confinement:2026"
+      ],
+      "fingerprint": "f5847bd3c9b93cba60bbbd27a49072e163665d1c23f8f211bc2ca67b34d8fb95",
+      "is_ncd": false,
+      "summary_zh": "该文研究C60在金刚石压砧中的压力驱动转变及分子限域抑制效应。",
+      "reason": "研究对象为富勒烯C60及纳米结构碳，金刚石仅作为压砧工具，非NCD/UNCD材料研究。"
+    },
+    "doi:10.1038/s41598-026-78534-x": {
+      "aliases": [
+        "doi:10.1038/s41598-026-78534-x",
+        "title:ultra fast granular porous media generation a gpu accelerated list indexed explicit time stepping qsgs algorithm:2026"
+      ],
+      "fingerprint": "8cab1eb52ed451c962e5f55da2f215664dd4f487464e1ddeef44c4a38c58ad09",
+      "is_ncd": false,
+      "summary_zh": "该文提出GPU加速的多孔介质微结构生成算法，使用diamond dilation进行种子间距控制。",
+      "reason": "diamond dilation为形态学算法操作，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.1061/jupddm.upeng-7089": {
+      "aliases": [
+        "doi:10.1061/jupddm.upeng-7089",
+        "title:unpacking the internal spatial structure of cities in the stock renewal era a hierarchical linkage composite analysis of urban functional spaces in changsha china:2026"
+      ],
+      "fingerprint": "621bdcbaee1ce0303237b648bdad5a3b78bfa0937608cf1655111d4b83c6e148",
+      "is_ncd": false,
+      "summary_zh": "该文分析长沙城市功能空间结构，提及商业中心呈diamond结构。",
+      "reason": "diamond为城市空间形态描述，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.1117/12.3120316": {
+      "aliases": [
+        "doi:10.1117/12.3120316",
+        "title:ultra precision turning parameter optimization for polycarbonate to achieve nanometric surface roughness:2026"
+      ],
+      "fingerprint": "3b6dbec26a117cac0b0835cda7269f2e77813a5bf77e4761e77160d7be6995d5",
+      "is_ncd": false,
+      "summary_zh": "该文优化聚碳酸酯单点金刚石车削参数以获得纳米级表面粗糙度。",
+      "reason": "金刚石仅作为切削刀具，研究对象为聚碳酸酯加工，非NCD/UNCD材料研究。"
+    },
+    "doi:10.1117/12.3120806": {
+      "aliases": [
+        "doi:10.1117/12.3120806",
+        "title:optical design nanoimprint fabrication and performance characterization of a central open v groove microstructure for micro led displays:2026"
+      ],
+      "fingerprint": "d5fec8d19226439f40555b2dc57dffc221ea8dd07f05354b08fbb22290d36d52",
+      "is_ncd": false,
+      "summary_zh": "该文研究用于Micro-LED显示的中央开口V形槽微结构膜，采用超精密金刚石车削和纳米压印制备。",
+      "reason": "金刚石仅作为加工刀具材料出现，未涉及纳米晶金刚石或超纳米晶金刚石薄膜研究。"
+    },
+    "doi:10.1142/s0218625x26501374": {
+      "aliases": [
+        "doi:10.1142/s0218625x26501374",
+        "title:sustainable machining of al7075 t6 alloy using mxene h bn hybrid nanolubricant and plasma coated tool surface integrity and wear mechanisms:2026"
+      ],
+      "fingerprint": "692b5b884d76da92918a513618e69d3a233511f90401b99c871d557f89edaa40",
+      "is_ncd": false,
+      "summary_zh": "该文研究MXene/h-BN混合纳米润滑与等离子涂层刀具对Al7075-T6合金切削性能的影响。",
+      "reason": "文中仅提及类金刚石碳（DLC）涂层，不属于纳米晶金刚石或超纳米晶金刚石研究。"
+    },
+    "doi:10.31223/x59f93": {
+      "aliases": [
+        "doi:10.31223/x59f93",
+        "title:a multi wave bayesian geophysical fusion multi domain cold plasma and zero contamination subglacial profiling architecture for antarctica:2026"
+      ],
+      "fingerprint": "f13c4745a6d475ccd3fcac7fa0ec52e83e314db0b9bc2371a1263f2a05bd5b8f",
+      "is_ncd": false,
+      "summary_zh": "该文提出南极冰下非侵入式地球物理成像与零污染微采样架构，涉及氮空位金刚石量子磁力计。",
+      "reason": "仅将金刚石用作量子传感材料，未研究纳米晶金刚石或超纳米晶金刚石材料本身。"
+    },
+    "doi:10.3390/mi17121414": {
+      "aliases": [
+        "doi:10.3390/mi17121414",
+        "title:micromachines vol 17 pages 1414 regrowth of hfcvd diamond films effects of initial growth duration and acid treatment:2026"
+      ],
+      "fingerprint": "bbe6116cdc1a5a083b8c0ab053310fd6025b96bc8dce99f7abd0beb65c20b8d5",
+      "is_ncd": false,
+      "summary_zh": "该文研究热丝CVD金刚石薄膜的再生长，考察初始生长时长与酸处理对晶粒均匀性和碳键合状态的影响。",
+      "reason": "摘要仅称金刚石薄膜，未明确说明为纳米晶或超纳米晶金刚石，也无纳米尺度晶粒描述，证据不足。"
+    },
+    "doi:10.5281/zenodo.24767775": {
+      "aliases": [
+        "doi:10.5281/zenodo.24767775",
+        "title:tailored illumination enables spin readout from 135 nanodiamonds:2026"
+      ],
+      "fingerprint": "dfa6506d39c7bc1416b5fca2614f797682e436bc8d74a8c034ff6d2e7dc39de2",
+      "is_ncd": false,
+      "summary_zh": "该文报道通过强度定制光照提升139颗纳米金刚石的并行量子传感读出性能。",
+      "reason": "研究对象为含NV色心的孤立纳米金刚石颗粒，未涉及纳米晶金刚石或超纳米晶金刚石材料及其生长。"
+    },
+    "doi:10.5281/zenodo.24769046": {
+      "aliases": [
+        "doi:10.5281/zenodo.24769046",
+        "title:project genesis gaia initiative gen hex advanced bio dental care hextek conceptual design manifesto:2026"
+      ],
+      "fingerprint": "0e7bcfd9dcb943915b9276b6b90101647920c84531b2a30ab671446cf3591ec2",
+      "is_ncd": false,
+      "summary_zh": "该文为生物牙科护理硬件的概念设计宣言，材料中提及金刚石粉尘分散。",
+      "reason": "金刚石仅作为概念设计中的添加组分，未研究纳米晶金刚石或超纳米晶金刚石材料。"
+    },
+    "doi:10.1103/c83n-g1ws": {
+      "aliases": [
+        "doi:10.1103/c83n-g1ws",
+        "title:growth and characterization of hexagonal ge on planar cds:2026"
+      ],
+      "fingerprint": "78af0b898292db8b2f3a7acfde2cd91bf6286ad7603d18670b35b4f6d1424882",
+      "is_ncd": false,
+      "summary_zh": "该文研究在平面CdS衬底上外延生长六方锗及其结构与应变弛豫表征。",
+      "reason": "文中“立方金刚石相”仅指金刚石结构类型，与纳米晶金刚石材料无关。"
     }
   },
   "outbox": {
@@ -15408,6 +15569,14 @@
       "prompt_tokens": 9692,
       "completion_tokens": 1120,
       "total_tokens": 10812,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-05",
+      "requests": 2,
+      "prompt_tokens": 11128,
+      "completion_tokens": 1481,
+      "total_tokens": 12609,
       "token_usage_complete": true
     }
   ]
