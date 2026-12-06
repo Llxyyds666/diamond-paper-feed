@@ -11389,16 +11389,6 @@
       "summary_zh": "该文研究低地球轨道紫外辐照对管状编织复合材料局部力学性能的影响，其中diamond指二维编织结构。",
       "reason": "Diamond为编织拓扑名称，与纳米晶金刚石无关。"
     },
-    "doi:10.17816/dent720036": {
-      "aliases": [
-        "doi:10.17816/dent720036",
-        "title:evaluation of the cumulative effect of surface polishability of a microhybrid nanocluster light curing composite by rotary tool systems:2026"
-      ],
-      "fingerprint": "6abb74b7345b5ad267ba9b50f59a8889a0fa82f01740d5a9344701beb6ee4611",
-      "is_ncd": false,
-      "summary_zh": "该文评价微混合纳米簇光固化复合树脂经旋转工具抛光后的表面性能，Diamond为抛光系统商品名。",
-      "reason": "Diamond为牙科抛光工具品牌，非纳米晶金刚石材料研究。"
-    },
     "doi:10.3389/fgene.2026.1996339": {
       "aliases": [
         "doi:10.3389/fgene.2026.1996339",
@@ -12442,15 +12432,56 @@
       "summary_zh": "该文为生物牙科护理硬件的概念设计宣言，材料中提及金刚石粉尘分散。",
       "reason": "金刚石仅作为概念设计中的添加组分，未研究纳米晶金刚石或超纳米晶金刚石材料。"
     },
+    "doi:10.17816/dent720036": {
+      "aliases": [
+        "doi:10.17816/dent720036",
+        "title:evaluation of the cumulative effect of polishing on the surface of a microhybrid nanocluster light cured composite using rotary instrument systems a non randomized controlled laboratory study:2026",
+        "title:evaluation of the cumulative effect of surface polishability of a microhybrid nanocluster light curing composite by rotary tool systems:2026"
+      ],
+      "fingerprint": "98c23983c8fe41db35a144b9234b5086c1bf670b29fcb3d8a0354c97cd4c71e3",
+      "is_ncd": false,
+      "summary_zh": "该文研究微混合纳米簇光固化复合树脂的抛光效果与表面性能，涉及牙科修复材料。",
+      "reason": "研究对象为牙科复合树脂而非纳米晶/超纳米晶金刚石薄膜或材料，未涉及NCD/UNCD。"
+    },
+    "doi:10.5269/bspm.84064": {
+      "aliases": [
+        "doi:10.5269/bspm.84064",
+        "title:diamond analysis of heat and mass transfer in oldroyd b and jeffrey ternary hybrid nanofluids over a nonlinear stretching surface with convective boundaries:2026"
+      ],
+      "fingerprint": "fef8de299a060d8eda30ceb81e5fd15e808762f98f7194e1fd5e5d05c74a305b",
+      "is_ncd": false,
+      "summary_zh": "该文分析Oldroyd-B与Jeffrey三元混合纳米流体在非线性拉伸面上的传热传质。",
+      "reason": "标题中的菱形符号为数学记号，研究内容为纳米流体流动，与纳米晶金刚石无关。"
+    },
+    "doi:10.5269/bspm.85540": {
+      "aliases": [
+        "doi:10.5269/bspm.85540",
+        "title:diamond impact of heat and mass transfer on mhd eyring powell hybrid nanofluid flow over a porous nonlinear stretching sheet with heat generation:2026"
+      ],
+      "fingerprint": "0d911ee11107e798ee460318f43ed15e17cd921ba705773496455bd34860f565",
+      "is_ncd": false,
+      "summary_zh": "该文研究MHD Eyring-Powell混合纳米流体在多孔非线性拉伸板上的传热传质。",
+      "reason": "标题菱形符号为数学记号，内容为混合纳米流体，未涉及NCD/UNCD材料。"
+    },
     "doi:10.1103/c83n-g1ws": {
       "aliases": [
         "doi:10.1103/c83n-g1ws",
         "title:growth and characterization of hexagonal ge on planar cds:2026"
       ],
-      "fingerprint": "78af0b898292db8b2f3a7acfde2cd91bf6286ad7603d18670b35b4f6d1424882",
+      "fingerprint": "11c6bf5eebf799685ce66bb731b25c53e83ac7bc738158b9495d1a176948159c",
       "is_ncd": false,
-      "summary_zh": "该文研究在平面CdS衬底上外延生长六方锗及其结构与应变弛豫表征。",
-      "reason": "文中“立方金刚石相”仅指金刚石结构类型，与纳米晶金刚石材料无关。"
+      "summary_zh": "该文研究在CdS衬底上外延生长六方Ge及其结构与缺陷表征。",
+      "reason": "文中“diamond phase”仅指立方金刚石结构相，研究对象为六方Ge，非纳米晶金刚石。"
+    },
+    "doi:10.5281/zenodo.24853180": {
+      "aliases": [
+        "doi:10.5281/zenodo.24853180",
+        "title:project sovereign genesis a gaia initiative manifesto gen hex bio solar mechatronics relocatable airport saf vtol infrastructure:2026"
+      ],
+      "fingerprint": "6564eb0331efd064d9dfe01ad9789cf5084a8a3086a8c0ce3c6a4f9b0842256f",
+      "is_ncd": false,
+      "summary_zh": "该文为机场SAF与VTOL基础设施的开放硬件宣言，涉及陶瓷-金刚石基体等材料构想。",
+      "reason": "属概念性宣言，仅泛提陶瓷-金刚石基体，未研究NCD/UNCD材料或其生长成核。"
     }
   },
   "outbox": {
@@ -15577,6 +15608,14 @@
       "prompt_tokens": 11128,
       "completion_tokens": 1481,
       "total_tokens": 12609,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-06",
+      "requests": 1,
+      "prompt_tokens": 3090,
+      "completion_tokens": 391,
+      "total_tokens": 3481,
       "token_usage_complete": true
     }
   ]
