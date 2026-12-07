@@ -12482,6 +12482,36 @@
       "is_ncd": false,
       "summary_zh": "该文为机场SAF与VTOL基础设施的开放硬件宣言，涉及陶瓷-金刚石基体等材料构想。",
       "reason": "属概念性宣言，仅泛提陶瓷-金刚石基体，未研究NCD/UNCD材料或其生长成核。"
+    },
+    "title:counting quantum emitters by spatial number and brightness analysis:2026": {
+      "aliases": [
+        "arxiv:2612.06470",
+        "title:counting quantum emitters by spatial number and brightness analysis:2026"
+      ],
+      "fingerprint": "6bb4273f6cac673f73dbdd610c417afe936922851ad4ff134bf79102751d9a48",
+      "is_ncd": false,
+      "summary_zh": "该工作提出空间数-亮度分析（sN&B）方法，用于估算金刚石纳米柱、碳化硅纳米柱和金刚石砧中的NV色心数量。",
+      "reason": "研究对象是金刚石中的NV色心与器件，未涉及纳米晶或超纳米晶金刚石薄膜/材料本身，故不属于NCD/UNCD研究。"
+    },
+    "doi:10.3390/ma19235222": {
+      "aliases": [
+        "doi:10.3390/ma19235222",
+        "title:materials vol 19 pages 5222 high pressure high temperature transformation of organic and heteroorganic systems as a versatile platform for engineering nanodiamond materials with tailored quantum optical isotopic and biomedical functionalities:2026"
+      ],
+      "fingerprint": "b9d5983c134fcb9e0476b006d0d03f74cd7021dc98eb347cfd38909b28f59508",
+      "is_ncd": false,
+      "summary_zh": "该综述总结有机及杂有机体系经HPHT转变合成纳米金刚石材料，讨论SiV、GeV、NV色心及同位素工程等。",
+      "reason": "主题为纳米金刚石颗粒的合成与功能化，未以NCD/UNCD薄膜或块体纳米晶材料为核心，故排除。"
+    },
+    "doi:10.1016/j.matchemphys.2026.133310": {
+      "aliases": [
+        "doi:10.1016/j.matchemphys.2026.133310",
+        "title:nano silver film magnified bonding on laser textured diamond at room temperature:2027"
+      ],
+      "fingerprint": "dcd4004c9ae1b1e6839dbc5fc7c5384932311114b575fc9e1b224465979582c2",
+      "is_ncd": false,
+      "summary_zh": "仅据标题，该文研究室温下纳米银膜在激光织构金刚石表面的增强键合，缺少摘要。",
+      "reason": "标题未出现纳米晶/超纳米晶金刚石表述，也无摘要证据表明涉及NCD/UNCD材料，故不纳入。"
     }
   },
   "outbox": {
@@ -15616,6 +15646,14 @@
       "prompt_tokens": 3090,
       "completion_tokens": 391,
       "total_tokens": 3481,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-07",
+      "requests": 1,
+      "prompt_tokens": 1374,
+      "completion_tokens": 292,
+      "total_tokens": 1666,
       "token_usage_complete": true
     }
   ]
