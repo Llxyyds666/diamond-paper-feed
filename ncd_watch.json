@@ -12271,17 +12271,6 @@
       "summary_zh": "该文为生物仿生避孕与医疗材料宣言，涉及纳米纤维素、气凝胶及“diamond-dust”陶瓷外壳等。",
       "reason": "仅出现金刚石粉尘/陶瓷外壳等背景性材料描述，未研究NCD/UNCD薄膜或其形核生长。"
     },
-    "doi:10.5281/zenodo.24648247": {
-      "aliases": [
-        "doi:10.5281/zenodo.24648247",
-        "title:non equilibrium thermalization delay of landauer dissipation in cryogenic diamond graphene computing platforms operationalization of irreversible bit erasure rates microscopic retention channels and differential bolometric protocols at millikelvin temperatures:2026",
-        "title:phenomenological hypothesis of a dynamic informational contribution to gravitational mass the orlov formula:2026"
-      ],
-      "fingerprint": "1a79777252ea47563d095fdbd6aa8b0ace0cd1d3cc3abe23f63218746971cba5",
-      "is_ncd": false,
-      "summary_zh": "该预印本讨论低温金刚石–石墨烯计算平台的Landauer耗散与热化协议，使用单晶金刚石衬底和单晶金刚石膜。",
-      "reason": "仅涉及单晶金刚石衬底/膜，未涉及纳米晶或超纳米晶金刚石材料及其生长、成核或性质。"
-    },
     "title:3d моделювання напружено деформованого та теплового стану системи алмазне зерно зв язка пнтм методом скінченних елементів:2026": {
       "aliases": [
         "title:3d моделювання напружено деформованого та теплового стану системи алмазне зерно зв язка пнтм методом скінченних елементів:2026"
@@ -12572,6 +12561,77 @@
       "is_ncd": false,
       "summary_zh": "该文综述光伏切割用超细W-La2O3合金丝的制备与组织演化，仅在应用背景中提及金刚石线锯，未研究纳米晶金刚石。",
       "reason": "金刚石线锯仅为应用背景，无NCD/UNCD材料研究。"
+    },
+    "doi:10.5281/zenodo.24648247": {
+      "aliases": [
+        "doi:10.5281/zenodo.24648247",
+        "title:non equilibrium thermalization delay of landauer dissipation in cryogenic diamond graphene computing platforms operationalization of irreversible bit erasure rates microscopic retention channels and differential bolometric protocols at millikelvin temperatures:2026",
+        "title:phenomenological hypothesis of a dynamic informational contribution to gravitational mass the orlov formula:2026"
+      ],
+      "fingerprint": "6cdb241af530830c5f4a9b003bdc6bcd4ace6907294407721f606d299155a1a3",
+      "is_ncd": false,
+      "summary_zh": "该预印本讨论单晶金刚石衬底与金刚石膜在低温量热平台中的应用，但使用的是单晶金刚石（monocrystalline diamond），未涉及纳米晶或超纳米晶金刚石材料。",
+      "reason": "仅涉及单晶金刚石衬底/膜，无NCD/UNCD材料或纳米尺度晶粒描述，不符合判定标准。"
+    },
+    "doi:10.1016/j.mtcomm.2026.116863": {
+      "aliases": [
+        "doi:10.1016/j.mtcomm.2026.116863",
+        "title:atomistic investigation of laser induced saw mark attenuation on diamond wire sawn silicon:2026"
+      ],
+      "fingerprint": "26d75253f3d4ae1aacda5318162fd7a9a2b86828d5ff0ca5cd126b8237750635",
+      "is_ncd": false,
+      "summary_zh": "该文研究金刚石线锯切割硅片产生的锯痕在激光作用下的原子尺度演化，主体材料为单晶硅，金刚石仅作为切割工具出现。",
+      "reason": "研究对象为硅片表面，未研究NCD/UNCD材料或其形核生长。"
+    },
+    "title:influence of femtosecond laser texturing on the tribological behavior of dlc coatings:2026": {
+      "aliases": [
+        "arxiv:2612.09647",
+        "title:influence of femtosecond laser texturing on the tribological behavior of dlc coatings:2026"
+      ],
+      "fingerprint": "05c5fb8116001ed8e8ab6948df7bf1d0f443b20ebce3873f50b72d6646c46466",
+      "is_ncd": false,
+      "summary_zh": "该文研究飞秒激光织构化对类金刚石（DLC）涂层摩擦学性能的影响，材料为DLC而非纳米晶金刚石。",
+      "reason": "DLC涂层明确被排除，且无NCD/UNCD材料内容。"
+    },
+    "title:non equilibrium phonon transport across diamond heterostructure interfaces:2026": {
+      "aliases": [
+        "arxiv:2612.09927",
+        "title:non equilibrium phonon transport across diamond heterostructure interfaces:2026"
+      ],
+      "fingerprint": "c71332fc79239cc1c68a16f01c016176a1ab5ea41bb0e564d407237ec2e71583",
+      "is_ncd": false,
+      "summary_zh": "该文用动力学蒙特卡洛方法研究金刚石与Si、GaN、Al、Ge异质结界面的非平衡声子输运，讨论的是金刚石作为散热材料的一般界面热阻。",
+      "reason": "未涉及纳米晶/超纳米晶金刚石材料，仅讨论金刚石异质结界面声子输运。"
+    },
+    "doi:10.1093/mam/ozag128": {
+      "aliases": [
+        "doi:10.1093/mam/ozag128",
+        "title:investigating the phase transformation behavior of silicon using advanced x ray diffraction and electron microscopy techniques:2026"
+      ],
+      "fingerprint": "bdbf35098e007a43d80d16ab7bd6e53f9f65e9819cc47fc7b96cc035dd4c5312",
+      "is_ncd": false,
+      "summary_zh": "该文利用X射线衍射和电子显微镜研究硅在金刚石压砧中高压相变行为，金刚石仅作为压砧材料出现。",
+      "reason": "研究对象为硅的高压相变，与NCD/UNCD无关。"
+    },
+    "doi:10.5281/zenodo.24920258": {
+      "aliases": [
+        "doi:10.5281/zenodo.24920258",
+        "title:toward continuous low power light induced superconductivity in cs3c60:2026"
+      ],
+      "fingerprint": "9af40589c64a493057ae513732d431c2017b74027357221f2f36caeb6ec19878",
+      "is_ncd": false,
+      "summary_zh": "该预印本探讨Cs₃C₆₀中光诱导超导及太赫兹天线设计，金刚石仅作为天线衬底材料被提及。",
+      "reason": "金刚石仅为器件衬底，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.5281/zenodo.24921704": {
+      "aliases": [
+        "doi:10.5281/zenodo.24921704",
+        "title:laserless cryogenic meissner free fall interferometry for testing diosi penrose gravitational collapse with a 1 um niobium microsphere:2026"
+      ],
+      "fingerprint": "fbd6c9aacb9becc792595c1e11ca853319f1d841f5613bc33cda32859a3c05ac",
+      "is_ncd": false,
+      "summary_zh": "该预印本讨论用铌微球自由落体干涉检验Diósi–Penrose引力坍缩，金刚石微球仅作为被排除的光镊方案对象出现。",
+      "reason": "金刚石微球为单晶/微米球体，非NCD/UNCD材料研究。"
     }
   },
   "outbox": {
@@ -15718,10 +15778,10 @@
     },
     {
       "date": "2026-12-08",
-      "requests": 1,
-      "prompt_tokens": 4538,
-      "completion_tokens": 610,
-      "total_tokens": 5148,
+      "requests": 2,
+      "prompt_tokens": 8922,
+      "completion_tokens": 1252,
+      "total_tokens": 10174,
       "token_usage_complete": true
     }
   ]
