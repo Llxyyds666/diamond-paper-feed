@@ -12483,16 +12483,6 @@
       "summary_zh": "该文为机场SAF与VTOL基础设施的开放硬件宣言，涉及陶瓷-金刚石基体等材料构想。",
       "reason": "属概念性宣言，仅泛提陶瓷-金刚石基体，未研究NCD/UNCD材料或其生长成核。"
     },
-    "title:counting quantum emitters by spatial number and brightness analysis:2026": {
-      "aliases": [
-        "arxiv:2612.06470",
-        "title:counting quantum emitters by spatial number and brightness analysis:2026"
-      ],
-      "fingerprint": "6bb4273f6cac673f73dbdd610c417afe936922851ad4ff134bf79102751d9a48",
-      "is_ncd": false,
-      "summary_zh": "该工作提出空间数-亮度分析（sN&B）方法，用于估算金刚石纳米柱、碳化硅纳米柱和金刚石砧中的NV色心数量。",
-      "reason": "研究对象是金刚石中的NV色心与器件，未涉及纳米晶或超纳米晶金刚石薄膜/材料本身，故不属于NCD/UNCD研究。"
-    },
     "doi:10.3390/ma19235222": {
       "aliases": [
         "doi:10.3390/ma19235222",
@@ -12512,6 +12502,76 @@
       "is_ncd": false,
       "summary_zh": "仅据标题，该文研究室温下纳米银膜在激光织构金刚石表面的增强键合，缺少摘要。",
       "reason": "标题未出现纳米晶/超纳米晶金刚石表述，也无摘要证据表明涉及NCD/UNCD材料，故不纳入。"
+    },
+    "doi:10.5281/zenodo.24273534": {
+      "aliases": [
+        "doi:10.5281/zenodo.24273534",
+        "title:ghosteye bio solar mechatronics ghost satellite comprehensive open hardware manifesto 15 parts:2026"
+      ],
+      "fingerprint": "4a5f11467e13567e114d4f9b807ccebcfbe798ef2fd04e78bb5458d946b00f67",
+      "is_ncd": false,
+      "summary_zh": "该文为开放硬件卫星架构宣言，仅在传感器与光学材料中提及NV-diamond、金刚石超表面等，未研究纳米晶或超纳米晶金刚石薄膜/材料。",
+      "reason": "仅背景性提及金刚石相关组件，无NCD/UNCD材料研究证据。"
+    },
+    "doi:10.1117/12.3133234": {
+      "aliases": [
+        "doi:10.1117/12.3133234",
+        "title:study on the optimization of thermal dissipation and optical performance of 808 nm high brightness lasers based on double side packaging and advanced transition heat sink materials:2026"
+      ],
+      "fingerprint": "310159fe227602f654a39067897f8d3b732394324f79fbe3fa1f4a8db781ca01",
+      "is_ncd": false,
+      "summary_zh": "该文研究808 nm激光器封装散热，使用金刚石作为过渡热沉材料，未涉及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "金刚石仅作为高导热体材料使用，无纳米晶/超纳米晶金刚石证据。"
+    },
+    "title:counting quantum emitters by spatial number and brightness analysis:2026": {
+      "aliases": [
+        "arxiv:2612.06470",
+        "title:counting quantum emitters by spatial number and brightness analysis:2026"
+      ],
+      "fingerprint": "7b1945cb890d8bd6f45c0445b910ef165bc720a0c1a4c2db7feb34eb9dd3a731",
+      "is_ncd": false,
+      "summary_zh": "该文提出空间数亮度分析以计数固态量子发射体，样品为金刚石纳米柱中的NV色心，未研究纳米晶或超纳米晶金刚石材料本身。",
+      "reason": "研究对象为NV色心发射体计数，金刚石纳米柱非NCD/UNCD材料研究。"
+    },
+    "doi:10.5281/zenodo.24877914": {
+      "aliases": [
+        "doi:10.5281/zenodo.24877914",
+        "title:project genesis modular bio enhanced tri string e fuse meridian mechatronics architecture parts 1 6:2026"
+      ],
+      "fingerprint": "96fa81ab0be6d76aead05755ae82ceea96adf792cd0cdbcc258c56a330138764",
+      "is_ncd": false,
+      "summary_zh": "该文为模块化电气与机电架构宣言，仅在接触材料与磁光传感中提及石墨烯-金刚石、NV-diamond，未研究纳米晶或超纳米晶金刚石。",
+      "reason": "仅背景性提及金刚石组件，无NCD/UNCD材料研究证据。"
+    },
+    "doi:10.1080/26941112.2026.2769215": {
+      "aliases": [
+        "doi:10.1080/26941112.2026.2769215",
+        "title:smooth surface etching of diamond via multi component plasma molecular dynamics simulation and process optimization:2026"
+      ],
+      "fingerprint": "f67d04ca3cc18f9855f0fbaeb7658d474aedc5c9e488a120a8c32ab0471852e0",
+      "is_ncd": false,
+      "summary_zh": "该文通过分子动力学与实验研究多组分等离子体对金刚石的平滑表面刻蚀，未明确涉及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "摘要未给出纳米晶/超纳米晶金刚石表述，缺乏NCD/UNCD证据。"
+    },
+    "doi:10.1063/5.0359258": {
+      "aliases": [
+        "doi:10.1063/5.0359258",
+        "title:nanoindentation on recovered diamond anvil samples a case study of compressed c60 fullerene:2026"
+      ],
+      "fingerprint": "60ef8426ee9bdde47f49331808f8181dc43feddae5760e768b9005de88bda605",
+      "is_ncd": false,
+      "summary_zh": "该文对金刚石压砧回收的压缩C60样品进行纳米压痕，形成类金刚石非晶碳，未研究纳米晶或超纳米晶金刚石材料。",
+      "reason": "研究对象为压缩C60及ta-C，非NCD/UNCD。"
+    },
+    "doi:10.3390/met16121356": {
+      "aliases": [
+        "doi:10.3390/met16121356",
+        "title:metals vol 16 pages 1356 preparation and microstructural evolution of ultrafine w la2o3 alloy wires for photovoltaic cutting a review:2026"
+      ],
+      "fingerprint": "bd1ada1bfb709588d6c814fec29530c359a21233db4031a7d85732ea41873f8b",
+      "is_ncd": false,
+      "summary_zh": "该文综述光伏切割用超细W-La2O3合金丝的制备与组织演化，仅在应用背景中提及金刚石线锯，未研究纳米晶金刚石。",
+      "reason": "金刚石线锯仅为应用背景，无NCD/UNCD材料研究。"
     }
   },
   "outbox": {
@@ -15654,6 +15714,14 @@
       "prompt_tokens": 1374,
       "completion_tokens": 292,
       "total_tokens": 1666,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-08",
+      "requests": 1,
+      "prompt_tokens": 4538,
+      "completion_tokens": 610,
+      "total_tokens": 5148,
       "token_usage_complete": true
     }
   ]
