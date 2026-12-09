@@ -12583,26 +12583,6 @@
       "summary_zh": "该文研究金刚石线锯切割硅片产生的锯痕在激光作用下的原子尺度演化，主体材料为单晶硅，金刚石仅作为切割工具出现。",
       "reason": "研究对象为硅片表面，未研究NCD/UNCD材料或其形核生长。"
     },
-    "title:influence of femtosecond laser texturing on the tribological behavior of dlc coatings:2026": {
-      "aliases": [
-        "arxiv:2612.09647",
-        "title:influence of femtosecond laser texturing on the tribological behavior of dlc coatings:2026"
-      ],
-      "fingerprint": "05c5fb8116001ed8e8ab6948df7bf1d0f443b20ebce3873f50b72d6646c46466",
-      "is_ncd": false,
-      "summary_zh": "该文研究飞秒激光织构化对类金刚石（DLC）涂层摩擦学性能的影响，材料为DLC而非纳米晶金刚石。",
-      "reason": "DLC涂层明确被排除，且无NCD/UNCD材料内容。"
-    },
-    "title:non equilibrium phonon transport across diamond heterostructure interfaces:2026": {
-      "aliases": [
-        "arxiv:2612.09927",
-        "title:non equilibrium phonon transport across diamond heterostructure interfaces:2026"
-      ],
-      "fingerprint": "c71332fc79239cc1c68a16f01c016176a1ab5ea41bb0e564d407237ec2e71583",
-      "is_ncd": false,
-      "summary_zh": "该文用动力学蒙特卡洛方法研究金刚石与Si、GaN、Al、Ge异质结界面的非平衡声子输运，讨论的是金刚石作为散热材料的一般界面热阻。",
-      "reason": "未涉及纳米晶/超纳米晶金刚石材料，仅讨论金刚石异质结界面声子输运。"
-    },
     "doi:10.1093/mam/ozag128": {
       "aliases": [
         "doi:10.1093/mam/ozag128",
@@ -12613,25 +12593,98 @@
       "summary_zh": "该文利用X射线衍射和电子显微镜研究硅在金刚石压砧中高压相变行为，金刚石仅作为压砧材料出现。",
       "reason": "研究对象为硅的高压相变，与NCD/UNCD无关。"
     },
+    "doi:10.48550/arxiv.2612.09647": {
+      "aliases": [
+        "arxiv:2612.09647",
+        "doi:10.48550/arxiv.2612.09647",
+        "title:influence of femtosecond laser texturing on the tribological behavior of dlc coatings:2026"
+      ],
+      "fingerprint": "d43bcff9e914bdece8cb8bc89ea45d8bdeeb6cf637031fe8a2a2819ec7e54d1b",
+      "is_ncd": false,
+      "summary_zh": "该文研究飞秒激光织构对类金刚石碳（DLC）涂层摩擦学行为的影响，全文聚焦DLC而非纳米晶金刚石。",
+      "reason": "主题为DLC涂层，未涉及NCD/UNCD材料或其形核生长，按规则排除。"
+    },
+    "doi:10.48550/arxiv.2612.09927": {
+      "aliases": [
+        "arxiv:2612.09927",
+        "doi:10.48550/arxiv.2612.09927",
+        "title:non equilibrium phonon transport across diamond heterostructure interfaces:2026"
+      ],
+      "fingerprint": "f62e7466b9d791baada7b44723bc31351f643aa8216f84211e5a93827afbfd2c",
+      "is_ncd": false,
+      "summary_zh": "该文用动力学蒙特卡洛求解金刚石与Si、GaN、Al、Ge异质界面的非平衡声子输运与界面热阻。",
+      "reason": "讨论的是金刚石（未指明纳米晶/超纳米晶）界面热输运，缺少NCD/UNCD或纳米尺度晶粒的明确证据。"
+    },
     "doi:10.5281/zenodo.24920258": {
       "aliases": [
         "doi:10.5281/zenodo.24920258",
         "title:toward continuous low power light induced superconductivity in cs3c60:2026"
       ],
-      "fingerprint": "9af40589c64a493057ae513732d431c2017b74027357221f2f36caeb6ec19878",
+      "fingerprint": "d31f3826d6dc970b31f5ff7f23f93e8182dd41a527b1f09956aefd07d44685a4",
       "is_ncd": false,
-      "summary_zh": "该预印本探讨Cs₃C₆₀中光诱导超导及太赫兹天线设计，金刚石仅作为天线衬底材料被提及。",
-      "reason": "金刚石仅为器件衬底，未研究NCD/UNCD材料本身。"
+      "summary_zh": "该预印本探讨Cs3C60中光诱导超导及太赫兹天线设计，金刚石仅作为天线衬底材料被提及。",
+      "reason": "金刚石仅为器件衬底背景提及，非NCD/UNCD研究主题。"
     },
     "doi:10.5281/zenodo.24921704": {
       "aliases": [
         "doi:10.5281/zenodo.24921704",
+        "title:laserless cryogenic meissner free fall interferometry and five source decoherence budget for testing diosi penrose gravitational collapse:2026",
         "title:laserless cryogenic meissner free fall interferometry for testing diosi penrose gravitational collapse with a 1 um niobium microsphere:2026"
       ],
-      "fingerprint": "fbd6c9aacb9becc792595c1e11ca853319f1d841f5613bc33cda32859a3c05ac",
+      "fingerprint": "a9ce18b8f5b06d7402846c09d6b17309e519f6831c7966435434c1b66d98da8f",
       "is_ncd": false,
-      "summary_zh": "该预印本讨论用铌微球自由落体干涉检验Diósi–Penrose引力坍缩，金刚石微球仅作为被排除的光镊方案对象出现。",
-      "reason": "金刚石微球为单晶/微米球体，非NCD/UNCD材料研究。"
+      "summary_zh": "该文评估亚微米金刚石与铌球在Diósi–Penrose引力坍缩检验中的退相干预算。",
+      "reason": "使用金刚石微球作为检验质量，未研究NCD/UNCD材料本身或其生长形核。"
+    },
+    "doi:10.1016/j.diamond.2026.114493": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114493",
+        "title:magnetically responsive porous fe diamond graphene nanowalls composites with high light absorption for rapid latent heat storage in molten salt:2026"
+      ],
+      "fingerprint": "ec4d73f0afcee207ca9162ed4829a73ad87404f5f934df0412eb895bf3787f07",
+      "is_ncd": false,
+      "summary_zh": "仅据标题，该文研究Fe/金刚石/石墨烯纳米墙复合材料的磁响应与光吸收用于熔盐储热，缺少摘要。",
+      "reason": "标题未出现纳米晶/超纳米晶金刚石表述，金刚石/石墨烯纳米墙不构成NCD证据，证据不足。"
+    },
+    "doi:10.5281/zenodo.24971484": {
+      "aliases": [
+        "doi:10.5281/zenodo.24971484",
+        "title:extreme causal regimes stroboscopic destructive interference unimodular corridors non haag dual topological shielding and dynamic quantum graph transitions in the continuum particle framework:2026"
+      ],
+      "fingerprint": "e18147e7339100fc07bd8eb70c19c0a3fadecedc282e801110d41de8db6dcb4c",
+      "is_ncd": false,
+      "summary_zh": "该专著讨论连续粒子框架下的极端因果区、拓扑屏蔽与量子图转变等理论物理问题。",
+      "reason": "文中diamond指因果菱形等数学结构，与纳米晶金刚石材料无关。"
+    },
+    "title:ensemble probes for scanning nitrogen vacancy magnetometry:2026": {
+      "aliases": [
+        "arxiv:2612.13024",
+        "title:ensemble probes for scanning nitrogen vacancy magnetometry:2026"
+      ],
+      "fingerprint": "e1d817a839c6fdfb66f9a7746d3adc18ab23a1c21138d6932c8e7da8a1482e37",
+      "is_ncd": false,
+      "summary_zh": "该文制备含密集NV色心的金刚石纳米柱探针用于扫描磁强测量，并表征其光致发光与ODMR特性。",
+      "reason": "研究对象为金刚石中NV色心探针，未涉及NCD/UNCD薄膜材料或其形核生长。"
+    },
+    "title:single photon emission from near surface donor acceptor pairs in a disordered array of hydrogenated diamond nanopillars:2026": {
+      "aliases": [
+        "arxiv:2612.13632",
+        "title:single photon emission from near surface donor acceptor pairs in a disordered array of hydrogenated diamond nanopillars:2026"
+      ],
+      "fingerprint": "5a0aa68db6a9cc343ffef1724f5becc0b1256daff0ec3448d6fee0e7433611f1",
+      "is_ncd": false,
+      "summary_zh": "该文在氢终止金刚石纳米柱中演示近表面施主-受主对的室温单光子发射。",
+      "reason": "聚焦金刚石纳米柱中的色心单光子源，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.1002/advs.79080": {
+      "aliases": [
+        "doi:10.1002/advs.79080",
+        "title:the boron hydrogen phosphorus tri elements co doped stable n type single crystalline diamond:2026"
+      ],
+      "fingerprint": "3da0f917a3788646fbe70d0ca43f109e7de2763bf9192e747f6edc49697df196",
+      "is_ncd": false,
+      "summary_zh": "该文通过硼-氢-磷共掺杂实现稳定n型单晶金刚石，并表征其电学与发光性质。",
+      "reason": "研究对象为单晶金刚石掺杂，非纳米晶/超纳米晶金刚石材料。"
     }
   },
   "outbox": {
@@ -15782,6 +15835,14 @@
       "prompt_tokens": 8922,
       "completion_tokens": 1252,
       "total_tokens": 10174,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-09",
+      "requests": 1,
+      "prompt_tokens": 4864,
+      "completion_tokens": 829,
+      "total_tokens": 5693,
       "token_usage_complete": true
     }
   ]
