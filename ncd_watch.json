@@ -12109,16 +12109,6 @@
       "summary_zh": "该文演示本征金刚石衬底上的三端混合横向-纵向光电导开关，未涉及纳米晶或超纳米晶金刚石。",
       "reason": "使用本征金刚石衬底，无NCD/UNCD材料描述。"
     },
-    "doi:10.1088/1402-4896/aec907": {
-      "aliases": [
-        "doi:10.1088/1402-4896/aec907",
-        "title:optical and thermal design of diamond add drop microring resonators for multi band integrated photonics:2026"
-      ],
-      "fingerprint": "13d275a9a55931a85fc9b9f1e3c6efd786cd865337139934756c559bb968a376",
-      "is_ncd": false,
-      "summary_zh": "该文设计金刚石add-drop微环谐振器的光学与热学特性，未涉及纳米晶或超纳米晶金刚石材料。",
-      "reason": "仅讨论金刚石光子器件设计，无NCD/UNCD证据。"
-    },
     "doi:10.1016/j.diamond.2026.114387": {
       "aliases": [
         "doi:10.1016/j.diamond.2026.114387",
@@ -12562,17 +12552,6 @@
       "summary_zh": "该文综述光伏切割用超细W-La2O3合金丝的制备与组织演化，仅在应用背景中提及金刚石线锯，未研究纳米晶金刚石。",
       "reason": "金刚石线锯仅为应用背景，无NCD/UNCD材料研究。"
     },
-    "doi:10.5281/zenodo.24648247": {
-      "aliases": [
-        "doi:10.5281/zenodo.24648247",
-        "title:non equilibrium thermalization delay of landauer dissipation in cryogenic diamond graphene computing platforms operationalization of irreversible bit erasure rates microscopic retention channels and differential bolometric protocols at millikelvin temperatures:2026",
-        "title:phenomenological hypothesis of a dynamic informational contribution to gravitational mass the orlov formula:2026"
-      ],
-      "fingerprint": "6cdb241af530830c5f4a9b003bdc6bcd4ace6907294407721f606d299155a1a3",
-      "is_ncd": false,
-      "summary_zh": "该预印本讨论单晶金刚石衬底与金刚石膜在低温量热平台中的应用，但使用的是单晶金刚石（monocrystalline diamond），未涉及纳米晶或超纳米晶金刚石材料。",
-      "reason": "仅涉及单晶金刚石衬底/膜，无NCD/UNCD材料或纳米尺度晶粒描述，不符合判定标准。"
-    },
     "doi:10.1016/j.mtcomm.2026.116863": {
       "aliases": [
         "doi:10.1016/j.mtcomm.2026.116863",
@@ -12656,26 +12635,6 @@
       "summary_zh": "该专著讨论连续粒子框架下的极端因果区、拓扑屏蔽与量子图转变等理论物理问题。",
       "reason": "文中diamond指因果菱形等数学结构，与纳米晶金刚石材料无关。"
     },
-    "title:ensemble probes for scanning nitrogen vacancy magnetometry:2026": {
-      "aliases": [
-        "arxiv:2612.13024",
-        "title:ensemble probes for scanning nitrogen vacancy magnetometry:2026"
-      ],
-      "fingerprint": "e1d817a839c6fdfb66f9a7746d3adc18ab23a1c21138d6932c8e7da8a1482e37",
-      "is_ncd": false,
-      "summary_zh": "该文制备含密集NV色心的金刚石纳米柱探针用于扫描磁强测量，并表征其光致发光与ODMR特性。",
-      "reason": "研究对象为金刚石中NV色心探针，未涉及NCD/UNCD薄膜材料或其形核生长。"
-    },
-    "title:single photon emission from near surface donor acceptor pairs in a disordered array of hydrogenated diamond nanopillars:2026": {
-      "aliases": [
-        "arxiv:2612.13632",
-        "title:single photon emission from near surface donor acceptor pairs in a disordered array of hydrogenated diamond nanopillars:2026"
-      ],
-      "fingerprint": "5a0aa68db6a9cc343ffef1724f5becc0b1256daff0ec3448d6fee0e7433611f1",
-      "is_ncd": false,
-      "summary_zh": "该文在氢终止金刚石纳米柱中演示近表面施主-受主对的室温单光子发射。",
-      "reason": "聚焦金刚石纳米柱中的色心单光子源，未研究NCD/UNCD材料本身。"
-    },
     "doi:10.1002/advs.79080": {
       "aliases": [
         "doi:10.1002/advs.79080",
@@ -12685,16 +12644,6 @@
       "is_ncd": false,
       "summary_zh": "该文通过硼-氢-磷共掺杂实现稳定n型单晶金刚石，并表征其电学与发光性质。",
       "reason": "研究对象为单晶金刚石掺杂，非纳米晶/超纳米晶金刚石材料。"
-    },
-    "doi:10.1002/adma.75918": {
-      "aliases": [
-        "doi:10.1002/adma.75918",
-        "title:scalable and lithography free fabrication of high aspect ratio diamond nanowires for photonic and electrochemical applications adv mater 69 2026:2026"
-      ],
-      "fingerprint": "51d6701909f537641ac852288c6aca7f2922f9e72b8ec3ff1a273b50da4f20d6",
-      "is_ncd": false,
-      "summary_zh": "标题为高纵横比金刚石纳米线的可规模化无光刻制备，但未出现纳米晶或超纳米晶金刚石表述，摘要缺失。",
-      "reason": "仅凭标题无法确认材料为NCD/UNCD，缺少摘要证据，故不纳入。"
     },
     "doi:10.1021/acsami.6c15141": {
       "aliases": [
@@ -12706,26 +12655,6 @@
       "summary_zh": "研究飞秒激光在硼掺杂金刚石及硼掺杂碳纳米墙/BDD上诱导周期表面结构并用于多巴胺传感，涉及sp2/sp3调控。",
       "reason": "材料为BDD与碳纳米墙复合体系，未明确为纳米晶或超纳米晶金刚石薄膜。"
     },
-    "doi:10.1116/6.0005947": {
-      "aliases": [
-        "doi:10.1116/6.0005947",
-        "title:improved electrical characteristics of diamond mos structures using two step sio2 deposition on ultrathin al2o3:2026"
-      ],
-      "fingerprint": "f96d962b99d95eec746c519d0fca4aa23d2a78ca2169a2e2b26a892d6206e1a4",
-      "is_ncd": false,
-      "summary_zh": "在OH终止金刚石上制备SiO2/Al2O3双层栅介质并评估金刚石MOS电学特性。",
-      "reason": "研究对象为金刚石MOS结构，未提供纳米晶/超纳米晶金刚石材料证据。"
-    },
-    "title:theory of stm induced hydrogen desorption from diamond:2026": {
-      "aliases": [
-        "arxiv:2612.14339",
-        "title:theory of stm induced hydrogen desorption from diamond:2026"
-      ],
-      "fingerprint": "0ceee02f017522d69183a34eb0ac869d8654490e4cefc225902d5133791366f6",
-      "is_ncd": false,
-      "summary_zh": "用密度泛函理论建立STM诱导金刚石表面氢脱附理论，面向NV色心制备，讨论H-C(100)与H-C(111)表面。",
-      "reason": "研究金刚石表面氢脱附理论，未涉及纳米晶或超纳米晶金刚石材料。"
-    },
     "doi:10.1021/acs.inorgchem.6c03825": {
       "aliases": [
         "doi:10.1021/acs.inorgchem.6c03825",
@@ -12735,6 +12664,137 @@
       "is_ncd": false,
       "summary_zh": "制备管状石墨锥/硼掺杂金刚石复合电极用于17β-雌二醇电化学检测，强调高曲率尖端增强局域电场。",
       "reason": "电极为石墨锥与BDD复合，未表明含纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.5281/zenodo.24648247": {
+      "aliases": [
+        "doi:10.5281/zenodo.24648247",
+        "title:non equilibrium thermalization delay of landauer dissipation in cryogenic diamond graphene computing platforms operationalization of irreversible bit erasure rates microscopic retention channels and differential bolometric protocols at millikelvin temperatures:2026",
+        "title:phenomenological hypothesis of a dynamic informational contribution to gravitational mass the orlov formula:2026"
+      ],
+      "fingerprint": "68a0db0cd59963e6ebe9acc6d6ab5f2ac80b07e790ebb3ab6250f7f1d0f5e876",
+      "is_ncd": false,
+      "summary_zh": "该预印本讨论低温金刚石–石墨烯计算平台中的Landauer耗散热化，使用单晶金刚石衬底和单晶金刚石膜。",
+      "reason": "仅涉及单晶金刚石，未涉及纳米晶或超纳米晶金刚石材料，且为Zenodo记录。"
+    },
+    "doi:10.1088/1402-4896/aec907": {
+      "aliases": [
+        "doi:10.1088/1402-4896/aec907",
+        "title:optical and thermal design of diamond add drop microring resonators for multi band integrated photonics:2026"
+      ],
+      "fingerprint": "fa5c1ef19b240f62513b3e20924819b54e990dd240b83be882eb2602e604fad8",
+      "is_ncd": false,
+      "summary_zh": "该文设计金刚石add-drop微环谐振器的光学与热学特性，未说明金刚石为纳米晶或超纳米晶。",
+      "reason": "缺少纳米晶/超纳米晶金刚石的明确证据，仅泛称金刚石。"
+    },
+    "doi:10.48550/arxiv.2612.13632": {
+      "aliases": [
+        "arxiv:2612.13632",
+        "doi:10.48550/arxiv.2612.13632",
+        "title:single photon emission from near surface donor acceptor pairs in a disordered array of hydrogenated diamond nanopillars:2026"
+      ],
+      "fingerprint": "bda63b54bcadb92467ab7bcd3d3960a08c65e44dc5002021098fe0b73f130f56",
+      "is_ncd": false,
+      "summary_zh": "该文研究氢终止金刚石纳米柱中近表面施主-受主对的单光子发射，未涉及纳米晶金刚石膜或晶粒。",
+      "reason": "金刚石纳米柱结构不等于纳米晶金刚石材料，缺少NCD/UNCD证据。"
+    },
+    "title:дослідження характеристик поверхні низькоміцного синтетичного алмазного шліфпорошку:2026": {
+      "aliases": [
+        "title:дослідження характеристик поверхні низькоміцного синтетичного алмазного шліфпорошку:2026"
+      ],
+      "fingerprint": "355384d2bf84ee55eda48b7ed486d183556bc25d591a75a14df04d176d9c33fa",
+      "is_ncd": false,
+      "summary_zh": "该文研究低强度合成金刚石磨料粉的表面与吸附特性，属于金刚石颗粒磨料。",
+      "reason": "研究对象为金刚石磨料颗粒，非NCD/UNCD材料或其形核生长。"
+    },
+    "title:ensemble probes for scanning nitrogen vacancy magnetometry:2026": {
+      "aliases": [
+        "arxiv:2612.13024",
+        "title:ensemble probes for scanning nitrogen vacancy magnetometry:2026"
+      ],
+      "fingerprint": "fe597840bd79dc97b5b4bc3b601205026f333bb23e528ce539c6d11194395440",
+      "is_ncd": false,
+      "summary_zh": "该文制备含密集NV色心的金刚石纳米柱扫描探针用于磁测量，未涉及纳米晶金刚石材料。",
+      "reason": "仅涉及金刚石纳米柱中的NV色心，缺少NCD/UNCD材料证据。"
+    },
+    "doi:10.1002/adma.75918": {
+      "aliases": [
+        "doi:10.1002/adma.75918",
+        "title:scalable and lithography free fabrication of high aspect ratio diamond nanowires for photonic and electrochemical applications adv mater 69 2026:2026"
+      ],
+      "fingerprint": "cdb1ed789dc8dbf618fdca25cb378efcfc0b2db9eb840cdf16b70260a3c277eb",
+      "is_ncd": false,
+      "summary_zh": "该条目仅为Advanced Materials期刊封面/目录页信息，标题提及金刚石纳米线制备。",
+      "reason": "属于封面/目录页类条目，且无摘要证据表明为NCD/UNCD研究。"
+    },
+    "doi:10.1002/smll.77001": {
+      "aliases": [
+        "doi:10.1002/smll.77001",
+        "title:ultrahard and tough γ si 3 n 4 a new superhard ceramic from high pressure nanosynthesis:2026"
+      ],
+      "fingerprint": "436843f2fb1d75f17d77b3392222930fbb2f0bf894e0b687e415376f40410320",
+      "is_ncd": false,
+      "summary_zh": "该文研究高压纳米合成纳米晶γ-Si3N4超硬陶瓷，与金刚石无关。",
+      "reason": "研究对象为氮化硅陶瓷，非纳米晶金刚石。"
+    },
+    "doi:10.1038/s41565-026-02324-9": {
+      "aliases": [
+        "doi:10.1038/s41565-026-02324-9",
+        "title:a surface scaffolded molecular qubit:2026"
+      ],
+      "fingerprint": "c50a860c74cfde628948cda579d5f06f468a8a7996a6d21528810d689e43f94c",
+      "is_ncd": false,
+      "summary_zh": "该文提出基于六方氮化硼表面五苯分子自旋的表面分子量子比特，仅与金刚石NV色心作比较。",
+      "reason": "研究对象为分子自旋量子比特，金刚石仅为背景比较，非NCD/UNCD研究。"
+    },
+    "doi:10.1116/6.0005947": {
+      "aliases": [
+        "doi:10.1116/6.0005947",
+        "title:improved electrical characteristics of diamond mos structures using two step sio2 deposition on ultrathin al2o3:2026"
+      ],
+      "fingerprint": "eb6f309066fda33bff7695883b62e7f79515bc57e4d6d20cb9dbad31f1c38a88",
+      "is_ncd": false,
+      "summary_zh": "该文在OH终止金刚石上制备SiO2/Al2O3双层栅介质并评估电学特性，未说明金刚石为纳米晶。",
+      "reason": "缺少纳米晶/超纳米晶金刚石的明确证据。"
+    },
+    "title:theory of stm induced hydrogen desorption from diamond:2026": {
+      "aliases": [
+        "arxiv:2612.14339",
+        "title:theory of stm induced hydrogen desorption from diamond:2026"
+      ],
+      "fingerprint": "c4696125fd0eff1237974a873f586c4528c34f76051f86283b9baf823cde529c",
+      "is_ncd": false,
+      "summary_zh": "该文用DFT理论研究金刚石表面STM诱导氢脱附，面向NV色心制备，未涉及纳米晶金刚石。",
+      "reason": "研究对象为金刚石表面氢终止与脱附，缺少NCD/UNCD材料证据。"
+    },
+    "title:monte carlo simulations of skyrmion formation and stability in edge engineered mathrm nii 2 nanoflakes:2026": {
+      "aliases": [
+        "arxiv:2612.14842",
+        "title:monte carlo simulations of skyrmion formation and stability in edge engineered mathrm nii 2 nanoflakes:2026"
+      ],
+      "fingerprint": "d8359a9f59d02755b7de77600b9a266db55f2a4eabd94c81fdfaa75bb96e44e9",
+      "is_ncd": false,
+      "summary_zh": "该文用蒙特卡洛方法研究NiI2单层纳米片的磁斯格明子形成与稳定性，其中“diamond shapes”仅指纳米片的菱形几何形状。",
+      "reason": "菱形几何形状与纳米晶金刚石无关，未涉及NCD/UNCD材料。"
+    },
+    "doi:10.3390/jfb17120654": {
+      "aliases": [
+        "doi:10.3390/jfb17120654",
+        "title:jfb vol 17 pages 654 effect of nanodiamond surface functionalisation on the pore structure and mechanical properties of glass ionomer cement:2026"
+      ],
+      "fingerprint": "fee5c01570a9cbc8810abd23ac0edc2eaad8a259fcf3920b64711f10783e6eb3",
+      "is_ncd": false,
+      "summary_zh": "该文研究爆轰纳米金刚石及其羟基化表面功能化对玻璃离子水门汀孔隙结构和力学性能的影响。",
+      "reason": "研究对象为孤立纳米金刚石颗粒作为填料，未研究NCD/UNCD材料或其形核生长。"
+    },
+    "doi:10.15407/surface.2026.18.084": {
+      "aliases": [
+        "doi:10.15407/surface.2026.18.084",
+        "title:investigation of surface characteristics of low strength synthetic diamond abrasive powder:2026"
+      ],
+      "fingerprint": "0e82a0ede765c1d4e24b05339c4c0d3c5c0c0a03659e65b6d73f3cf4b99ab56b",
+      "is_ncd": false,
+      "summary_zh": "该文研究高压放电处理对低强度合成金刚石磨料粉末表面吸附与结构特性的影响。",
+      "reason": "涉及合成金刚石磨料粉末，未提供纳米晶或超纳米晶金刚石的证据。"
     }
   },
   "outbox": {
@@ -15897,10 +15957,10 @@
     },
     {
       "date": "2026-12-10",
-      "requests": 1,
-      "prompt_tokens": 2263,
-      "completion_tokens": 426,
-      "total_tokens": 2689,
+      "requests": 3,
+      "prompt_tokens": 9509,
+      "completion_tokens": 1510,
+      "total_tokens": 11019,
       "token_usage_complete": true
     }
   ]
