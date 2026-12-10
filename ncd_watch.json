@@ -12685,6 +12685,56 @@
       "is_ncd": false,
       "summary_zh": "该文通过硼-氢-磷共掺杂实现稳定n型单晶金刚石，并表征其电学与发光性质。",
       "reason": "研究对象为单晶金刚石掺杂，非纳米晶/超纳米晶金刚石材料。"
+    },
+    "doi:10.1002/adma.75918": {
+      "aliases": [
+        "doi:10.1002/adma.75918",
+        "title:scalable and lithography free fabrication of high aspect ratio diamond nanowires for photonic and electrochemical applications adv mater 69 2026:2026"
+      ],
+      "fingerprint": "51d6701909f537641ac852288c6aca7f2922f9e72b8ec3ff1a273b50da4f20d6",
+      "is_ncd": false,
+      "summary_zh": "标题为高纵横比金刚石纳米线的可规模化无光刻制备，但未出现纳米晶或超纳米晶金刚石表述，摘要缺失。",
+      "reason": "仅凭标题无法确认材料为NCD/UNCD，缺少摘要证据，故不纳入。"
+    },
+    "doi:10.1021/acsami.6c15141": {
+      "aliases": [
+        "doi:10.1021/acsami.6c15141",
+        "title:femtosecond laser induced periodic surface structures on boron doped diamond linking surface architecture to electrochemical dopamine sensing:2026"
+      ],
+      "fingerprint": "57884dc93e0e77f37c328feb55e4d7ff3fa20d0582ce5113ae8d8ac56acde536",
+      "is_ncd": false,
+      "summary_zh": "研究飞秒激光在硼掺杂金刚石及硼掺杂碳纳米墙/BDD上诱导周期表面结构并用于多巴胺传感，涉及sp2/sp3调控。",
+      "reason": "材料为BDD与碳纳米墙复合体系，未明确为纳米晶或超纳米晶金刚石薄膜。"
+    },
+    "doi:10.1116/6.0005947": {
+      "aliases": [
+        "doi:10.1116/6.0005947",
+        "title:improved electrical characteristics of diamond mos structures using two step sio2 deposition on ultrathin al2o3:2026"
+      ],
+      "fingerprint": "f96d962b99d95eec746c519d0fca4aa23d2a78ca2169a2e2b26a892d6206e1a4",
+      "is_ncd": false,
+      "summary_zh": "在OH终止金刚石上制备SiO2/Al2O3双层栅介质并评估金刚石MOS电学特性。",
+      "reason": "研究对象为金刚石MOS结构，未提供纳米晶/超纳米晶金刚石材料证据。"
+    },
+    "title:theory of stm induced hydrogen desorption from diamond:2026": {
+      "aliases": [
+        "arxiv:2612.14339",
+        "title:theory of stm induced hydrogen desorption from diamond:2026"
+      ],
+      "fingerprint": "0ceee02f017522d69183a34eb0ac869d8654490e4cefc225902d5133791366f6",
+      "is_ncd": false,
+      "summary_zh": "用密度泛函理论建立STM诱导金刚石表面氢脱附理论，面向NV色心制备，讨论H-C(100)与H-C(111)表面。",
+      "reason": "研究金刚石表面氢脱附理论，未涉及纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.1021/acs.inorgchem.6c03825": {
+      "aliases": [
+        "doi:10.1021/acs.inorgchem.6c03825",
+        "title:high performance electrochemical sensing of 17β estradiol enabled by a structurally integrated tubular graphite cones boron doped diamond composite electrode:2026"
+      ],
+      "fingerprint": "3513bcdd86e82ff9eb6fc4169fbd6e0f6e915e026d768e901b3db5a5c7dd9609",
+      "is_ncd": false,
+      "summary_zh": "制备管状石墨锥/硼掺杂金刚石复合电极用于17β-雌二醇电化学检测，强调高曲率尖端增强局域电场。",
+      "reason": "电极为石墨锥与BDD复合，未表明含纳米晶或超纳米晶金刚石。"
     }
   },
   "outbox": {
@@ -15843,6 +15893,14 @@
       "prompt_tokens": 4864,
       "completion_tokens": 829,
       "total_tokens": 5693,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-10",
+      "requests": 1,
+      "prompt_tokens": 2263,
+      "completion_tokens": 426,
+      "total_tokens": 2689,
       "token_usage_complete": true
     }
   ]
