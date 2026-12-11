@@ -12795,6 +12795,36 @@
       "is_ncd": false,
       "summary_zh": "该文研究高压放电处理对低强度合成金刚石磨料粉末表面吸附与结构特性的影响。",
       "reason": "涉及合成金刚石磨料粉末，未提供纳米晶或超纳米晶金刚石的证据。"
+    },
+    "doi:10.1021/acs.jpcc.6c06249": {
+      "aliases": [
+        "doi:10.1021/acs.jpcc.6c06249",
+        "title:stress modulated electronic properties of mapbbr3 perovskite insights from first principles calculations and in situ diamond anvil cell experiments:2026"
+      ],
+      "fingerprint": "93db16b99be6caa9c7d9bb1e792de2bb2c1f2c99ebc9aea8af5ca467f4302d49",
+      "is_ncd": false,
+      "summary_zh": "该文研究MAPbBr3钙钛矿在金刚石压砧（DAC）中的压力调控光电性质，金刚石仅作为加压装置材料出现。",
+      "reason": "内容为钙钛矿高压实验与第一性原理计算，未涉及纳米晶或超纳米晶金刚石薄膜材料。"
+    },
+    "doi:10.3390/app162412282": {
+      "aliases": [
+        "doi:10.3390/app162412282",
+        "title:applied sciences vol 16 pages 12282 predicting granite drillability from mineral composition and grain fabric:2026"
+      ],
+      "fingerprint": "fe65cba32505a13cef1318cf10af1cdb9cc870853c3f0cd5f307a674a301eaa0",
+      "is_ncd": false,
+      "summary_zh": "该文用聚晶金刚石复合片（PDC）微钻评价花岗岩可钻性，金刚石仅作为钻头工具材料。",
+      "reason": "研究对象为花岗岩矿物组成与钻探性能，聚晶金刚石本身不构成NCD/UNCD证据。"
+    },
+    "doi:10.3390/coatings16121467": {
+      "aliases": [
+        "doi:10.3390/coatings16121467",
+        "title:coatings vol 16 pages 1467 characteristics of detonation nanodiamonds and analysis of their aggregation and deagglomeration process:2026"
+      ],
+      "fingerprint": "8e1c0d1c0baaa5cd6ce9a161afb4db16e25a475ce5bb0104a659b649300e9a9f",
+      "is_ncd": false,
+      "summary_zh": "该文研究爆轰纳米金刚石颗粒的团聚与解团聚工艺，以改善其在聚合物基体中的分散。",
+      "reason": "属孤立纳米金刚石颗粒的分散/填料研究，未涉及NCD/UNCD材料或其形核生长。"
     }
   },
   "outbox": {
@@ -15961,6 +15991,14 @@
       "prompt_tokens": 9509,
       "completion_tokens": 1510,
       "total_tokens": 11019,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-11",
+      "requests": 1,
+      "prompt_tokens": 1708,
+      "completion_tokens": 260,
+      "total_tokens": 1968,
       "token_usage_complete": true
     }
   ]
