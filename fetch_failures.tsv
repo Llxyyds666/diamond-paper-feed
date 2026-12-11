@@ -1,3 +1,4 @@
 timestamp	category	url	detail
-2026-12-10T22:50:37.856987+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10427&sortOrder=newest	feed contained no entries
-2026-12-10T22:50:39.168988+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=543&sortOrder=newest	feed contained no entries
+2026-12-11T15:13:17.208451+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10427&sortOrder=newest	feed contained no entries
+2026-12-11T15:13:18.284439+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=543&sortOrder=newest	feed contained no entries
+2026-12-11T15:13:36.999266+00:00	http_429	https://api.openalex.org/works	HTTP 429
