@@ -12825,6 +12825,36 @@
       "is_ncd": false,
       "summary_zh": "该文研究爆轰纳米金刚石颗粒的团聚与解团聚工艺，以改善其在聚合物基体中的分散。",
       "reason": "属孤立纳米金刚石颗粒的分散/填料研究，未涉及NCD/UNCD材料或其形核生长。"
+    },
+    "doi:10.68839/jpstma.2026.vzvvqchv": {
+      "aliases": [
+        "doi:10.68839/jpstma.2026.vzvvqchv",
+        "title:theory and analytical properties of diamond conformable fractional calculus on time scales:2026"
+      ],
+      "fingerprint": "08370ae830f65576932b0e606b0b9a9b26c0daa8368da7625bc0468a1a894776",
+      "is_ncd": false,
+      "summary_zh": "该文研究时间尺度上的钻石型（diamond-ϖ）分数阶微积分算子及其性质。",
+      "reason": "标题与摘要中的“diamond”指分数阶微积分算子，与纳米晶金刚石无关。"
+    },
+    "doi:10.5281/zenodo.25040442": {
+      "aliases": [
+        "doi:10.5281/zenodo.25040442",
+        "title:the sharp exponential cost of sparse diamond upgrades:2026"
+      ],
+      "fingerprint": "9b191109c66f49bc11300b0285762a969bc737ad42dc7820754e9374fde8474d",
+      "is_ncd": false,
+      "summary_zh": "该文分析稀疏“diamond”升级的指数代价，属于可靠性/组合递归问题。",
+      "reason": "“diamond”指递归网络结构，非纳米晶金刚石材料；且为Zenodo仓库记录。"
+    },
+    "doi:10.1021/acs.macromol.6c02530": {
+      "aliases": [
+        "doi:10.1021/acs.macromol.6c02530",
+        "title:regulate the thermodynamic stability of alternating diamond structure via blending two different abc linear triblock copolymers:2026"
+      ],
+      "fingerprint": "88180231eaad79567de64a1002403532a556541a239cbfc9367bd5fe8ebef5bc",
+      "is_ncd": false,
+      "summary_zh": "该文用自洽场理论研究ABC三嵌段共聚物共混中交替金刚石网络结构的稳定性。",
+      "reason": "“diamond”指嵌段共聚物自组装形成的金刚石网络相，与纳米晶金刚石材料无关。"
     }
   },
   "outbox": {
@@ -15999,6 +16029,14 @@
       "prompt_tokens": 1708,
       "completion_tokens": 260,
       "total_tokens": 1968,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-12",
+      "requests": 1,
+      "prompt_tokens": 2392,
+      "completion_tokens": 243,
+      "total_tokens": 2635,
       "token_usage_complete": true
     }
   ]
