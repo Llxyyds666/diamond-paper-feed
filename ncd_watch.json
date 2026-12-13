@@ -12766,16 +12766,6 @@
       "summary_zh": "该文用DFT理论研究金刚石表面STM诱导氢脱附，面向NV色心制备，未涉及纳米晶金刚石。",
       "reason": "研究对象为金刚石表面氢终止与脱附，缺少NCD/UNCD材料证据。"
     },
-    "title:monte carlo simulations of skyrmion formation and stability in edge engineered mathrm nii 2 nanoflakes:2026": {
-      "aliases": [
-        "arxiv:2612.14842",
-        "title:monte carlo simulations of skyrmion formation and stability in edge engineered mathrm nii 2 nanoflakes:2026"
-      ],
-      "fingerprint": "d8359a9f59d02755b7de77600b9a266db55f2a4eabd94c81fdfaa75bb96e44e9",
-      "is_ncd": false,
-      "summary_zh": "该文用蒙特卡洛方法研究NiI2单层纳米片的磁斯格明子形成与稳定性，其中“diamond shapes”仅指纳米片的菱形几何形状。",
-      "reason": "菱形几何形状与纳米晶金刚石无关，未涉及NCD/UNCD材料。"
-    },
     "doi:10.3390/jfb17120654": {
       "aliases": [
         "doi:10.3390/jfb17120654",
@@ -12855,6 +12845,107 @@
       "is_ncd": false,
       "summary_zh": "该文用自洽场理论研究ABC三嵌段共聚物共混中交替金刚石网络结构的稳定性。",
       "reason": "“diamond”指嵌段共聚物自组装形成的金刚石网络相，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.1016/j.solidstatesciences.2026.108596": {
+      "aliases": [
+        "doi:10.1016/j.solidstatesciences.2026.108596",
+        "title:synthesis of monodisperse nanodiamond by the fe2c fe2o3 high pressure high temperature redox chemistry in a large volume press:2026"
+      ],
+      "fingerprint": "229495c99b7205900bcc3302f76ff8f52a1ba72375390aacbeb11a655c1a0ff2",
+      "is_ncd": false,
+      "summary_zh": "该文研究通过Fe2C-Fe2O3高压高温氧化还原化学合成单分散纳米金刚石颗粒，聚焦于纳米金刚石颗粒的制备。",
+      "reason": "研究对象为孤立纳米金刚石颗粒的合成，未涉及NCD/UNCD薄膜材料或其形核生长，故排除。"
+    },
+    "doi:10.48550/arxiv.2612.14842": {
+      "aliases": [
+        "arxiv:2612.14842",
+        "doi:10.48550/arxiv.2612.14842",
+        "title:monte carlo simulations of skyrmion formation and stability in edge engineered mathrm nii 2 nanoflakes:2026"
+      ],
+      "fingerprint": "b1c6b05e0b10486f7c963257dd7ed85428e24b97231731383866732d6d5b905f",
+      "is_ncd": false,
+      "summary_zh": "该文用蒙特卡洛模拟研究NiI2纳米片中skyrmion的形成与稳定性，其中\"diamond shapes\"仅指薄片几何形状。",
+      "reason": "标题与摘要中的diamond指几何形状而非纳米晶金刚石材料，与NCD/UNCD无关。"
+    },
+    "doi:10.5281/zenodo.24992784": {
+      "aliases": [
+        "doi:10.5281/zenodo.24992784",
+        "title:c7 genesis diamond physical construction mathematical foundations and integrated system engineering of a room temperature electron nuclear quantum computing architecture:2026"
+      ],
+      "fingerprint": "7cb544321f6170de7f4422d616ffa80cc22827c43a052f8dafb4dd5fe01a1d29",
+      "is_ncd": false,
+      "summary_zh": "该文讨论金刚石中氮空位色心的电子-核自旋量子计算架构，属NV色心量子器件研究。",
+      "reason": "研究对象为金刚石中NV色心量子比特，未涉及纳米晶/超纳米晶金刚石材料本身，故排除。"
+    },
+    "doi:10.1017/9781009593441.002": {
+      "aliases": [
+        "doi:10.1017/9781009593441.002",
+        "title:genesis of solid state:2026"
+      ],
+      "fingerprint": "60b84413846a2ad43c15217d77a8aac567c850b9ac1a1e01a37f1b7f493e813c",
+      "is_ncd": false,
+      "summary_zh": "该章节介绍固态物理基础，包括原子键合、能带与晶体结构，其中提及金刚石晶格作为示例。",
+      "reason": "仅为固态物理教材章节，金刚石晶格为背景示例，非NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.25034792": {
+      "aliases": [
+        "doi:10.5281/zenodo.25034792",
+        "title:molecular qubit on an hbn surface achieves 214 μs spin coherence:2026"
+      ],
+      "fingerprint": "0b3ee196cc8443be6c87904284de4504af3b3a0e93122950acd3feb5db8c58b8",
+      "is_ncd": false,
+      "summary_zh": "该文报道hBN表面并五苯分子量子比特的相干时间提升，仅在背景中提及金刚石NV色心。",
+      "reason": "研究对象为hBN上分子自旋量子比特，金刚石仅为背景提及，与NCD/UNCD无关。"
+    },
+    "doi:10.5281/zenodo.25070905": {
+      "aliases": [
+        "doi:10.5281/zenodo.25070905",
+        "title:non perturbative 2i spin foam asymptotics horizon microstates unitary page curves and unweighted poset measures on p g star z prec z:2026"
+      ],
+      "fingerprint": "48ae817c000185724a10beac4cc92fe142dfac04e99592adf671aa27ed080574",
+      "is_ncd": false,
+      "summary_zh": "该文研究有限群因果偏序集框架下的自旋泡沫渐近、视界微观态与Page曲线等量子引力问题。",
+      "reason": "属量子引力理论研究，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.1126/sciadv.aef9880": {
+      "aliases": [
+        "doi:10.1126/sciadv.aef9880",
+        "title:converting coherence into work with a cyclic quantum engine:2026"
+      ],
+      "fingerprint": "43b0879abf38cc1248000c300694ecf8d6a188d759fa8ea2f71bdd5b0c1c35db",
+      "is_ncd": false,
+      "summary_zh": "该文实现以金刚石中单个固态自旋为工质的量子引擎，将量子相干转化为功。",
+      "reason": "研究对象为金刚石中单自旋量子热机，未涉及NCD/UNCD材料，故排除。"
+    },
+    "doi:10.5281/zenodo.25079683": {
+      "aliases": [
+        "doi:10.5281/zenodo.25079683",
+        "title:project sovereign genesis the gen hex hextek multi domain launch and landing oasis staged iris carrier tube planetary quarantine architecture gen 2 a modular open hardware blueprint in bio solar mechatronics zero scar aero spaceports regenerative off world sanctuaries:2026"
+      ],
+      "fingerprint": "aa69295b0539d7cd6b10fd1523105aa160a940be7716e581a2b9d5d196dd46f5",
+      "is_ncd": false,
+      "summary_zh": "该文为航天发射着陆绿洲与行星隔离架构的开放硬件工程蓝图，涉及金刚石粉尘陶瓷等复合材料。",
+      "reason": "属工程概念设计文档，金刚石粉尘仅为复合材料组分，非NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.25108050": {
+      "aliases": [
+        "doi:10.5281/zenodo.25108050",
+        "title:brain cybersecurity for nanorobot telekinesis avatar:2026"
+      ],
+      "fingerprint": "d75a12019180643459611e8bde353db1fbfe6bf299b0db636f6bb3bb402ae180",
+      "is_ncd": false,
+      "summary_zh": "该文提出脑机接口与神经触觉远程操控架构，涉及sp3杂化金刚石基质的铌-碳衬底。",
+      "reason": "属脑机接口网络安全框架，金刚石基质仅为硬件描述，非NCD/UNCD材料研究。"
+    },
+    "doi:10.1016/j.diamond.2026.114466": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114466",
+        "title:comparing biocompatibility of transfection protocols and studying the interaction of nanodiamonds with yeast cells for quantum sensing:2027"
+      ],
+      "fingerprint": "a1e2bdbc719c6bef266a8b5cfd4d8768972a0b07dac06cd7b0446bf10322cdce",
+      "is_ncd": false,
+      "summary_zh": "该文比较转染方案的生物相容性并研究纳米金刚石与酵母细胞相互作用用于量子传感，缺少摘要。",
+      "reason": "仅据标题，研究对象为纳米金刚石颗粒与细胞的相互作用，未涉及NCD/UNCD材料或其形核生长，故排除。"
     }
   },
   "outbox": {
@@ -16037,6 +16128,14 @@
       "prompt_tokens": 2392,
       "completion_tokens": 243,
       "total_tokens": 2635,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-13",
+      "requests": 1,
+      "prompt_tokens": 6600,
+      "completion_tokens": 902,
+      "total_tokens": 7502,
       "token_usage_complete": true
     }
   ]
