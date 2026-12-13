@@ -12946,6 +12946,36 @@
       "is_ncd": false,
       "summary_zh": "该文比较转染方案的生物相容性并研究纳米金刚石与酵母细胞相互作用用于量子传感，缺少摘要。",
       "reason": "仅据标题，研究对象为纳米金刚石颗粒与细胞的相互作用，未涉及NCD/UNCD材料或其形核生长，故排除。"
+    },
+    "doi:10.5281/zenodo.25084631": {
+      "aliases": [
+        "doi:10.5281/zenodo.25084631",
+        "title:edge modes the planck shell and the character χ3 on the sqg substrate a set of lattice tests registered in advance:2026"
+      ],
+      "fingerprint": "e347c799f84bc62c6e3fb2647a7184ebd2ffdd169c26d4e2f2a655d7dcd93642",
+      "is_ncd": false,
+      "summary_zh": "该文讨论谱量子引力中的格点检验，涉及“diamond lattice”的边模式、Planck壳层与Epstein zeta函数等，属于量子引力理论研究。",
+      "reason": "文中的diamond lattice指理论格点模型，并非纳米晶或超纳米晶金刚石薄膜材料，未涉及NCD/UNCD的生长、性质或应用。"
+    },
+    "doi:10.1021/acsphotonics.6c02701": {
+      "aliases": [
+        "doi:10.1021/acsphotonics.6c02701",
+        "title:physics constrained reconstruction of cell associated interfacial responses from wide field nv measurements:2026"
+      ],
+      "fingerprint": "55f81339874cb606718d5dc4975fbe11f93e5bcf7aea82c6d30a9a6c6534bf0d",
+      "is_ncd": false,
+      "summary_zh": "该文利用宽场NV色心测量重建细胞-金刚石界面的热场响应，研究量子传感与界面热成像。",
+      "reason": "研究对象为NV色心量子传感及金刚石侧界面热场，未涉及纳米晶/超纳米晶金刚石材料本身，也无NCD/UNCD的明确表述。"
+    },
+    "doi:10.5281/zenodo.25108712": {
+      "aliases": [
+        "doi:10.5281/zenodo.25108712",
+        "title:project sovereign genesis the gaia shield entropy stewardship manifesto a modular open hardware blueprint for autonomous geo remediation indefinite quarantine upwind ecological observation:2026"
+      ],
+      "fingerprint": "56a58e3dd769e02ef389708641c26d0f4646d4933a8258ab6fb98f92ceaa8c0a",
+      "is_ncd": false,
+      "summary_zh": "该文为开放硬件生态修复蓝图，涉及无人机、生物降解容器与隔离围栏等工程框架。",
+      "reason": "文中“diamond-ceramic armor”仅为装甲材料提及，与纳米晶金刚石研究无关，全文主题为环境修复工程。"
     }
   },
   "outbox": {
@@ -16132,10 +16162,10 @@
     },
     {
       "date": "2026-12-13",
-      "requests": 1,
-      "prompt_tokens": 6600,
-      "completion_tokens": 902,
-      "total_tokens": 7502,
+      "requests": 2,
+      "prompt_tokens": 9739,
+      "completion_tokens": 1192,
+      "total_tokens": 10931,
       "token_usage_complete": true
     }
   ]
