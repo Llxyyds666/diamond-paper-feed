@@ -12937,16 +12937,6 @@
       "summary_zh": "该文提出脑机接口与神经触觉远程操控架构，涉及sp3杂化金刚石基质的铌-碳衬底。",
       "reason": "属脑机接口网络安全框架，金刚石基质仅为硬件描述，非NCD/UNCD材料研究。"
     },
-    "doi:10.1016/j.diamond.2026.114466": {
-      "aliases": [
-        "doi:10.1016/j.diamond.2026.114466",
-        "title:comparing biocompatibility of transfection protocols and studying the interaction of nanodiamonds with yeast cells for quantum sensing:2027"
-      ],
-      "fingerprint": "a1e2bdbc719c6bef266a8b5cfd4d8768972a0b07dac06cd7b0446bf10322cdce",
-      "is_ncd": false,
-      "summary_zh": "该文比较转染方案的生物相容性并研究纳米金刚石与酵母细胞相互作用用于量子传感，缺少摘要。",
-      "reason": "仅据标题，研究对象为纳米金刚石颗粒与细胞的相互作用，未涉及NCD/UNCD材料或其形核生长，故排除。"
-    },
     "doi:10.5281/zenodo.25084631": {
       "aliases": [
         "doi:10.5281/zenodo.25084631",
@@ -12976,6 +12966,76 @@
       "is_ncd": false,
       "summary_zh": "该文为开放硬件生态修复蓝图，涉及无人机、生物降解容器与隔离围栏等工程框架。",
       "reason": "文中“diamond-ceramic armor”仅为装甲材料提及，与纳米晶金刚石研究无关，全文主题为环境修复工程。"
+    },
+    "doi:10.1016/j.mtnano.2026.101019": {
+      "aliases": [
+        "doi:10.1016/j.mtnano.2026.101019",
+        "title:spin defects in hbn based micro nano resonators for room temperature quantum sensing:2026"
+      ],
+      "fingerprint": "62291511878dc7dfd659ffaf4c16485089c4f5b44071e1c9aae883fdefc82805",
+      "is_ncd": false,
+      "summary_zh": "该综述聚焦hBN自旋缺陷微纳谐振器量子传感，仅将金刚石NV平台作为对照提及。",
+      "reason": "主题为hBN量子传感，未研究NCD/UNCD材料或其生长与成核。"
+    },
+    "doi:10.5281/zenodo.24946257": {
+      "aliases": [
+        "doi:10.5281/zenodo.24946257",
+        "title:cosmos and medicine facing the mirror of scales architecture birth and ignition membranes nested tissues resistance crystals and scale re ignition book 1 of 5:2026"
+      ],
+      "fingerprint": "d06365131dee0fc3283472426ec2962df291ae0c7dc0fe1f2104e50a9cb1503e",
+      "is_ncd": false,
+      "summary_zh": "该Zenodo书籍讨论宇宙与医学的尺度镜像、分形生物物理等宏大主题。",
+      "reason": "属仓库书籍类内容，且未涉及NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.25141246": {
+      "aliases": [
+        "doi:10.5281/zenodo.25141246",
+        "title:project sovereign genesis the contour blended oasis zero trace restoration shadow dwelling ark manifesto a unified open hardware cosmological blueprint in bio solar mechatronics relocatable quad pyramid arcologies and regenerative stewardship:2026"
+      ],
+      "fingerprint": "21737d4e0a593a18aa50c9a5c18ec2760da632c8f6f3b25d3f9417a05cfae592",
+      "is_ncd": false,
+      "summary_zh": "该Zenodo宣言描述生态建筑与宇宙蓝图，提及金刚石粉尘陶瓷等概念材料。",
+      "reason": "属仓库文档且非NCD/UNCD材料研究，仅为概念性提及。"
+    },
+    "doi:10.5281/zenodo.25166374": {
+      "aliases": [
+        "doi:10.5281/zenodo.25166374",
+        "title:seq 388 the empty tank topology illusion and the helium 3 iteration bottleneck from sub kelvin majorana realization gaps to rapid room temperature hardware prototyping and physical verification under alpii governance:2026"
+      ],
+      "fingerprint": "90fcc62d28e51e1423c03124743d1c3e61269fcb0405d2ba9f1fff38ebc13328",
+      "is_ncd": false,
+      "summary_zh": "该Zenodo专著讨论Majorana零模实现与室温硬件原型验证，提及金刚石NV传感器。",
+      "reason": "属仓库预印本且主题为量子器件治理，未研究NCD/UNCD材料。"
+    },
+    "doi:10.1063/5.0353834": {
+      "aliases": [
+        "doi:10.1063/5.0353834",
+        "title:van der waals enhanced aln nucleation via h bn for gan film epitaxy on polycrystalline diamond:2026"
+      ],
+      "fingerprint": "36bf3c64dcedfd5cd9fe9c408c590eeb88744e8208253cae099ab051a7c29a57",
+      "is_ncd": false,
+      "summary_zh": "该研究在多晶金刚石衬底上通过h-BN辅助AlN成核外延GaN薄膜。",
+      "reason": "仅涉及多晶金刚石衬底，未明确为纳米晶或超纳米晶金刚石，也无纳米尺度晶粒描述。"
+    },
+    "doi:10.1002/smll.76875": {
+      "aliases": [
+        "doi:10.1002/smll.76875",
+        "title:live cell multimodal cytoskeletal motion sensing via actin associated nanodiamonds:2026"
+      ],
+      "fingerprint": "8cd0b6bf0922183d728b7d88594dc092e9e6ac57df3b9fa8fcb5ee75d5b71c7b",
+      "is_ncd": false,
+      "summary_zh": "该文研究肌动蛋白相关纳米金刚石用于活细胞细胞骨架运动传感。",
+      "reason": "属孤立纳米金刚石颗粒的生物传感应用，未研究NCD/UNCD材料或其成核生长。"
+    },
+    "doi:10.1016/j.diamond.2026.114466": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114466",
+        "title:comparing biocompatibility of transfection protocols and studying the interaction of nanodiamonds with yeast cells for quantum sensing:2027"
+      ],
+      "fingerprint": "38777f9899fb67a7e3080f3f6e4014a014114b4569b7f159209fba24105d7733",
+      "is_ncd": false,
+      "summary_zh": "该文比较转染方案生物相容性并研究纳米金刚石与酵母细胞相互作用用于量子传感。",
+      "reason": "属孤立纳米金刚石颗粒与细胞相互作用研究，未涉及NCD/UNCD材料本身。"
     }
   },
   "outbox": {
@@ -16166,6 +16226,14 @@
       "prompt_tokens": 9739,
       "completion_tokens": 1192,
       "total_tokens": 10931,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-14",
+      "requests": 1,
+      "prompt_tokens": 6267,
+      "completion_tokens": 518,
+      "total_tokens": 6785,
       "token_usage_complete": true
     }
   ]
