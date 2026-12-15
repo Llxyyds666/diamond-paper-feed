@@ -13036,6 +13036,76 @@
       "is_ncd": false,
       "summary_zh": "该文比较转染方案生物相容性并研究纳米金刚石与酵母细胞相互作用用于量子传感。",
       "reason": "属孤立纳米金刚石颗粒与细胞相互作用研究，未涉及NCD/UNCD材料本身。"
+    },
+    "title:subnanometer interlayer bridges phonons and enhances interfacial thermal conductance across bonded si diamond:2026": {
+      "aliases": [
+        "arxiv:2612.19670",
+        "title:subnanometer interlayer bridges phonons and enhances interfacial thermal conductance across bonded si diamond:2026"
+      ],
+      "fingerprint": "ffc3af24947f43efbda6bd0edb3e7d1df6f7c98c0ca8378ca8359fcf5142ffce",
+      "is_ncd": false,
+      "summary_zh": "该文研究Si/金刚石键合界面的亚纳米非晶SiC-like中间层与界面热导，摘要仅称“diamond”，未说明金刚石为纳米晶或超纳米晶。",
+      "reason": "缺少NCD/UNCD或纳米尺度晶粒的明确证据，仅凭金刚石热沉应用不足以判定。"
+    },
+    "doi:10.5281/zenodo.25173551": {
+      "aliases": [
+        "doi:10.5281/zenodo.25173551",
+        "title:seq 389 radioisotope decay chokepoints quasiparticle poisoning and the helium 3 iteration bottleneck decoupling hardware prototyping and clinical diagnostics from fragile isotope supply chains via 300 k radiation hard spintronics silicon photonics and quantum magnetometry under alpii governance:2026"
+      ],
+      "fingerprint": "0af43f69aa894625244e028d6888bc2fc18d69dcf30127a77ceecc0e8c5767b8",
+      "is_ncd": false,
+      "summary_zh": "该预印本讨论放射性同位素供应链、量子硬件与金刚石NV色心诊断，未涉及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "主题为同位素与量子传感治理，金刚石仅以NV色心形式出现，非NCD/UNCD研究。"
+    },
+    "doi:10.5281/zenodo.25175979": {
+      "aliases": [
+        "doi:10.5281/zenodo.25175979",
+        "title:vertical takeoff and landing vtol blended wing body bwb aircraft:2026"
+      ],
+      "fingerprint": "6762dfd602fcaa90739b122d107f7672a44234e8605bda5c090e231dc34a904a",
+      "is_ncd": false,
+      "summary_zh": "该技术规格描述VTOL/BWB飞行器的超导推进与结构能源架构，仅提及石墨-金刚石复合陶瓷涡轮叶片。",
+      "reason": "未涉及纳米晶或超纳米晶金刚石材料及其生长、性能或应用研究。"
+    },
+    "doi:10.5281/zenodo.25216837": {
+      "aliases": [
+        "doi:10.5281/zenodo.25216837",
+        "title:the closure obstruction coarse graining non commutation across quantum relaxation lattice transport ising decimation and markov memory ai only exploratory audit:2026"
+      ],
+      "fingerprint": "02299a940d2de2cc4de5228ff68786665572e631795d808de88fc19f38c232d0",
+      "is_ncd": false,
+      "summary_zh": "该工作论文审计粗粒化非交换性、量子弛豫与Ising抽取等理论问题，未研究纳米晶金刚石。",
+      "reason": "内容为量子与统计物理理论，与NCD/UNCD无关。"
+    },
+    "doi:10.1116/6.0005913": {
+      "aliases": [
+        "doi:10.1116/6.0005913",
+        "title:low resistance nonalloyed ti au ohmic contact to boron doped chemical vapor deposition diamond:2026"
+      ],
+      "fingerprint": "20ed97c75657d4e8c33d364d15b6eae6b31ccb4941de07401c5ea9147292e968",
+      "is_ncd": false,
+      "summary_zh": "该文研究硼掺杂CVD金刚石的Ti/Au欧姆接触电阻与高温稳定性，摘要未说明金刚石为纳米晶或超纳米晶。",
+      "reason": "仅称CVD金刚石，缺少纳米晶/超纳米晶或纳米尺度晶粒的明确证据。"
+    },
+    "doi:10.3390/ma19245360": {
+      "aliases": [
+        "doi:10.3390/ma19245360",
+        "title:materials vol 19 pages 5360 nickel nanoparticle decorated graphene nanowalls on nanocrystalline diamond copper foam for nonenzymatic glucose sensing:2026"
+      ],
+      "fingerprint": "c3d609119e8900d488eefbdfe1c64f7f30db9d9432fe473874c43e42849a9ef3",
+      "is_ncd": true,
+      "summary_zh": "该文在铜泡沫上制备纳米晶金刚石/Ni纳米颗粒/石墨烯纳米墙复合电极，用于非酶葡萄糖传感。",
+      "reason": "明确以纳米晶金刚石层作为稳定碳支撑并研究其复合电极应用，属于NCD材料与应用研究。"
+    },
+    "doi:10.5281/zenodo.25212255": {
+      "aliases": [
+        "doi:10.5281/zenodo.25212255",
+        "title:sari technology gökbörü 1 superconducting asymmetric resonant impulse via dynamic casimir cavities for relativistic space propulsion:2026"
+      ],
+      "fingerprint": "cac2443fa661946ff7dfad357daaa22bfbc596a2807b53c6ffe133fa9dab2105",
+      "is_ncd": false,
+      "summary_zh": "该预印本提出SARI推进技术与GÖKBÖRÜ-1航天器架构，仅提及合成金刚石基准原型。",
+      "reason": "未涉及纳米晶或超纳米晶金刚石材料研究，合成金刚石表述不足以判定。"
     }
   },
   "outbox": {
@@ -15953,6 +16023,18 @@
       "created_at": "2026-12-03T08:21:42.399567+00:00",
       "sent_at": "2026-12-03T08:21:52.829595+00:00",
       "delivery_attempts": 1
+    },
+    "doi:10.3390/ma19245360": {
+      "aliases": [
+        "doi:10.3390/ma19245360",
+        "title:materials vol 19 pages 5360 nickel nanoparticle decorated graphene nanowalls on nanocrystalline diamond copper foam for nonenzymatic glucose sensing:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "Materials, Vol. 19, Pages 5360: Nickel Nanoparticle Decorated Graphene Nanowalls on Nanocrystalline Diamond/Copper Foam for Nonenzymatic Glucose Sensing\n期刊：Materials\n题录日期：2026-12-15\n摘要：该文在铜泡沫上制备纳米晶金刚石/Ni纳米颗粒/石墨烯纳米墙复合电极，用于非酶葡萄糖传感。\n入选依据：明确以纳米晶金刚石层作为稳定碳支撑并研究其复合电极应用，属于NCD材料与应用研究。\nDOI：10.3390/ma19245360",
+      "url": "https://doi.org/10.3390/ma19245360",
+      "created_at": "2026-12-15T14:28:19.052665+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
     }
   },
   "usage": [
@@ -16234,6 +16316,14 @@
       "prompt_tokens": 6267,
       "completion_tokens": 518,
       "total_tokens": 6785,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-15",
+      "requests": 1,
+      "prompt_tokens": 6687,
+      "completion_tokens": 602,
+      "total_tokens": 7289,
       "token_usage_complete": true
     }
   ]
