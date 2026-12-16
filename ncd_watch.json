@@ -13206,6 +13206,16 @@
       "is_ncd": false,
       "summary_zh": "该文研究过渡金属硫族化合物在多晶金刚石上的直接生长与载流子类型调控，涉及氧/氢终端多晶金刚石界面。",
       "reason": "研究对象为多晶金刚石（PCD），未明确为纳米晶或超纳米晶金刚石，也无纳米尺度晶粒描述，故不符合NCD/UNCD判定。"
+    },
+    "doi:10.20998/2078-7405.2026.105.03": {
+      "aliases": [
+        "doi:10.20998/2078-7405.2026.105.03",
+        "title:recent advances in polycrystalline diamond and cubic boron nitride tool materials a review of 2025 2026 publications:2026"
+      ],
+      "fingerprint": "26445415a929429f5d5bc5a601b2ed1e7582d4bcb3729489b2923c4557133d90",
+      "is_ncd": false,
+      "summary_zh": "该综述聚焦聚晶金刚石复合片（PDC）与聚晶立方氮化硼（PcBN）刀具材料，讨论梯度结构、增材制造、摩擦接触与连接工艺。",
+      "reason": "全文仅涉及聚晶金刚石（PDC）及PcBN，未出现纳米晶或超纳米晶金刚石的明确表述，聚晶金刚石本身不足以判定为NCD。"
     }
   },
   "outbox": {
@@ -16428,10 +16438,10 @@
     },
     {
       "date": "2026-12-16",
-      "requests": 2,
-      "prompt_tokens": 15419,
-      "completion_tokens": 935,
-      "total_tokens": 16354,
+      "requests": 3,
+      "prompt_tokens": 16348,
+      "completion_tokens": 1059,
+      "total_tokens": 17407,
       "token_usage_complete": true
     }
   ]
