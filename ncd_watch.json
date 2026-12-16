@@ -13077,16 +13077,6 @@
       "summary_zh": "该工作论文审计粗粒化非交换性、量子弛豫与Ising抽取等理论问题，未研究纳米晶金刚石。",
       "reason": "内容为量子与统计物理理论，与NCD/UNCD无关。"
     },
-    "doi:10.1116/6.0005913": {
-      "aliases": [
-        "doi:10.1116/6.0005913",
-        "title:low resistance nonalloyed ti au ohmic contact to boron doped chemical vapor deposition diamond:2026"
-      ],
-      "fingerprint": "20ed97c75657d4e8c33d364d15b6eae6b31ccb4941de07401c5ea9147292e968",
-      "is_ncd": false,
-      "summary_zh": "该文研究硼掺杂CVD金刚石的Ti/Au欧姆接触电阻与高温稳定性，摘要未说明金刚石为纳米晶或超纳米晶。",
-      "reason": "仅称CVD金刚石，缺少纳米晶/超纳米晶或纳米尺度晶粒的明确证据。"
-    },
     "doi:10.3390/ma19245360": {
       "aliases": [
         "doi:10.3390/ma19245360",
@@ -13106,6 +13096,116 @@
       "is_ncd": false,
       "summary_zh": "该预印本提出SARI推进技术与GÖKBÖRÜ-1航天器架构，仅提及合成金刚石基准原型。",
       "reason": "未涉及纳米晶或超纳米晶金刚石材料研究，合成金刚石表述不足以判定。"
+    },
+    "doi:10.5281/zenodo.24501612": {
+      "aliases": [
+        "doi:10.5281/zenodo.24501612",
+        "title:towards a master action for the quantum bit network:2026"
+      ],
+      "fingerprint": "b634c0feb5beb45a35e3a881dad5caf480bfebc72456cd2d2cc6ae6cf2b8216e",
+      "is_ncd": false,
+      "summary_zh": "该预印本系列讨论量子比特网络中的涌现时空、引力与光子，基于金刚石晶格自旋网络模型。",
+      "reason": "金刚石晶格仅为理论模型的几何设定，未研究纳米晶或超纳米晶金刚石薄膜材料。"
+    },
+    "doi:10.1016/j.mtcomm.2026.116927": {
+      "aliases": [
+        "doi:10.1016/j.mtcomm.2026.116927",
+        "title:dlc coated polycarbonate based polyurethane heart valves with improved oxidation resistance:2026"
+      ],
+      "fingerprint": "a3f161982110fa9943468458b191ca87f05fc615857d0f94425dca58e6b12379",
+      "is_ncd": false,
+      "summary_zh": "该文在聚碳酸酯基聚氨酯心脏瓣膜上沉积类金刚石碳（DLC）涂层以提升抗氧化性和血液相容性。",
+      "reason": "研究对象为DLC涂层，明确不属于纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.5281/zenodo.25008808": {
+      "aliases": [
+        "doi:10.5281/zenodo.25008808",
+        "title:modular energy of massive scalar fields in large minkowski and de sitter diamonds:2026"
+      ],
+      "fingerprint": "760a7a4524517e8acc596df9db42438ceb0544eb3e332dde152301a9d40d67db",
+      "is_ncd": false,
+      "summary_zh": "该文研究大尺度闵可夫斯基与德西特“钻石”区域中巨量标量场的模哈密顿量响应。",
+      "reason": "“diamond”指时空因果钻石区域，与金刚石材料无关。"
+    },
+    "doi:10.5281/zenodo.25219144": {
+      "aliases": [
+        "doi:10.5281/zenodo.25219144",
+        "title:addendum to immanent relational continuity and dynamically factorizing kähler mechanics exact källén lehmann saddle dynamics autonomous koopman darboux clock lifts two register smooth reset gates linearized adm gravitational retraction and standard model singlet stratification:2026"
+      ],
+      "fingerprint": "46e9bdd2ce79431c0ccfe6e6424183dce53a670f28c316feb5d43e949db56acf",
+      "is_ncd": false,
+      "summary_zh": "该附录讨论Kähler力学、量子探测器复位电路及引力传感等理论内容。",
+      "reason": "文中金刚石仅作为纳米球传感材料提及，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.1021/acs.accounts.6c00752": {
+      "aliases": [
+        "doi:10.1021/acs.accounts.6c00752",
+        "title:inorganic amorphous phases as design elements in bioinspired strong and tough materials:2026"
+      ],
+      "fingerprint": "06fd519b63660d444a34033f0b91d5b73ae30e5ffa983daeb398ad1eb0b8c0a0",
+      "is_ncd": false,
+      "summary_zh": "该综述讨论无机非晶相在仿生强韧材料中的设计作用，包括金刚石复合材料中的非晶碳。",
+      "reason": "涉及的是非晶碳与多晶金刚石复合材料，未涉及纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.1021/acsami.6c17430": {
+      "aliases": [
+        "doi:10.1021/acsami.6c17430",
+        "title:heterometallic interface engineering enables diamond cu heat spreaders with ultrahigh thermal conductivity and low thermal expansion:2026"
+      ],
+      "fingerprint": "dbe8eac0cf349e606c245fbb5ea7c569e58770d326cb2bdb820169f3230705e2",
+      "is_ncd": false,
+      "summary_zh": "该文通过异质金属界面工程制备金刚石/铜复合材料热扩散器，研究界面热导与热膨胀。",
+      "reason": "研究对象为金刚石/铜复合材料，未明确为纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.1088/2058-6272/aecece": {
+      "aliases": [
+        "doi:10.1088/2058-6272/aecece",
+        "title:simulation study on the superposition effect of orthogonal pumping and dual wavelength pumping in laser sustained plasma:2026"
+      ],
+      "fingerprint": "ddf58728348bae48225962da58b6ee96d956081487615954ff30c194ae9b5a3f",
+      "is_ncd": false,
+      "summary_zh": "该文模拟激光维持等离子体中正交泵浦与双波长泵浦的叠加效应。",
+      "reason": "“diamond shape”仅描述温度场形貌，与金刚石材料无关。"
+    },
+    "doi:10.1116/6.0005913": {
+      "aliases": [
+        "doi:10.1116/6.0005913",
+        "title:low resistance nonalloyed ti au ohmic contact to boron doped chemical vapor deposition diamond:2026"
+      ],
+      "fingerprint": "6c64540f9d40a80bda1470d4e3a5bafb548b1c9b4c26d6ee130be335114ebb77",
+      "is_ncd": false,
+      "summary_zh": "该文研究硼掺杂化学气相沉积金刚石上Ti/Au非合金欧姆接触的高温稳定性与接触特性。",
+      "reason": "仅提及CVD金刚石，未给出纳米晶或超纳米晶金刚石的明确证据。"
+    },
+    "doi:10.22169/cadprog.v6n12.4082": {
+      "aliases": [
+        "doi:10.22169/cadprog.v6n12.4082",
+        "title:do torno antigo à usinagem inteligente uma história de melhorias incrementais:2026"
+      ],
+      "fingerprint": "2e3667fedfde99765a5093fbe9c2a8782746fdd40ee5e130890dfa2264d221f7",
+      "is_ncd": false,
+      "summary_zh": "该文回顾机床从旧式车床到智能加工的渐进改进历史。",
+      "reason": "金刚石仅作为切削刀具材料被提及，与NCD/UNCD研究无关。"
+    },
+    "doi:10.5281/zenodo.25226562": {
+      "aliases": [
+        "doi:10.5281/zenodo.25226562",
+        "title:indestructible fireproof waterproof and ultra flexible five layer nano composite writing and currency substrate with reversible to permanent sintering lock mechanism:2026"
+      ],
+      "fingerprint": "8bd69119db4c6d38af26f2cb7de475771669166a7bc965da61404a03e135e944",
+      "is_ncd": false,
+      "summary_zh": "该预印本提出一种五层纳米复合书写与货币基材，含DLC和石墨烯等涂层。",
+      "reason": "涉及DLC与石墨烯等材料，未研究纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.1021/acsnano.6c17038": {
+      "aliases": [
+        "doi:10.1021/acsnano.6c17038",
+        "title:direct growth of transition metal dichalcogenide diamond heterostructures with surface termination controlled carrier type:2026"
+      ],
+      "fingerprint": "20cf0ede6696dab34c41ca8d9513cfb23deae02b8c07383d48f1f1eac228cdf3",
+      "is_ncd": false,
+      "summary_zh": "该文研究过渡金属硫族化合物在多晶金刚石上的直接生长与载流子类型调控，涉及氧/氢终端多晶金刚石界面。",
+      "reason": "研究对象为多晶金刚石（PCD），未明确为纳米晶或超纳米晶金刚石，也无纳米尺度晶粒描述，故不符合NCD/UNCD判定。"
     }
   },
   "outbox": {
@@ -16324,6 +16424,14 @@
       "prompt_tokens": 6687,
       "completion_tokens": 602,
       "total_tokens": 7289,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-16",
+      "requests": 2,
+      "prompt_tokens": 15419,
+      "completion_tokens": 935,
+      "total_tokens": 16354,
       "token_usage_complete": true
     }
   ]
