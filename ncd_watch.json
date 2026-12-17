@@ -13216,6 +13216,16 @@
       "is_ncd": false,
       "summary_zh": "该综述聚焦聚晶金刚石复合片（PDC）与聚晶立方氮化硼（PcBN）刀具材料，讨论梯度结构、增材制造、摩擦接触与连接工艺。",
       "reason": "全文仅涉及聚晶金刚石（PDC）及PcBN，未出现纳米晶或超纳米晶金刚石的明确表述，聚晶金刚石本身不足以判定为NCD。"
+    },
+    "title:a low anisotropy optically polarizable vacancy defect in diamond for nuclear hyperpolarization:2026": {
+      "aliases": [
+        "arxiv:2612.27013",
+        "title:a low anisotropy optically polarizable vacancy defect in diamond for nuclear hyperpolarization:2026"
+      ],
+      "fingerprint": "90379cc28fca4af5e723450a2afe6a9b5da9dfd9689655f334cfcf56d504d671",
+      "is_ncd": false,
+      "summary_zh": "该文研究金刚石中中性空位缺陷的激发五重态自旋性质，并在块体单晶金刚石中实现室温13C超极化，提及纳米金刚石仅作为潜在应用对象。",
+      "reason": "研究对象是金刚石中的点缺陷与核超极化，未涉及NCD/UNCD薄膜或纳米晶金刚石材料的生长、结构或性能，纳米金刚石仅为背景性提及。"
     }
   },
   "outbox": {
@@ -16442,6 +16452,14 @@
       "prompt_tokens": 16348,
       "completion_tokens": 1059,
       "total_tokens": 17407,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-17",
+      "requests": 1,
+      "prompt_tokens": 775,
+      "completion_tokens": 126,
+      "total_tokens": 901,
       "token_usage_complete": true
     }
   ]
