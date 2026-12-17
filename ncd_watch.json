@@ -12746,16 +12746,6 @@
       "summary_zh": "该文提出基于六方氮化硼表面五苯分子自旋的表面分子量子比特，仅与金刚石NV色心作比较。",
       "reason": "研究对象为分子自旋量子比特，金刚石仅为背景比较，非NCD/UNCD研究。"
     },
-    "doi:10.1116/6.0005947": {
-      "aliases": [
-        "doi:10.1116/6.0005947",
-        "title:improved electrical characteristics of diamond mos structures using two step sio2 deposition on ultrathin al2o3:2026"
-      ],
-      "fingerprint": "eb6f309066fda33bff7695883b62e7f79515bc57e4d6d20cb9dbad31f1c38a88",
-      "is_ncd": false,
-      "summary_zh": "该文在OH终止金刚石上制备SiO2/Al2O3双层栅介质并评估电学特性，未说明金刚石为纳米晶。",
-      "reason": "缺少纳米晶/超纳米晶金刚石的明确证据。"
-    },
     "title:theory of stm induced hydrogen desorption from diamond:2026": {
       "aliases": [
         "arxiv:2612.14339",
@@ -13167,16 +13157,6 @@
       "summary_zh": "该文模拟激光维持等离子体中正交泵浦与双波长泵浦的叠加效应。",
       "reason": "“diamond shape”仅描述温度场形貌，与金刚石材料无关。"
     },
-    "doi:10.1116/6.0005913": {
-      "aliases": [
-        "doi:10.1116/6.0005913",
-        "title:low resistance nonalloyed ti au ohmic contact to boron doped chemical vapor deposition diamond:2026"
-      ],
-      "fingerprint": "6c64540f9d40a80bda1470d4e3a5bafb548b1c9b4c26d6ee130be335114ebb77",
-      "is_ncd": false,
-      "summary_zh": "该文研究硼掺杂化学气相沉积金刚石上Ti/Au非合金欧姆接触的高温稳定性与接触特性。",
-      "reason": "仅提及CVD金刚石，未给出纳米晶或超纳米晶金刚石的明确证据。"
-    },
     "doi:10.22169/cadprog.v6n12.4082": {
       "aliases": [
         "doi:10.22169/cadprog.v6n12.4082",
@@ -13226,6 +13206,124 @@
       "is_ncd": false,
       "summary_zh": "该文研究金刚石中中性空位缺陷的激发五重态自旋性质，并在块体单晶金刚石中实现室温13C超极化，提及纳米金刚石仅作为潜在应用对象。",
       "reason": "研究对象是金刚石中的点缺陷与核超极化，未涉及NCD/UNCD薄膜或纳米晶金刚石材料的生长、结构或性能，纳米金刚石仅为背景性提及。"
+    },
+    "title:gan paketleme uygulamalarinda kullanilan epoksi esasli çi p bağlama malzemeleri ni n isil ve mekani k performansina gümüş dolgu morfoloji si ni n etki si:2026": {
+      "aliases": [
+        "title:gan paketleme uygulamalarinda kullanilan epoksi esasli çi p bağlama malzemeleri ni n isil ve mekani k performansina gümüş dolgu morfoloji si ni n etki si:2026"
+      ],
+      "fingerprint": "96f7dbbcbde8418b6c39df54315ac7408536ac0507d273b59da006b49498d338",
+      "is_ncd": false,
+      "summary_zh": "该研究考察银填料形貌对GaN封装用环氧基芯片粘接材料热学与力学性能的影响，基底涉及Cobalt Diamond等材料。",
+      "reason": "全文未涉及纳米晶或超纳米晶金刚石薄膜/材料，仅将金刚石作为封装基底提及，不构成NCD研究。"
+    },
+    "doi:10.1116/6.0005947": {
+      "aliases": [
+        "doi:10.1116/6.0005947",
+        "title:improved electrical characteristics of diamond mos structures using two step sio2 deposition on ultrathin al2o3:2026"
+      ],
+      "fingerprint": "90fbd5cd078c8d2e545c5ab98cfafbb6e76a150c291fbbbcaa7dba762c8bcf39",
+      "is_ncd": false,
+      "summary_zh": "该文在OH终止金刚石上制备SiO2/Al2O3双层栅介质并评估其电学特性。",
+      "reason": "研究对象为金刚石MOS栅介质界面，未说明金刚石为纳米晶或超纳米晶，缺少NCD/UNCD证据。"
+    },
+    "doi:10.1116/6.0005913": {
+      "aliases": [
+        "doi:10.1116/6.0005913",
+        "title:low resistance nonalloyed ti au ohmic contact to boron doped chemical vapor deposition diamond:2026"
+      ],
+      "fingerprint": "e98db048db950d36b21635bc28780109aacc80e64ef789742aeb881811bcbf2f",
+      "is_ncd": false,
+      "summary_zh": "该文研究硼掺杂化学气相沉积金刚石上Ti/Au欧姆接触的高温稳定性与接触特性。",
+      "reason": "仅提及CVD金刚石，未给出纳米晶或超纳米晶晶粒描述，不能确立为NCD/UNCD。"
+    },
+    "title:останні досягнення в інструментальних матеріалах з полікристалічного алмазу та кубічного нітриду бору огляд публікацій 2025 2026 років:2026": {
+      "aliases": [
+        "title:останні досягнення в інструментальних матеріалах з полікристалічного алмазу та кубічного нітриду бору огляд публікацій 2025 2026 років:2026"
+      ],
+      "fingerprint": "3e0eb2cf720e45217843356789620770bd726c0daae573aaef48c916beeeeb15",
+      "is_ncd": false,
+      "summary_zh": "该综述分析2025–2026年聚晶金刚石复合片（PDC）与聚晶立方氮化硼刀具材料的发展。",
+      "reason": "主题为聚晶金刚石复合片而非纳米晶金刚石，且未出现纳米晶/超纳米晶表述。"
+    },
+    "doi:10.1021/acsnano.6c14576": {
+      "aliases": [
+        "doi:10.1021/acsnano.6c14576",
+        "title:robust scanning thermal and magnetic imaging with an optically trapped nanodiamond quantum probe:2026"
+      ],
+      "fingerprint": "da99f76329f8072c5b9796c3b67f651db3df2faed963a29ab07e2c167c8d7d6f",
+      "is_ncd": false,
+      "summary_zh": "该文利用光镊捕获含NV色心的纳米金刚石量子探针实现扫描热与磁成像。",
+      "reason": "研究对象为孤立纳米金刚石颗粒探针，未涉及NCD/UNCD材料或其形核生长。"
+    },
+    "doi:10.5281/zenodo.25276252": {
+      "aliases": [
+        "doi:10.5281/zenodo.25276252",
+        "title:autonomous ai driven multi lumen root pipe in situ gold extraction robotic system bio inspired zero excavation drilling eco friendly chemical leaching and hybrid self powering architecture:2026"
+      ],
+      "fingerprint": "b4014fc9c594fd80a518101fd6f68fdc279b45ed3e960b2f9664d78a6c85deff",
+      "is_ncd": false,
+      "summary_zh": "该Zenodo文档描述一种自主AI驱动的多腔根管式原位采金机器人系统方案。",
+      "reason": "仅为概念性工程蓝图，金刚石仅作为PDC刀具提及，与NCD/UNCD研究无关。"
+    },
+    "doi:10.5281/zenodo.25298010": {
+      "aliases": [
+        "doi:10.5281/zenodo.25298010",
+        "title:solving the seven hurdles of nuclear fusion through unified field theory:2026"
+      ],
+      "fingerprint": "5a49f69e89125845d88c3d76dfeba861ae484dd5500b04a8f180071dbcfb168e",
+      "is_ncd": false,
+      "summary_zh": "该文提出以10纳米四面体金刚石晶格壁等概念应对核聚变七项难题的统一场论框架。",
+      "reason": "属非主流概念性理论文档，未研究NCD/UNCD材料的制备或性质，且为Zenodo预印本式概念稿。"
+    },
+    "doi:10.5281/zenodo.25300737": {
+      "aliases": [
+        "doi:10.5281/zenodo.25300737",
+        "title:το νήμα τησ αλήθειασ:2026"
+      ],
+      "fingerprint": "2e664b3c2c2011182f3ac7f193a70fe6f12752df03610f81a0d3a73f58bd3c6e",
+      "is_ncd": false,
+      "summary_zh": "该文提出在超流3He-B中用CVD金刚石腔进行光学相位印记与拓扑流检测的实验方案。",
+      "reason": "金刚石仅作为高纯CVD光学腔体使用，未涉及纳米晶或超纳米晶金刚石材料研究。"
+    },
+    "doi:10.5281/zenodo.25305220": {
+      "aliases": [
+        "doi:10.5281/zenodo.25305220",
+        "title:the model reproduces not only the geometry of diamond graphite and water but also the spectroscopy of hydrogen:2026"
+      ],
+      "fingerprint": "621319b164a7c8a92dca2b22af1e1e6dcf43a8f8690a685621702c98d68a94ba",
+      "is_ncd": false,
+      "summary_zh": "该文以“Newtonium”拓扑静电原子模型复现金刚石、石墨、水的几何及氢光谱。",
+      "reason": "属几何原子模型理论文档，不涉及NCD/UNCD材料研究。"
+    },
+    "doi:10.5281/zenodo.25308536": {
+      "aliases": [
+        "doi:10.5281/zenodo.25308536",
+        "title:kay structure crystal lattices 26 connector closure rules verification of 19 unit cells against traditional crystallography and three clash free 10 000 atom superlattices paper 4:2026"
+      ],
+      "fingerprint": "6e42e05676f3b76d737aa8a0db838a2a9d230a298ca8d460b7dcb26d6a192c68",
+      "is_ncd": false,
+      "summary_zh": "该AI生成的预印本提出26连接体Kay结构晶格并验证19种晶胞及万原子超晶格。",
+      "reason": "为几何晶格建模文档，金刚石仅作为晶格类型之一，未研究纳米晶金刚石材料。"
+    },
+    "doi:10.26554/sti.2027.12.1.425-436": {
+      "aliases": [
+        "doi:10.26554/sti.2027.12.1.425-436",
+        "title:electrochemical detection of sb iii using a nickel based material boron doped diamond modified screen printed electrode:2026"
+      ],
+      "fingerprint": "5274bccf13c571e00e4f354309872c9cb3e14387befef18ed48cc8b6f82892a4",
+      "is_ncd": false,
+      "summary_zh": "该研究用硼掺杂金刚石纳米颗粒（BDDNP）与镍基材料修饰丝网印刷电极，用于水中Sb(III)的电化学检测。文中仅涉及金刚石纳米颗粒作为电极修饰组分，未研究NCD/UNCD薄膜材料或其形核生长。",
+      "reason": "研究对象是金刚石纳米颗粒修饰电极的传感应用，未涉及纳米晶或超纳米晶金刚石薄膜/材料本身。"
+    },
+    "doi:10.1016/j.mtadv.2026.101101": {
+      "aliases": [
+        "doi:10.1016/j.mtadv.2026.101101",
+        "title:polarization insensitive three diamond shaped fe tic al solar absorber design for broadband photothermal applications optimization with machine learning analysis:2027"
+      ],
+      "fingerprint": "7f66c0f608a67f2cd5063c0d09ffde82c0a69828350181eb9d1df5ebcea13a74",
+      "is_ncd": false,
+      "summary_zh": "该文设计了一种含三个菱形谐振结构的Fe-TiC-Al宽带太阳能吸收器，并借助机器学习进行优化。其中的“diamond-shaped”指菱形几何结构，与金刚石材料无关。",
+      "reason": "标题与摘要中的diamond仅指菱形结构，不涉及纳米晶金刚石材料。"
     }
   },
   "outbox": {
@@ -16456,10 +16554,10 @@
     },
     {
       "date": "2026-12-17",
-      "requests": 1,
-      "prompt_tokens": 775,
-      "completion_tokens": 126,
-      "total_tokens": 901,
+      "requests": 3,
+      "prompt_tokens": 13655,
+      "completion_tokens": 1338,
+      "total_tokens": 14993,
       "token_usage_complete": true
     }
   ]
