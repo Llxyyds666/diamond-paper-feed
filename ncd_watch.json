@@ -13197,16 +13197,6 @@
       "summary_zh": "该综述聚焦聚晶金刚石复合片（PDC）与聚晶立方氮化硼（PcBN）刀具材料，讨论梯度结构、增材制造、摩擦接触与连接工艺。",
       "reason": "全文仅涉及聚晶金刚石（PDC）及PcBN，未出现纳米晶或超纳米晶金刚石的明确表述，聚晶金刚石本身不足以判定为NCD。"
     },
-    "title:a low anisotropy optically polarizable vacancy defect in diamond for nuclear hyperpolarization:2026": {
-      "aliases": [
-        "arxiv:2612.27013",
-        "title:a low anisotropy optically polarizable vacancy defect in diamond for nuclear hyperpolarization:2026"
-      ],
-      "fingerprint": "90379cc28fca4af5e723450a2afe6a9b5da9dfd9689655f334cfcf56d504d671",
-      "is_ncd": false,
-      "summary_zh": "该文研究金刚石中中性空位缺陷的激发五重态自旋性质，并在块体单晶金刚石中实现室温13C超极化，提及纳米金刚石仅作为潜在应用对象。",
-      "reason": "研究对象是金刚石中的点缺陷与核超极化，未涉及NCD/UNCD薄膜或纳米晶金刚石材料的生长、结构或性能，纳米金刚石仅为背景性提及。"
-    },
     "title:gan paketleme uygulamalarinda kullanilan epoksi esasli çi p bağlama malzemeleri ni n isil ve mekani k performansina gümüş dolgu morfoloji si ni n etki si:2026": {
       "aliases": [
         "title:gan paketleme uygulamalarinda kullanilan epoksi esasli çi p bağlama malzemeleri ni n isil ve mekani k performansina gümüş dolgu morfoloji si ni n etki si:2026"
@@ -13344,6 +13334,56 @@
       "is_ncd": false,
       "summary_zh": "标题显示该文研究在金刚石薄膜上两阶段生长垂直取向碳纳米管，缺少摘要。",
       "reason": "研究对象是碳纳米管在金刚石薄膜上的生长，未提供纳米晶或超纳米晶金刚石材料的证据，仅凭标题无法确认属于NCD/UNCD研究。"
+    },
+    "doi:10.1016/j.mtcomm.2026.116894": {
+      "aliases": [
+        "doi:10.1016/j.mtcomm.2026.116894",
+        "title:nanotechnology enabled surface engineering of biomedical implants advanced coatings osseointegration corrosion protection and emerging ai approaches:2026"
+      ],
+      "fingerprint": "6f1dec38be05297a6a25c66776db8afe3af26542080293622b2e0a7c66057c9d",
+      "is_ncd": false,
+      "summary_zh": "该综述比较生物医学植入物的纳米技术表面改性，包括生物活性陶瓷、类金刚石碳（DLC）、碳基纳米复合材料和离子掺杂涂层及PVD、PEO、EPD等沉积路线。",
+      "reason": "全文聚焦DLC等涂层与植入物表面工程，未涉及纳米晶金刚石或超纳米晶金刚石材料及其形核生长。"
+    },
+    "doi:10.48550/arxiv.2612.27013": {
+      "aliases": [
+        "arxiv:2612.27013",
+        "doi:10.48550/arxiv.2612.27013",
+        "title:a low anisotropy optically polarizable vacancy defect in diamond for nuclear hyperpolarization:2026"
+      ],
+      "fingerprint": "336643a63f371462a07f9fa0c6476f4b4e9f4b31ba9620b5a48f6d38614642da",
+      "is_ncd": false,
+      "summary_zh": "该文研究金刚石中中性空位五重态的光学极化与核自旋超极化，在天然同位素丰度金刚石中测得退相干与相干时间，并在块体单晶金刚石中实现13C超极化增强。",
+      "reason": "研究对象为单晶金刚石中的空位缺陷与核超极化，纳米金刚石仅作为可能应用场景被提及，未研究NCD/UNCD材料本身。"
+    },
+    "title:сучасні розробки в технологіях гібридної абразивної обробки важкооброблюваних матеріалів огляд:2026": {
+      "aliases": [
+        "title:сучасні розробки в технологіях гібридної абразивної обробки важкооброблюваних матеріалів огляд:2026"
+      ],
+      "fingerprint": "e7ff741ecbafb6109a645046b94494407276e634971ffa7c93f4ae8d7594128a",
+      "is_ncd": false,
+      "summary_zh": "该综述讨论难加工材料的混合磨削技术，包括电弧磨削、微波修整、激光-水射流加工以及固定和游离金刚石磨料在超精密混合磨削中的应用。",
+      "reason": "内容为金刚石磨料与混合磨削工艺，未涉及纳米晶或超纳米晶金刚石薄膜、涂层或块体材料。"
+    },
+    "doi:10.1002/jmse.70019": {
+      "aliases": [
+        "doi:10.1002/jmse.70019",
+        "title:fabrication of morphology specific antibacterial hierarchical honeycomb microstructures by diamond cutting:2026"
+      ],
+      "fingerprint": "0a8a654a766003839974ce499df8b7a4ff37bc1f7d700e6ab4e55d1334cc1ec2",
+      "is_ncd": false,
+      "summary_zh": "该文用金刚石切削在黄铜基底上制备含锯齿纳米光栅和六边形单元的分级蜂窝微结构，并评估其对大肠杆菌和金黄色葡萄球菌的抗菌效果。",
+      "reason": "金刚石仅作为切削刀具材料，研究的是黄铜表面微结构抗菌性能，与NCD/UNCD材料无关。"
+    },
+    "doi:10.1021/acs.nanolett.6c04780": {
+      "aliases": [
+        "doi:10.1021/acs.nanolett.6c04780",
+        "title:topological insulator nanowire single electron transistors for charge sensing in topological devices:2026"
+      ],
+      "fingerprint": "05932c94433dc64a563d5e0e05774341f2411ec1dc21bda8ce34ee0c35875308",
+      "is_ncd": false,
+      "summary_zh": "该文制备拓扑绝缘体纳米线单电子晶体管，观察到库仑阻塞菱形与磁场下稳定的库仑共振，并分析纳米线内陷阱态引起的共振位移。",
+      "reason": "文中“Coulomb diamonds”指库仑阻塞菱形，属拓扑绝缘体纳米线器件研究，与纳米晶金刚石无关。"
     }
   },
   "outbox": {
@@ -16582,10 +16622,10 @@
     },
     {
       "date": "2026-12-18",
-      "requests": 1,
-      "prompt_tokens": 842,
-      "completion_tokens": 215,
-      "total_tokens": 1057,
+      "requests": 2,
+      "prompt_tokens": 3232,
+      "completion_tokens": 777,
+      "total_tokens": 4009,
       "token_usage_complete": true
     }
   ]
