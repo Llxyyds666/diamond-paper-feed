@@ -13324,6 +13324,26 @@
       "is_ncd": false,
       "summary_zh": "该文设计了一种含三个菱形谐振结构的Fe-TiC-Al宽带太阳能吸收器，并借助机器学习进行优化。其中的“diamond-shaped”指菱形几何结构，与金刚石材料无关。",
       "reason": "标题与摘要中的diamond仅指菱形结构，不涉及纳米晶金刚石材料。"
+    },
+    "title:configurational clustering before first principles labeling enables compact machine learning interatomic potential datasets:2026": {
+      "aliases": [
+        "arxiv:2612.27597",
+        "title:configurational clustering before first principles labeling enables compact machine learning interatomic potential datasets:2026"
+      ],
+      "fingerprint": "10d02394d7d0290a300c53f64996e67938ef1961680e60d8220174ccd93b9801",
+      "is_ncd": false,
+      "summary_zh": "该文提出PI-kmeans工作流，用于在密度泛函标注前压缩构型数据集，并针对石墨烯、六方氮化硼、石墨和金刚石训练机器学习原子间势。",
+      "reason": "仅泛泛涉及金刚石，未明确研究纳米晶或超纳米晶金刚石薄膜，也无纳米尺度晶粒描述，故不符合NCD/UNCD范围。"
+    },
+    "doi:10.1016/j.mssp.2026.111520": {
+      "aliases": [
+        "doi:10.1016/j.mssp.2026.111520",
+        "title:two stage growth of vertically aligned carbon nanotubes on diamond films:2027"
+      ],
+      "fingerprint": "da2e09555a8a3c0b70d248fed9def192e928a28f3035389a7d2cda771f86c2f3",
+      "is_ncd": false,
+      "summary_zh": "标题显示该文研究在金刚石薄膜上两阶段生长垂直取向碳纳米管，缺少摘要。",
+      "reason": "研究对象是碳纳米管在金刚石薄膜上的生长，未提供纳米晶或超纳米晶金刚石材料的证据，仅凭标题无法确认属于NCD/UNCD研究。"
     }
   },
   "outbox": {
@@ -16558,6 +16578,14 @@
       "prompt_tokens": 13655,
       "completion_tokens": 1338,
       "total_tokens": 14993,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-18",
+      "requests": 1,
+      "prompt_tokens": 842,
+      "completion_tokens": 215,
+      "total_tokens": 1057,
       "token_usage_complete": true
     }
   ]
