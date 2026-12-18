@@ -13384,6 +13384,16 @@
       "is_ncd": false,
       "summary_zh": "该文制备拓扑绝缘体纳米线单电子晶体管，观察到库仑阻塞菱形与磁场下稳定的库仑共振，并分析纳米线内陷阱态引起的共振位移。",
       "reason": "文中“Coulomb diamonds”指库仑阻塞菱形，属拓扑绝缘体纳米线器件研究，与纳米晶金刚石无关。"
+    },
+    "doi:10.1126/sciadv.aeh7164": {
+      "aliases": [
+        "doi:10.1126/sciadv.aeh7164",
+        "title:integrated quantum secured cryptographic memory in customizable single nanodiamonds:2026"
+      ],
+      "fingerprint": "3caf6e32723efe53dc3febac6e7aa84de23b62428519889aa2264e1b806c48a6",
+      "is_ncd": false,
+      "summary_zh": "标题涉及可定制单纳米金刚石中的量子加密存储，摘要仅有期刊卷期信息，未提及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "研究对象是孤立单纳米金刚石颗粒的量子器件，缺少NCD/UNCD材料或成核生长证据，按规则排除。"
     }
   },
   "outbox": {
@@ -16622,10 +16632,10 @@
     },
     {
       "date": "2026-12-18",
-      "requests": 2,
-      "prompt_tokens": 3232,
-      "completion_tokens": 777,
-      "total_tokens": 4009,
+      "requests": 3,
+      "prompt_tokens": 3780,
+      "completion_tokens": 875,
+      "total_tokens": 4655,
       "token_usage_complete": true
     }
   ]
