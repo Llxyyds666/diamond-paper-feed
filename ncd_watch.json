@@ -13315,16 +13315,6 @@
       "summary_zh": "该文设计了一种含三个菱形谐振结构的Fe-TiC-Al宽带太阳能吸收器，并借助机器学习进行优化。其中的“diamond-shaped”指菱形几何结构，与金刚石材料无关。",
       "reason": "标题与摘要中的diamond仅指菱形结构，不涉及纳米晶金刚石材料。"
     },
-    "title:configurational clustering before first principles labeling enables compact machine learning interatomic potential datasets:2026": {
-      "aliases": [
-        "arxiv:2612.27597",
-        "title:configurational clustering before first principles labeling enables compact machine learning interatomic potential datasets:2026"
-      ],
-      "fingerprint": "10d02394d7d0290a300c53f64996e67938ef1961680e60d8220174ccd93b9801",
-      "is_ncd": false,
-      "summary_zh": "该文提出PI-kmeans工作流，用于在密度泛函标注前压缩构型数据集，并针对石墨烯、六方氮化硼、石墨和金刚石训练机器学习原子间势。",
-      "reason": "仅泛泛涉及金刚石，未明确研究纳米晶或超纳米晶金刚石薄膜，也无纳米尺度晶粒描述，故不符合NCD/UNCD范围。"
-    },
     "doi:10.1016/j.mssp.2026.111520": {
       "aliases": [
         "doi:10.1016/j.mssp.2026.111520",
@@ -13394,6 +13384,67 @@
       "is_ncd": false,
       "summary_zh": "标题涉及可定制单纳米金刚石中的量子加密存储，摘要仅有期刊卷期信息，未提及纳米晶或超纳米晶金刚石薄膜。",
       "reason": "研究对象是孤立单纳米金刚石颗粒的量子器件，缺少NCD/UNCD材料或成核生长证据，按规则排除。"
+    },
+    "doi:10.1111/jace.71556": {
+      "aliases": [
+        "doi:10.1111/jace.71556",
+        "title:slurry mediated ductile removal in bonnet polishing of aln ceramics for ultra smooth surfaces:2026"
+      ],
+      "fingerprint": "708da59d1d7d5ad72c5fe5e8e6128f443657b3cc75101134402f99520a314ea6",
+      "is_ncd": false,
+      "summary_zh": "该文研究氮化铝陶瓷的抛光工艺，比较水基与油基金刚石抛光液对材料去除率和表面粗糙度的影响。",
+      "reason": "研究对象为AlN陶瓷抛光，金刚石仅作为磨料，未涉及NCD/UNCD材料或其形核生长。"
+    },
+    "doi:10.17122/ngdelo-2026-6-159-166": {
+      "aliases": [
+        "doi:10.17122/ngdelo-2026-6-159-166",
+        "title:исследование структуры и состава поверхности pdc резцов после нагрева имитирующего пайку:2026"
+      ],
+      "fingerprint": "f8de19dcfe22bb5bbc5617aa9187e609bb8b47f7978f70a3aa4ce778e17f81dc",
+      "is_ncd": false,
+      "summary_zh": "该文考察模拟钎焊加热后聚晶金刚石复合片（PDC）切削齿表面的结构与元素组成变化。",
+      "reason": "仅涉及聚晶金刚石复合片，未给出纳米晶或超纳米晶金刚石的明确证据。"
+    },
+    "doi:10.20998/2079-004x.2026.2(14).13": {
+      "aliases": [
+        "doi:10.20998/2079-004x.2026.2(14).13",
+        "title:current developments in hybrid abrasive technologies for difficult to maintain materials review:2026"
+      ],
+      "fingerprint": "51d6ae4bf83c886cb75ab881532568266e668ef1ed0862b494892d40bb6dd84e",
+      "is_ncd": false,
+      "summary_zh": "该综述讨论难加工材料的混合磨削技术，包括电化学、微波修整和激光水射流等工艺。",
+      "reason": "主题为混合磨削加工技术，金刚石仅作为磨料出现，未研究NCD/UNCD材料。"
+    },
+    "doi:10.48550/arxiv.2612.27597": {
+      "aliases": [
+        "arxiv:2612.27597",
+        "doi:10.48550/arxiv.2612.27597",
+        "title:configurational clustering before first principles labeling enables compact machine learning interatomic potential datasets:2026"
+      ],
+      "fingerprint": "084792b57a9aac435fddd8e6137b6f561b560ba68b8f8b687ceadbf5a7bf0919",
+      "is_ncd": false,
+      "summary_zh": "该文提出PI-kmeans方法以构建紧凑的机器学习原子间势数据集，并在石墨烯、氮化硼、石墨和金刚石等体系上验证。",
+      "reason": "研究对象为机器学习势数据集构建，金刚石仅为测试体系之一，未涉及纳米晶金刚石材料。"
+    },
+    "doi:10.1021/acs.jpcc.6c06358": {
+      "aliases": [
+        "doi:10.1021/acs.jpcc.6c06358",
+        "title:programming electrical and thermal transport in cu2snse3 through bottom up aliovalent cation substitution:2026"
+      ],
+      "fingerprint": "7dc81e19f77a7dcfd406b27d93558520cfd0e62622584137fc4ba8167d298e14",
+      "is_ncd": false,
+      "summary_zh": "该文通过阳离子取代调控Cu2SnSe3纳米晶的热电输运性能。",
+      "reason": "研究对象为Cu2SnSe3热电半导体，仅提及类金刚石结构，与NCD/UNCD无关。"
+    },
+    "doi:10.1021/acsanm.6c05234": {
+      "aliases": [
+        "doi:10.1021/acsanm.6c05234",
+        "title:a tin free and low pd colloidal catalyst for electroless copper deposition in high aspect ratio electronic interconnects:2026"
+      ],
+      "fingerprint": "601fcc6ec990d1a54929730841c52a876a20a25052fbfec9047d245fec38d5e0",
+      "is_ncd": false,
+      "summary_zh": "该文开发无锡低钯胶体催化剂用于高深宽比电子互连中的化学镀铜。",
+      "reason": "主题为化学镀铜催化剂，金刚石仅作为通孔基底材料出现，未研究NCD/UNCD。"
     }
   },
   "outbox": {
@@ -16636,6 +16687,14 @@
       "prompt_tokens": 3780,
       "completion_tokens": 875,
       "total_tokens": 4655,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-19",
+      "requests": 1,
+      "prompt_tokens": 3133,
+      "completion_tokens": 508,
+      "total_tokens": 3641,
       "token_usage_complete": true
     }
   ]
