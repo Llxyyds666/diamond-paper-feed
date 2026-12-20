@@ -13445,6 +13445,36 @@
       "is_ncd": false,
       "summary_zh": "该文开发无锡低钯胶体催化剂用于高深宽比电子互连中的化学镀铜。",
       "reason": "主题为化学镀铜催化剂，金刚石仅作为通孔基底材料出现，未研究NCD/UNCD。"
+    },
+    "doi:10.17073/1997-308x.2026.580p.1155": {
+      "aliases": [
+        "doi:10.17073/1997-308x.2026.580p.1155",
+        "title:термическая модификация наночастиц алмаза полученных измельчением природного сырья и детонационным синтезом часть 2 химическое состояние наноалмазов:2026"
+      ],
+      "fingerprint": "c09d4c485662e704c32d999d8d49743b803f81202c5090202178c5ccf56da8c1",
+      "is_ncd": false,
+      "summary_zh": "该文研究机械研磨天然金刚石和爆轰合成所得纳米金刚石颗粒的热改性及其化学状态，属于孤立纳米金刚石颗粒研究。",
+      "reason": "研究对象是纳米金刚石颗粒的表面化学与热稳定性，未涉及NCD/UNCD薄膜、涂层、块体材料或其形核生长。"
+    },
+    "doi:10.5281/zenodo.25406230": {
+      "aliases": [
+        "doi:10.5281/zenodo.25406230",
+        "title:novel allotropes of carbon structure properties and applications a critical review of molecular 0d one two and three dimensional carbon allotropes:2026"
+      ],
+      "fingerprint": "b3b7cf0d4e66bdc83dca2a597b40df25d091cfb2f0e747f006204eb7d9f65fc1",
+      "is_ncd": false,
+      "summary_zh": "该文是涵盖富勒烯、碳纳米管、石墨烯、纳米金刚石等多种碳同素异形体的综述，NCD/UNCD并非其主要主题。",
+      "reason": "综述范围广泛，仅将纳米金刚石作为众多碳形式之一提及，未以NCD/UNCD材料为研究主体。"
+    },
+    "doi:10.5281/zenodo.25418870": {
+      "aliases": [
+        "doi:10.5281/zenodo.25418870",
+        "title:quantum lithography technology sub angstrom picometre scale direct manipulation of atomic and subatomic surfaces democratization of advanced chip manufacturing technologies and the breaking of technology giants monopolistic control via the hamzah equation formally verified in lean 4 with zero sorry statements 2:2026"
+      ],
+      "fingerprint": "1c22f662fe27d61be765b41689716bbfc23d8071d109dc56059893be1ae6aa4b",
+      "is_ncd": false,
+      "summary_zh": "该文讨论皮米级光刻系统及多种材料与部件的制造，未涉及NCD/UNCD材料研究。",
+      "reason": "内容为光刻设备与工程制造方案，与纳米晶或超纳米晶金刚石薄膜研究无关。"
     }
   },
   "outbox": {
@@ -16695,6 +16725,14 @@
       "prompt_tokens": 3133,
       "completion_tokens": 508,
       "total_tokens": 3641,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-20",
+      "requests": 1,
+      "prompt_tokens": 6184,
+      "completion_tokens": 279,
+      "total_tokens": 6463,
       "token_usage_complete": true
     }
   ]
