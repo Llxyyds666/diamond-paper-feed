@@ -13476,16 +13476,6 @@
       "summary_zh": "该文讨论皮米级光刻系统及多种材料与部件的制造，未涉及NCD/UNCD材料研究。",
       "reason": "内容为光刻设备与工程制造方案，与纳米晶或超纳米晶金刚石薄膜研究无关。"
     },
-    "title:bond resolved lattice dynamics across the α rightarrowω rightarrowβ structural transitions of zirconium probed by exafs:2026": {
-      "aliases": [
-        "arxiv:2612.29825",
-        "title:bond resolved lattice dynamics across the α rightarrowω rightarrowβ structural transitions of zirconium probed by exafs:2026"
-      ],
-      "fingerprint": "df6e2520535a7e5685c9530c786f467c2543a6b077ba539854f2cdd66ea8196b",
-      "is_ncd": false,
-      "summary_zh": "该文用EXAFS研究锆在压力下的α→ω→β结构相变及局域键动力学，仅在金刚石压砧装置中提及纳米多晶金刚石砧。",
-      "reason": "研究对象是锆的相变与局域结构，纳米多晶金刚石砧只是实验装置，未研究NCD/UNCD材料本身。"
-    },
     "doi:10.1002/nam2.70022": {
       "aliases": [
         "doi:10.1002/nam2.70022",
@@ -13495,6 +13485,66 @@
       "is_ncd": false,
       "summary_zh": "该文提出催化剂介导生长金刚石和立方氮化硼线的假说与实验检验思路，讨论金刚石晶种、SiC起始线和cBN晶种。",
       "reason": "内容为金刚石/立方氮化硼线的催化生长设想，未涉及纳米晶或超纳米晶金刚石薄膜及其形核生长。"
+    },
+    "title:bond resolved lattice dynamics across the α rightarrowω rightarrowβ structural transitions of zirconium probed by exafs:2026": {
+      "aliases": [
+        "arxiv:2612.29825",
+        "title:bond resolved lattice dynamics across the α rightarrowω rightarrowβ structural transitions of zirconium probed by exafs:2026"
+      ],
+      "fingerprint": "603d35c58d3c63d7089c399fb55cf51ed04aa36333dc685559b667b7614781f2",
+      "is_ncd": false,
+      "summary_zh": "该文用EXAFS研究锆在压力下的α→ω→β结构相变及局域键动力学，仅在金刚石压砧中提及纳米多晶金刚石砧。",
+      "reason": "研究对象是锆的相变与局域结构，纳米多晶金刚石仅作为压砧材料出现，并非NCD/UNCD研究主题。"
+    },
+    "doi:10.30932/1992-3252-2025-23-4-1": {
+      "aliases": [
+        "doi:10.30932/1992-3252-2025-23-4-1",
+        "title:modification of dlc coatings with titanium structure properties and tribological characteristics:2026"
+      ],
+      "fingerprint": "38775aaf38576c89bfa0f4dbff52ca2a3a94dc1d1d0ff9be6fa2ce41346f1950",
+      "is_ncd": false,
+      "summary_zh": "该文研究钛掺杂类金刚石碳（DLC）涂层的结构、力学与摩擦学性能。",
+      "reason": "研究对象为DLC-Ti涂层，明确属于类金刚石碳而非纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.5281/zenodo.25440674": {
+      "aliases": [
+        "doi:10.5281/zenodo.25440674",
+        "title:sovereign aethermed bed generation 3 0 the universal gen hex hex tek bio solar mechatronic sanctuary master technical omnibus cern ohl s v2:2026"
+      ],
+      "fingerprint": "dc7ce1c3b5a074f566ca270ad242445a1c11a964fc6d06bd0a123b85910aa75a",
+      "is_ncd": false,
+      "summary_zh": "该文是Zenodo上的开放硬件技术汇编，描述所谓AetherMed床的多层复合结构与生物太阳能机电系统。",
+      "reason": "属于仓库型开放硬件文档，且仅泛泛提及金刚石陶瓷或纳米金刚石粉尘，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.5281/zenodo.25464843": {
+      "aliases": [
+        "doi:10.5281/zenodo.25464843",
+        "title:project sovereign genesis hextek hybrid aerospace propulsion bio mimetic craft volume i of ii multi modal atmospheric to deep space vehicle architecture tri vortex accelerators optical lances morphing maneuvering systems:2026"
+      ],
+      "fingerprint": "2ac2a915eb9c32a84af265c5a7ca6c966c21546306b7971b049e185975081fbe",
+      "is_ncd": false,
+      "summary_zh": "该文是Zenodo上的航空航天推进与仿生飞行器开放硬件蓝图，涉及多层复合蒙皮与推进子系统。",
+      "reason": "属于仓库型开放硬件文档，金刚石仅作为复合装甲或粉尘成分被提及，不构成NCD/UNCD研究。"
+    },
+    "doi:10.1063/5.0366475": {
+      "aliases": [
+        "doi:10.1063/5.0366475",
+        "title:sic phonon bridge for enhanced thermal transport across diamond si interfaces:2026"
+      ],
+      "fingerprint": "9b364a6f3e1e969952305deb4810eb7c1cde7ce1a4cedb68625107be16faa6b9",
+      "is_ncd": false,
+      "summary_zh": "该文用分子动力学研究SiC中间层对金刚石/Si界面热输运的声子桥效应。",
+      "reason": "研究对象是金刚石/Si异质界面与SiC中间层，未涉及纳米晶或超纳米晶金刚石薄膜。"
+    },
+    "doi:10.5281/zenodo.25466860": {
+      "aliases": [
+        "doi:10.5281/zenodo.25466860",
+        "title:project sovereign genesis offset tri hexagon high entropy ceramic skin methodology a modular open hardware blueprint in bio solar mechatronics version 2 1 hex tek high entropy ceramic skin standard:2026"
+      ],
+      "fingerprint": "39d8a5447d933556c687790e9b4f9dbbcd31639eff29cd60892e4c4cc4fe4182",
+      "is_ncd": false,
+      "summary_zh": "该文是Zenodo上的高熵陶瓷蒙皮开放硬件方法学蓝图，描述多层六边形陶瓷与纳米金刚石粉尘复合结构。",
+      "reason": "属于仓库型开放硬件文档，纳米金刚石仅作为填料成分出现，未研究NCD/UNCD材料或其生长与性能。"
     }
   },
   "outbox": {
@@ -16757,10 +16807,10 @@
     },
     {
       "date": "2026-12-21",
-      "requests": 1,
-      "prompt_tokens": 1312,
-      "completion_tokens": 223,
-      "total_tokens": 1535,
+      "requests": 2,
+      "prompt_tokens": 6153,
+      "completion_tokens": 776,
+      "total_tokens": 6929,
       "token_usage_complete": true
     }
   ]
