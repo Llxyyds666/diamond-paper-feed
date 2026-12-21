@@ -13475,6 +13475,26 @@
       "is_ncd": false,
       "summary_zh": "该文讨论皮米级光刻系统及多种材料与部件的制造，未涉及NCD/UNCD材料研究。",
       "reason": "内容为光刻设备与工程制造方案，与纳米晶或超纳米晶金刚石薄膜研究无关。"
+    },
+    "title:bond resolved lattice dynamics across the α rightarrowω rightarrowβ structural transitions of zirconium probed by exafs:2026": {
+      "aliases": [
+        "arxiv:2612.29825",
+        "title:bond resolved lattice dynamics across the α rightarrowω rightarrowβ structural transitions of zirconium probed by exafs:2026"
+      ],
+      "fingerprint": "df6e2520535a7e5685c9530c786f467c2543a6b077ba539854f2cdd66ea8196b",
+      "is_ncd": false,
+      "summary_zh": "该文用EXAFS研究锆在压力下的α→ω→β结构相变及局域键动力学，仅在金刚石压砧装置中提及纳米多晶金刚石砧。",
+      "reason": "研究对象是锆的相变与局域结构，纳米多晶金刚石砧只是实验装置，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.1002/nam2.70022": {
+      "aliases": [
+        "doi:10.1002/nam2.70022",
+        "title:toward catalyst mediated growth of diamond and cubic boron nitride wires:2026"
+      ],
+      "fingerprint": "77a40e8ff3c6a4d22565d96c8e7f250b3cb16ba5cb1c6299fc8677d5481159b0",
+      "is_ncd": false,
+      "summary_zh": "该文提出催化剂介导生长金刚石和立方氮化硼线的假说与实验检验思路，讨论金刚石晶种、SiC起始线和cBN晶种。",
+      "reason": "内容为金刚石/立方氮化硼线的催化生长设想，未涉及纳米晶或超纳米晶金刚石薄膜及其形核生长。"
     }
   },
   "outbox": {
@@ -16733,6 +16753,14 @@
       "prompt_tokens": 6184,
       "completion_tokens": 279,
       "total_tokens": 6463,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-21",
+      "requests": 1,
+      "prompt_tokens": 1312,
+      "completion_tokens": 223,
+      "total_tokens": 1535,
       "token_usage_complete": true
     }
   ]
