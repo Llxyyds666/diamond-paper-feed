@@ -12967,16 +12967,6 @@
       "summary_zh": "该综述聚焦hBN自旋缺陷微纳谐振器量子传感，仅将金刚石NV平台作为对照提及。",
       "reason": "主题为hBN量子传感，未研究NCD/UNCD材料或其生长与成核。"
     },
-    "doi:10.5281/zenodo.24946257": {
-      "aliases": [
-        "doi:10.5281/zenodo.24946257",
-        "title:cosmos and medicine facing the mirror of scales architecture birth and ignition membranes nested tissues resistance crystals and scale re ignition book 1 of 5:2026"
-      ],
-      "fingerprint": "d06365131dee0fc3283472426ec2962df291ae0c7dc0fe1f2104e50a9cb1503e",
-      "is_ncd": false,
-      "summary_zh": "该Zenodo书籍讨论宇宙与医学的尺度镜像、分形生物物理等宏大主题。",
-      "reason": "属仓库书籍类内容，且未涉及NCD/UNCD研究。"
-    },
     "doi:10.5281/zenodo.25141246": {
       "aliases": [
         "doi:10.5281/zenodo.25141246",
@@ -13575,6 +13565,76 @@
       "is_ncd": false,
       "summary_zh": "该文通过多种光谱手段研究蓝绿至薄荷绿合成蓝宝石的致色机制，涉及钴和铬的贡献。",
       "reason": "研究对象为合成蓝宝石，DiamondView仅为检测仪器名称，与纳米晶金刚石材料无关。"
+    },
+    "doi:10.1016/j.gexplo.2026.108319": {
+      "aliases": [
+        "doi:10.1016/j.gexplo.2026.108319",
+        "title:compositional resolution of reflectance and raman spectroscopy for kimberlite indicator minerals and diamonds a pilot study:2026"
+      ],
+      "fingerprint": "1c6cb774c6fdbd7244271c44e52abc965090510f3e5434483ba73b4249f69de6",
+      "is_ncd": false,
+      "summary_zh": "该文研究金伯利岩指示矿物与金刚石包裹体的反射和拉曼光谱成分分辨，涉及的是天然金刚石及其包裹体，未涉及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "研究对象为天然金刚石与指示矿物，无NCD/UNCD材料或纳米晶粒描述。"
+    },
+    "doi:10.5281/zenodo.24946257": {
+      "aliases": [
+        "doi:10.5281/zenodo.24946257",
+        "title:cosmos and medicine facing the mirror of scales architecture birth and ignition membranes nested tissues resistance crystals and scale re ignition book 1 of 5:2026"
+      ],
+      "fingerprint": "47815575741851f0c4e084abf04904cb0f2ad6bade7345ed4f29e0fb9ca71e31",
+      "is_ncd": false,
+      "summary_zh": "该文为跨尺度宇宙与医学的思辨性书籍，提及金刚石白矮星与细胞膜等类比，并非纳米晶金刚石研究。",
+      "reason": "仅为背景性提及金刚石，且属书籍类非NCD研究。"
+    },
+    "doi:10.1021/acs.jpcc.6c07580": {
+      "aliases": [
+        "doi:10.1021/acs.jpcc.6c07580",
+        "title:three dimensional sp 2 free graphyne based nanomaterials via density functional theory:2026"
+      ],
+      "fingerprint": "5f21d2e5cbdc7d55d9328e45cca9345edc05ce834ae80044f621055bcccdf6e3",
+      "is_ncd": false,
+      "summary_zh": "该文用密度泛函理论研究三维石墨炔基碳同素异形体，仅以石墨烯向金刚石转化为类比，未研究纳米晶金刚石。",
+      "reason": "研究对象为石墨炔衍生碳材料，金刚石仅作类比提及。"
+    },
+    "doi:10.1117/12.3140260": {
+      "aliases": [
+        "doi:10.1117/12.3140260",
+        "title:plasma deposited dlc and siox thin films for optical fiber sensing structures:2026"
+      ],
+      "fingerprint": "fe6b8a0258ed071797d0b338b158a73f22777ea4d9c19600bcd8f04a43da3dc8",
+      "is_ncd": false,
+      "summary_zh": "该文研究等离子体沉积的类金刚石碳（DLC）和SiOx薄膜用于光纤传感结构，属于DLC而非纳米晶金刚石。",
+      "reason": "明确为DLC薄膜，按规则排除。"
+    },
+    "doi:10.5281/zenodo.25480557": {
+      "aliases": [
+        "doi:10.5281/zenodo.25480557",
+        "title:thin nanoporous diamond membranes for filtering germs from water a design concept and test plan:2026"
+      ],
+      "fingerprint": "0c987313ba5fcf3eb33faf39a7c99e7fa034fa7eec7700e4fea5fa803603922d",
+      "is_ncd": false,
+      "summary_zh": "该文提出约100 nm厚、孔径约15 nm的纳米多孔金刚石膜水过滤设计概念与测试计划，但未明确为纳米晶或超纳米晶金刚石，且无制备或测试。",
+      "reason": "仅称金刚石膜，缺少纳米晶/超纳米晶或纳米晶粒的明确证据。"
+    },
+    "doi:10.5281/zenodo.25491677": {
+      "aliases": [
+        "doi:10.5281/zenodo.25491677",
+        "title:two mirror antiunitary symplectic walsh bell interferometry v2 0 two amplitude gain separation code support dqi audit autonomous nanoplasmonic dark kernels and dissipative no go bounds:2026"
+      ],
+      "fingerprint": "34c936d0e162ddb80e6eceebc1c00f5c49e569dbbaafc2e64ca313c713c1ed01",
+      "is_ncd": false,
+      "summary_zh": "该文研究双镜反幺正量子干涉测量与量子审计，仅在单发射体耦合示例中提及金刚石SiV⁻杂化腔，并非纳米晶金刚石研究。",
+      "reason": "金刚石仅作为量子发射体宿主背景提及，非NCD/UNCD主题。"
+    },
+    "doi:10.1134/s2635167626604080": {
+      "aliases": [
+        "doi:10.1134/s2635167626604080",
+        "title:analysis of the effects of rifampicin conjugated diamond nanoparticles on human macrophages and m tuberculosis:2026"
+      ],
+      "fingerprint": "7301bd637920819e710649317d0a794ea8fe90acd7877983ad0290c85e608cb3",
+      "is_ncd": false,
+      "summary_zh": "仅据标题，该文研究利福平偶联金刚石纳米颗粒对人巨噬细胞和结核分枝杆菌的作用，属于孤立纳米金刚石颗粒的生物医学应用。",
+      "reason": "标题显示为纳米金刚石颗粒生物医学研究，未涉及NCD/UNCD材料或其形核生长。"
     }
   },
   "outbox": {
@@ -16845,10 +16905,10 @@
     },
     {
       "date": "2026-12-22",
-      "requests": 1,
-      "prompt_tokens": 1647,
-      "completion_tokens": 286,
-      "total_tokens": 1933,
+      "requests": 2,
+      "prompt_tokens": 6245,
+      "completion_tokens": 946,
+      "total_tokens": 7191,
       "token_usage_complete": true
     }
   ]
