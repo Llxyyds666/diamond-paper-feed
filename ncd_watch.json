@@ -13545,6 +13545,36 @@
       "is_ncd": false,
       "summary_zh": "该文是Zenodo上的高熵陶瓷蒙皮开放硬件方法学蓝图，描述多层六边形陶瓷与纳米金刚石粉尘复合结构。",
       "reason": "属于仓库型开放硬件文档，纳米金刚石仅作为填料成分出现，未研究NCD/UNCD材料或其生长与性能。"
+    },
+    "doi:10.1016/j.talanta.2026.131115": {
+      "aliases": [
+        "doi:10.1016/j.talanta.2026.131115",
+        "title:ruthenium metal covalent organic framework combined with boron doped diamond electrode for low background and ultra trace electrochemiluminescence sensing of interleukin 6:2026"
+      ],
+      "fingerprint": "2e2d3ccc5b342760c07005e6b8e58414ea8203daed019887d3e0bbcdf3191018",
+      "is_ncd": false,
+      "summary_zh": "该研究构建了基于钌金属共价有机框架与硼掺杂金刚石电极的电致化学发光传感器，用于白细胞介素-6的超痕量检测。",
+      "reason": "使用的是硼掺杂金刚石（BDD）电极，未涉及纳米晶或超纳米晶金刚石薄膜材料，故不属于NCD/UNCD研究。"
+    },
+    "doi:10.17073/1683-4518-2026-5/6-65-72": {
+      "aliases": [
+        "doi:10.17073/1683-4518-2026-5/6-65-72",
+        "title:the influence of siliconizing temperature on the properties of diamond silicon carbide composite material:2026"
+      ],
+      "fingerprint": "8df3b838463fe4d2f2d4d1ee4e189be0fda2cc0b58256f0209481bd9eb177a1c",
+      "is_ncd": false,
+      "summary_zh": "该文研究硅化温度对金刚石-碳化硅复合材料显微组织与力学性能的影响，最佳合成温度为1550 °C。",
+      "reason": "研究对象为金刚石-碳化硅反应烧结复合材料，未明确涉及纳米晶或超纳米晶金刚石，缺乏NCD/UNCD证据。"
+    },
+    "doi:10.3390/cryst0004742739": {
+      "aliases": [
+        "doi:10.3390/cryst0004742739",
+        "title:crystals vol 17 pages 3 coloration mechanisms of blue green to mint green synthetic sapphires multispectroscopic evidence from uv ndash vis pl diamondview raman ftir and xrf:2026"
+      ],
+      "fingerprint": "d8bdddc69fa93dc2f54f6de30ee3eabb8c40022ae6e0840f50a7cdfdba428e38",
+      "is_ncd": false,
+      "summary_zh": "该文通过多种光谱手段研究蓝绿至薄荷绿合成蓝宝石的致色机制，涉及钴和铬的贡献。",
+      "reason": "研究对象为合成蓝宝石，DiamondView仅为检测仪器名称，与纳米晶金刚石材料无关。"
     }
   },
   "outbox": {
@@ -16811,6 +16841,14 @@
       "prompt_tokens": 6153,
       "completion_tokens": 776,
       "total_tokens": 6929,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-22",
+      "requests": 1,
+      "prompt_tokens": 1647,
+      "completion_tokens": 286,
+      "total_tokens": 1933,
       "token_usage_complete": true
     }
   ]
