@@ -13626,15 +13626,226 @@
       "summary_zh": "该文研究双镜反幺正量子干涉测量与量子审计，仅在单发射体耦合示例中提及金刚石SiV⁻杂化腔，并非纳米晶金刚石研究。",
       "reason": "金刚石仅作为量子发射体宿主背景提及，非NCD/UNCD主题。"
     },
+    "doi:10.1016/j.jeurceramsoc.2026.119170": {
+      "aliases": [
+        "doi:10.1016/j.jeurceramsoc.2026.119170",
+        "title:synthesis of micro nano polycrystalline diamond using onion like carbon as binder:2026"
+      ],
+      "fingerprint": "5f9996628a790d284b5b76bd2d8baf4bfa3bce12022d11a7b1b98c6a2ee91cca",
+      "is_ncd": true,
+      "summary_zh": "标题明确研究以洋葱状碳为粘结剂合成微/纳米多晶金刚石，属于纳米晶金刚石体材料制备范畴。仅据标题，缺少摘要。",
+      "reason": "标题明确涉及纳米多晶金刚石的合成，符合NCD体材料研究范围。"
+    },
+    "title:神経系細胞の接着 増殖に対するdlc薄膜への酸素プラズマ処理の効果 36th international conference on diamond and carbon materials 2026参加報告 2026年度 大学院生研究成果国際発信:2026": {
+      "aliases": [
+        "title:神経系細胞の接着 増殖に対するdlc薄膜への酸素プラズマ処理の効果 36th international conference on diamond and carbon materials 2026参加報告 2026年度 大学院生研究成果国際発信:2026"
+      ],
+      "fingerprint": "569c3b4b8350fbe7bc3214aeb21de3a22194ee8fab04b67473d7e1e4e9ab0491",
+      "is_ncd": false,
+      "summary_zh": "该研究考察氧等离子体处理对DLC薄膜上神经细胞黏附与增殖的影响，材料为类金刚石碳而非纳米晶金刚石。",
+      "reason": "研究对象是DLC薄膜，明确不属于NCD/UNCD。"
+    },
+    "title:photoelectric readout and imaging of color centers in diamond:2026": {
+      "aliases": [
+        "title:photoelectric readout and imaging of color centers in diamond:2026"
+      ],
+      "fingerprint": "c28d278369b518d2e11213a575d6b78d2436b7f51db94485eaf59d0f7acec054",
+      "is_ncd": false,
+      "summary_zh": "该论文研究金刚石中色心的光电读出与成像，涉及SiV和NV中心及量子传感，但未涉及纳米晶或超纳米晶金刚石材料。",
+      "reason": "内容为金刚石色心与量子器件研究，缺少NCD/UNCD或纳米晶粒证据。"
+    },
+    "doi:10.5281/zenodo.25295362": {
+      "aliases": [
+        "doi:10.5281/zenodo.25295362",
+        "title:relative height laws halve szpiro s generic discriminant slope and unlock asymptotic fermat:2026"
+      ],
+      "fingerprint": "e0083fdf515505829bab79c525143e18a724b20e81b5f8d73d02f3f6c2be3ed5",
+      "is_ncd": false,
+      "summary_zh": "该文研究数域上的相对高度不等式与Szpiro猜想等数论问题，与金刚石材料无关。",
+      "reason": "数学论文，与NCD/UNCD研究无关。"
+    },
+    "doi:10.1007/s44270-026-00043-z": {
+      "aliases": [
+        "doi:10.1007/s44270-026-00043-z",
+        "title:buoyancy and velocity slip effects on squeezing fluid flow conveying ternary hybrid nanoparticles and gyrotactic microorganisms between two circular disks with convective boundary condition:2026"
+      ],
+      "fingerprint": "0c21d8955eb4d3520b5dd062cd55b267b1697c217bf59172edf52488556dc31e",
+      "is_ncd": false,
+      "summary_zh": "该研究分析含镍、磁铁矿和金刚石纳米颗粒的三元混合纳米流体挤压流动，金刚石仅作为纳米颗粒添加剂。",
+      "reason": "金刚石纳米颗粒仅作为流体添加剂，未研究NCD/UNCD材料本身。"
+    },
+    "doi:10.1021/acsomega.6c09255": {
+      "aliases": [
+        "doi:10.1021/acsomega.6c09255",
+        "title:synthesis of nanodiamonds via oligomeric diamondoid templates:2026"
+      ],
+      "fingerprint": "4c752e64ff49be641cfb6352e337af27c1dea9e934d7325db260e975acec9aec",
+      "is_ncd": false,
+      "summary_zh": "该文通过低聚金刚烷模板在HPHT下合成纳米金刚石，产物为约5 nm的多晶聚集体并观察到NV和SiV色心。",
+      "reason": "研究对象是孤立纳米金刚石颗粒的合成，未涉及NCD/UNCD薄膜或体材料及其形核生长。"
+    },
+    "doi:10.1134/s2635167626603529": {
+      "aliases": [
+        "doi:10.1134/s2635167626603529",
+        "title:modeling and experimental study of the morphological and heterostructural state of graphene diamond:2026"
+      ],
+      "fingerprint": "e8fd274cbabd44520623dfd469668c41c70263fa2fb1bb337755de3688aef3a8",
+      "is_ncd": false,
+      "summary_zh": "该文对机械研磨和爆轰合成的纳米金刚石样品进行石墨烯–金刚石异质结构建模与实验表征。",
+      "reason": "研究的是纳米金刚石颗粒表面的石墨烯–金刚石异质结构，未涉及NCD/UNCD材料。"
+    },
     "doi:10.1134/s2635167626604080": {
       "aliases": [
         "doi:10.1134/s2635167626604080",
         "title:analysis of the effects of rifampicin conjugated diamond nanoparticles on human macrophages and m tuberculosis:2026"
       ],
-      "fingerprint": "7301bd637920819e710649317d0a794ea8fe90acd7877983ad0290c85e608cb3",
+      "fingerprint": "9c023ab057973ef79c6edf8b03c52277b4eea019ab1a095d3c512af7232fa99c",
       "is_ncd": false,
-      "summary_zh": "仅据标题，该文研究利福平偶联金刚石纳米颗粒对人巨噬细胞和结核分枝杆菌的作用，属于孤立纳米金刚石颗粒的生物医学应用。",
-      "reason": "标题显示为纳米金刚石颗粒生物医学研究，未涉及NCD/UNCD材料或其形核生长。"
+      "summary_zh": "该文研究利福平偶联金刚石纳米颗粒对巨噬细胞和结核分枝杆菌的作用，属于纳米金刚石药物递送应用。",
+      "reason": "属于孤立纳米金刚石颗粒的生物医学应用，未研究NCD/UNCD材料。"
+    },
+    "doi:10.1364/ao.616356": {
+      "aliases": [
+        "doi:10.1364/ao.616356",
+        "title:pneumatically sprayed nanodiamond layers on flexible tpu for nv based magnetic field sensing:2026"
+      ],
+      "fingerprint": "23e0d2147e29bb7283b466b9582f2d2c69de7cc879e34b41679df34c5bfff198",
+      "is_ncd": false,
+      "summary_zh": "该文将含NV色心的纳米金刚石层气动喷涂到柔性TPU基底上，用于磁场传感。",
+      "reason": "使用的是纳米金刚石颗粒层，未涉及NCD/UNCD薄膜或纳米晶金刚石材料研究。"
+    },
+    "doi:10.48550/arxiv.2612.36449": {
+      "aliases": [
+        "arxiv:2612.36449",
+        "doi:10.48550/arxiv.2612.36449",
+        "title:ge i to ge ii phase transition under large plastic deformation at high pressures an in situ study:2026"
+      ],
+      "fingerprint": "92b68ade0d1771cb9f77e87161396640e1b276fb95a6c7974d287f6cc3e4b2bc",
+      "is_ncd": false,
+      "summary_zh": "该文原位研究高压大塑性变形下锗的Ge-I到Ge-II相变，使用旋转金刚石对顶砧装置。",
+      "reason": "研究主题为锗相变，金刚石仅作为实验装置材料，与NCD/UNCD无关。"
+    },
+    "doi:10.48550/arxiv.2612.36534": {
+      "aliases": [
+        "arxiv:2612.36534",
+        "doi:10.48550/arxiv.2612.36534",
+        "title:origin of the room temperature faraday effect of nitrogen vacancy spins and its implications for light spin interfaces:2026"
+      ],
+      "fingerprint": "ec000461bcfe700af2857ef76f5bb23d58a3fc5e402ebbd98111c2adbd73d12e",
+      "is_ncd": false,
+      "summary_zh": "该文研究金刚石中氮-空位（NV）色心的室温法拉第效应与光-自旋界面，属于单晶金刚石色心物理。",
+      "reason": "未涉及纳米晶或超纳米晶金刚石薄膜、形核或晶粒结构，仅研究NV色心。"
+    },
+    "doi:10.48550/arxiv.2612.36827": {
+      "aliases": [
+        "arxiv:2612.36827",
+        "doi:10.48550/arxiv.2612.36827",
+        "title:electrical stabilization of surface induced charge noise for optically integrated quantum repeater nodes:2026"
+      ],
+      "fingerprint": "24d7cdb0369177bf462c872e388b559041024a3b8a96ea1dc550451b5b570469",
+      "is_ncd": false,
+      "summary_zh": "该文研究4H-SiC纳米柱中V2色心的电荷噪声抑制与量子中继节点集成。",
+      "reason": "主体材料为碳化硅，金刚石仅作为对比背景提及，不涉及NCD/UNCD。"
+    },
+    "doi:10.5281/zenodo.25512177": {
+      "aliases": [
+        "doi:10.5281/zenodo.25512177",
+        "title:project sovereign genesis closed loop gen hex hex tek bio refinery specification miniaturized n 2 htl electro bio cascade spiraling double dimpled vortex conduits counter rotating asymmetrical triangle em pumps offset tri hexagon ceramic armor:2026"
+      ],
+      "fingerprint": "3ef9433c3d22dba8ac71f3e7f02db413afd459e56002bc177a63ded1e34d3ab5",
+      "is_ncd": false,
+      "summary_zh": "该文为生物精炼与高熵陶瓷皮肤的开源硬件规范，仅提及金刚石-HEOC衬层与纳米金刚石导热通路。",
+      "reason": "属工程规范文档，非NCD/UNCD材料研究，且纳米金刚石仅作填料式提及。"
+    },
+    "doi:10.5281/zenodo.25512932": {
+      "aliases": [
+        "doi:10.5281/zenodo.25512932",
+        "title:project sovereign genesis closed loop gen hex hex tek food production agri tech specification sanitary self sterilizing processing skins gentle counter rotating em fluidics power to protein bioreactors precision photonic horticulture marine gen m aquaculture:2026"
+      ],
+      "fingerprint": "3c0fa0b831444714002abc8c2acc9941a9199b1194a93c55848b5a82e56c08dd",
+      "is_ncd": false,
+      "summary_zh": "该文为食品生产与农业技术的开源硬件规范，涉及金刚石-HEOC皮肤与纳米金刚石。",
+      "reason": "属工程规范文档，未研究NCD/UNCD薄膜或形核生长。"
+    },
+    "doi:10.5281/zenodo.25514880": {
+      "aliases": [
+        "doi:10.5281/zenodo.25514880",
+        "title:electron spins in fluorescent proteins controlled at room temperature inside living human cells:2026"
+      ],
+      "fingerprint": "05fc103744aeeaee19e211d69627673867833e5fd8a1a8087fc3845f618809a5",
+      "is_ncd": false,
+      "summary_zh": "该文报道活细胞内荧光蛋白MagLOV2的电子自旋操控与读出。",
+      "reason": "研究对象为荧光蛋白，金刚石NV仅作背景对比，不涉及NCD/UNCD。"
+    },
+    "doi:10.5281/zenodo.25552263": {
+      "aliases": [
+        "doi:10.5281/zenodo.25552263",
+        "title:placing diamond inside a laser cavity improves magnetic sensitivity by up to 180 fold:2026"
+      ],
+      "fingerprint": "f02900acb841e5cd0c239b66cb7c6fe8c6d476d4b6de144ba7c821c3a0a858e7",
+      "is_ncd": false,
+      "summary_zh": "该文报道将含NV色心的金刚石置于激光腔内以提升磁灵敏度。",
+      "reason": "研究单晶金刚石NV色心磁传感，未涉及纳米晶金刚石材料或形核。"
+    },
+    "doi:10.5281/zenodo.25580552": {
+      "aliases": [
+        "doi:10.5281/zenodo.25580552",
+        "title:geometry independent directivity ceilings for binaural rigid head acoustic beamforming via parity reduced matrix sos semidefinite programming and pure lean 4 verification:2026"
+      ],
+      "fingerprint": "0112e37472fd32c222c07fe4cdc869732cc78a1f5fac0435ae5cf9adb56ecd99",
+      "is_ncd": false,
+      "summary_zh": "该文用Lean 4形式化验证双耳助听器麦克风阵列的指向性上限。",
+      "reason": "属声学与形式化验证研究，与纳米晶金刚石无关。"
+    },
+    "title:nucleation layer free polycrystalline diamond membranes for high quality heterointegration:2026": {
+      "aliases": [
+        "arxiv:2612.39621",
+        "title:nucleation layer free polycrystalline diamond membranes for high quality heterointegration:2026"
+      ],
+      "fingerprint": "45b509cc227020d746252b03debc3d865c57bf16c7daee32cb69d6dae348c4d6",
+      "is_ncd": false,
+      "summary_zh": "该文研究去除形核层的多晶金刚石膜异质集成，刻蚀后平均横向晶粒尺寸约1.16 μm。",
+      "reason": "仅称多晶金刚石且晶粒为微米级，未使用纳米晶/超纳米晶表述或纳米尺度晶粒描述。"
+    },
+    "doi:10.1002/adfm.80447": {
+      "aliases": [
+        "doi:10.1002/adfm.80447",
+        "title:diamond derived graphite with flexible li ion pathways for fast charging lithium ion batteries:2026"
+      ],
+      "fingerprint": "6dee7cc7a1f1c9c66f9a7fafa897d75f4aff61506d935e64aed135b5a75d2916",
+      "is_ncd": false,
+      "summary_zh": "该文将爆轰纳米金刚石烟灰升级为波纹石墨用于快充锂离子电池负极。",
+      "reason": "研究对象为纳米金刚石衍生的石墨负极材料，未研究NCD/UNCD薄膜或其形核生长。"
+    },
+    "doi:10.1002/smll.77159": {
+      "aliases": [
+        "doi:10.1002/smll.77159",
+        "title:electron transfer engineered biointerface with detonation nanodiamonds for next generation cortisol electrochemical immunoassay small 72 2026:2026"
+      ],
+      "fingerprint": "483e1a55a98eaadcfae02a793f8d04209a48d6e8c62c7b4c018fc54a8bea9c3a",
+      "is_ncd": false,
+      "summary_zh": "该条目为期刊封面/目录页，涉及爆轰纳米金刚石生物界面免疫分析。",
+      "reason": "属封面目录页，且内容为纳米金刚石颗粒应用，非NCD/UNCD材料研究。"
+    },
+    "doi:10.1016/j.jmapro.2026.12.003": {
+      "aliases": [
+        "doi:10.1016/j.jmapro.2026.12.003",
+        "title:interface irradiation type laser assisted machining ii lam of zerodur glass ceramic in diamond turning the effects of diamond tool geometry design:2027"
+      ],
+      "fingerprint": "d4cce1e8312bbaa66ae18c4c0bdfc4867998ee0a94428ac371fee43f7f0fa6f6",
+      "is_ncd": false,
+      "summary_zh": "该文研究Zerodur玻璃陶瓷的界面辐照激光辅助金刚石车削，考察金刚石刀具几何对光学热响应与加工完整性的影响。",
+      "reason": "研究对象为金刚石刀具与玻璃陶瓷加工，未涉及纳米晶或超纳米晶金刚石薄膜材料。"
+    },
+    "doi:10.1039/d6cp02678h": {
+      "aliases": [
+        "doi:10.1039/d6cp02678h",
+        "title:molecular dynamics analysis of damage evolution in sic ceramic nanogrinding under indenters with irregular geometries:2027"
+      ],
+      "fingerprint": "b906dec5bc38655e605cc8e8e59c4847f5b72e2716385c8607e050ffa1411fd1",
+      "is_ncd": false,
+      "summary_zh": "该文用分子动力学比较球形、圆柱形和四棱柱形金刚石压头对6H-SiC纳米磨削损伤演化的影响。",
+      "reason": "研究为SiC纳米磨削与金刚石压头几何，未研究NCD/UNCD材料或其形核生长。"
     }
   },
   "outbox": {
@@ -16564,6 +16775,18 @@
       "created_at": "2026-12-15T14:28:19.052665+00:00",
       "sent_at": "2026-12-15T14:28:56.307693+00:00",
       "delivery_attempts": 1
+    },
+    "doi:10.1016/j.jeurceramsoc.2026.119170": {
+      "aliases": [
+        "doi:10.1016/j.jeurceramsoc.2026.119170",
+        "title:synthesis of micro nano polycrystalline diamond using onion like carbon as binder:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "Synthesis of micro/nano-polycrystalline diamond using onion-like carbon as binder\n期刊：Journal of the European Ceramic Society\n题录日期：2026-12-01\n摘要：标题明确研究以洋葱状碳为粘结剂合成微/纳米多晶金刚石，属于纳米晶金刚石体材料制备范畴。仅据标题，缺少摘要。\n入选依据：标题明确涉及纳米多晶金刚石的合成，符合NCD体材料研究范围。\nDOI：10.1016/j.jeurceramsoc.2026.119170",
+      "url": "https://doi.org/10.1016/j.jeurceramsoc.2026.119170",
+      "created_at": "2026-12-24T19:17:08.067731+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
     }
   },
   "usage": [
@@ -16921,10 +17144,10 @@
     },
     {
       "date": "2026-12-24",
-      "requests": 2,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "total_tokens": 0,
+      "requests": 5,
+      "prompt_tokens": 14389,
+      "completion_tokens": 1904,
+      "total_tokens": 16293,
       "token_usage_complete": true
     }
   ]
