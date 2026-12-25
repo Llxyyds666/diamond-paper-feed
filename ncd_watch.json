@@ -13846,6 +13846,16 @@
       "is_ncd": false,
       "summary_zh": "该文用分子动力学比较球形、圆柱形和四棱柱形金刚石压头对6H-SiC纳米磨削损伤演化的影响。",
       "reason": "研究为SiC纳米磨削与金刚石压头几何，未研究NCD/UNCD材料或其形核生长。"
+    },
+    "doi:10.1088/1674-1056/aed337": {
+      "aliases": [
+        "doi:10.1088/1674-1056/aed337",
+        "title:high i sp i sup 3 sup carbon precursors enable the milder pressure synthesis of nano polycrystalline diamond:2026"
+      ],
+      "fingerprint": "669b84437393654d3b9677c8b5423e0ff625e9fe6f34f7f03593e0c547a72b54",
+      "is_ncd": true,
+      "summary_zh": "该研究以含层间共价sp3键的链接石墨为前驱体，在10 GPa、2000 °C的较低压力下合成纳米多晶金刚石（NPD），并报道其维氏硬度98.9 GPa、断裂韧性11.2 MPa·m^1/2。文中将前驱体层间共价连接作为降低相变压力的关键结构因素，并讨论裂纹偏转、桥接与分叉对韧性的贡献。",
+      "reason": "研究对象为纳米多晶金刚石（NPD），属于纳米晶金刚石材料，内容涉及其合成、前驱体设计与力学性能，符合纳入范围。"
     }
   },
   "outbox": {
@@ -16787,6 +16797,18 @@
       "created_at": "2026-12-24T19:17:08.067731+00:00",
       "sent_at": "2026-12-24T19:17:37.628783+00:00",
       "delivery_attempts": 1
+    },
+    "doi:10.1088/1674-1056/aed337": {
+      "aliases": [
+        "doi:10.1088/1674-1056/aed337",
+        "title:high i sp i sup 3 sup carbon precursors enable the milder pressure synthesis of nano polycrystalline diamond:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "High-\n                    <i>sp</i>\n                    <sup>3</sup>\n                    carbon precursors enable the milder-pressure synthesis of nano-polycrystalline diamond\n期刊：Chinese Physics B\n题录日期：2026-12-25\n摘要：该研究以含层间共价sp3键的链接石墨为前驱体，在10 GPa、2000 °C的较低压力下合成纳米多晶金刚石（NPD），并报道其维氏硬度98.9 GPa、断裂韧性11.2 MPa·m^1/2。文中将前驱体层间共价连接作为降低相变压力的关键结构因素，并讨论裂纹偏转、桥接与分叉对韧性的贡献。\n入选依据：研究对象为纳米多晶金刚石（NPD），属于纳米晶金刚石材料，内容涉及其合成、前驱体设计与力学性能，符合纳入范围。\nDOI：10.1088/1674-1056/aed337",
+      "url": "https://doi.org/10.1088/1674-1056/aed337",
+      "created_at": "2026-12-25T07:04:29.012689+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
     }
   },
   "usage": [
@@ -17148,6 +17170,14 @@
       "prompt_tokens": 14389,
       "completion_tokens": 1904,
       "total_tokens": 16293,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-25",
+      "requests": 1,
+      "prompt_tokens": 842,
+      "completion_tokens": 174,
+      "total_tokens": 1016,
       "token_usage_complete": true
     }
   ]
