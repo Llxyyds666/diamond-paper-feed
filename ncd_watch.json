@@ -13797,16 +13797,6 @@
       "summary_zh": "该文用Lean 4形式化验证双耳助听器麦克风阵列的指向性上限。",
       "reason": "属声学与形式化验证研究，与纳米晶金刚石无关。"
     },
-    "title:nucleation layer free polycrystalline diamond membranes for high quality heterointegration:2026": {
-      "aliases": [
-        "arxiv:2612.39621",
-        "title:nucleation layer free polycrystalline diamond membranes for high quality heterointegration:2026"
-      ],
-      "fingerprint": "45b509cc227020d746252b03debc3d865c57bf16c7daee32cb69d6dae348c4d6",
-      "is_ncd": false,
-      "summary_zh": "该文研究去除形核层的多晶金刚石膜异质集成，刻蚀后平均横向晶粒尺寸约1.16 μm。",
-      "reason": "仅称多晶金刚石且晶粒为微米级，未使用纳米晶/超纳米晶表述或纳米尺度晶粒描述。"
-    },
     "doi:10.1002/adfm.80447": {
       "aliases": [
         "doi:10.1002/adfm.80447",
@@ -13856,6 +13846,27 @@
       "is_ncd": true,
       "summary_zh": "该研究以含层间共价sp3键的链接石墨为前驱体，在10 GPa、2000 °C的较低压力下合成纳米多晶金刚石（NPD），并报道其维氏硬度98.9 GPa、断裂韧性11.2 MPa·m^1/2。文中将前驱体层间共价连接作为降低相变压力的关键结构因素，并讨论裂纹偏转、桥接与分叉对韧性的贡献。",
       "reason": "研究对象为纳米多晶金刚石（NPD），属于纳米晶金刚石材料，内容涉及其合成、前驱体设计与力学性能，符合纳入范围。"
+    },
+    "doi:10.48550/arxiv.2612.39621": {
+      "aliases": [
+        "arxiv:2612.39621",
+        "doi:10.48550/arxiv.2612.39621",
+        "title:nucleation layer free polycrystalline diamond membranes for high quality heterointegration:2026"
+      ],
+      "fingerprint": "261fb51e49269b84f2666d9d66c133a24a7fb704f52dd47bb1bfaf30e8bb1f0d",
+      "is_ncd": false,
+      "summary_zh": "该文研究多晶金刚石（PCD）膜通过刻蚀去除成核层以改善异质集成界面，刻蚀后平均横向晶粒尺寸约1.16 μm。",
+      "reason": "研究对象为微米级晶粒的多晶金刚石膜，未使用纳米晶/超纳米晶金刚石表述，也无纳米尺度晶粒描述，故不符合NCD/UNCD范围。"
+    },
+    "doi:10.83249/nr7k-zj76": {
+      "aliases": [
+        "doi:10.83249/nr7k-zj76",
+        "title:observation closure under coarse graining a finite group renormalization study using arithmetic tensor geometry atg:2026"
+      ],
+      "fingerprint": "5843725f40ac571ab488fc498921fe823fa67285a9fdbaad634b670309c9905c",
+      "is_ncd": false,
+      "summary_zh": "该文讨论粗粒化下的观测闭合、有限群重整化及算术张量几何，并以标量菱形Potts递推作为基准。",
+      "reason": "文中“diamond”指菱形格点/菱形块结构，与金刚石材料无关，不属于NCD/UNCD研究。"
     }
   },
   "outbox": {
@@ -17174,10 +17185,10 @@
     },
     {
       "date": "2026-12-25",
-      "requests": 1,
-      "prompt_tokens": 842,
-      "completion_tokens": 174,
-      "total_tokens": 1016,
+      "requests": 2,
+      "prompt_tokens": 2016,
+      "completion_tokens": 395,
+      "total_tokens": 2411,
       "token_usage_complete": true
     }
   ]
