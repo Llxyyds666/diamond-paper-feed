@@ -13867,6 +13867,16 @@
       "is_ncd": false,
       "summary_zh": "该文讨论粗粒化下的观测闭合、有限群重整化及算术张量几何，并以标量菱形Potts递推作为基准。",
       "reason": "文中“diamond”指菱形格点/菱形块结构，与金刚石材料无关，不属于NCD/UNCD研究。"
+    },
+    "doi:10.1016/j.jmapro.2026.11.046": {
+      "aliases": [
+        "doi:10.1016/j.jmapro.2026.11.046",
+        "title:an analytical grinding force model for scd coupling system elastic deflection and crystallographic anisotropy:2026"
+      ],
+      "fingerprint": "a2c578192c687677bb24349a59c2a5b7b7df4a1e53b37cf314dc9b4228fc8ec7",
+      "is_ncd": false,
+      "summary_zh": "该文研究单晶金刚石（SCD）(100)面的磨削力解析模型，耦合系统弹性偏转与晶体各向异性，并开展平行表面磨削实验。",
+      "reason": "研究对象为单晶金刚石而非纳米晶或超纳米晶金刚石，未涉及NCD/UNCD材料及其形核生长。"
     }
   },
   "outbox": {
@@ -17189,6 +17199,14 @@
       "prompt_tokens": 2016,
       "completion_tokens": 395,
       "total_tokens": 2411,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-26",
+      "requests": 1,
+      "prompt_tokens": 830,
+      "completion_tokens": 109,
+      "total_tokens": 939,
       "token_usage_complete": true
     }
   ]
