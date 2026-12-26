@@ -13877,6 +13877,66 @@
       "is_ncd": false,
       "summary_zh": "该文研究单晶金刚石（SCD）(100)面的磨削力解析模型，耦合系统弹性偏转与晶体各向异性，并开展平行表面磨削实验。",
       "reason": "研究对象为单晶金刚石而非纳米晶或超纳米晶金刚石，未涉及NCD/UNCD材料及其形核生长。"
+    },
+    "doi:10.33136/stma2026.02.015": {
+      "aliases": [
+        "doi:10.33136/stma2026.02.015",
+        "title:a quantum mechanical approach to determining adhesion strength of composite electrolytic coatings:2026"
+      ],
+      "fingerprint": "d98899a2ed476acec7d232bad1e8deb6ef3ce45611949e3d7cfa11238cb84ac1",
+      "is_ncd": false,
+      "summary_zh": "该文研究镍、铜、锌复合电沉积涂层中掺入超分散金刚石纳米颗粒后的界面结合能与粘附强度，采用密度泛函理论建模并用Jacquet法验证。",
+      "reason": "研究对象是电沉积金属涂层中的金刚石纳米颗粒（孤立颗粒作为添加剂），未涉及NCD/UNCD薄膜或纳米晶金刚石材料的生长、成核与性能研究。"
+    },
+    "doi:10.5281/zenodo.25615470": {
+      "aliases": [
+        "doi:10.5281/zenodo.25615470",
+        "title:project sovereign genesis aethermed bed generation 3 0 mobile bio sleeve regenerative omnibus unified gen hex hex tek bio solar mechatronic sanctuary apex forge dermal bioprinting predictive bio muscles adaptive photonic bio masks:2026"
+      ],
+      "fingerprint": "998294a9ca28ab6f9e56c39791c772b194a5690cbd311b2d56d65da6bb380e4b",
+      "is_ncd": false,
+      "summary_zh": "该文为AetherMed Bed与移动生物袖套的再生医学系统规格说明，涉及生物打印支架、生物肌肉与光子面罩等概念设计。",
+      "reason": "属于再生医学装置概念文档，仅提及石英-金刚石光学阻抗传感，与纳米晶/超纳米晶金刚石材料研究无关。"
+    },
+    "doi:10.5281/zenodo.25615839": {
+      "aliases": [
+        "doi:10.5281/zenodo.25615839",
+        "title:project sovereign genesis aethermed bed gen 3 0 supplement i full body bespoke bio sleeves biomimetic hair follicles mature scar remodeling 100 closed loop recycling:2026"
+      ],
+      "fingerprint": "7c73bd01d1ecb1c1c67761e390ac72110ed4cf88509cce5ea37687623f7b10e2",
+      "is_ncd": false,
+      "summary_zh": "该文为AetherMed Bed Gen 3.0补充技术文档，描述全身生物袖套、仿生毛囊与闭环回收工艺。",
+      "reason": "属于再生医学假体与回收工艺概念文档，仅提及金刚石陶瓷外壳，不涉及NCD/UNCD材料研究。"
+    },
+    "doi:10.83906/jtf.2027.01.64193.71-26": {
+      "aliases": [
+        "doi:10.83906/jtf.2027.01.64193.71-26",
+        "title:вольт амперные характеристики лазерно индуцированных объемно поверхностных графитизированных структур в монокристаллическом cvd алмазе:2026"
+      ],
+      "fingerprint": "fa4fab95160c4c9550f00b17262e7d11d24aa4920d5453703195c45b4ddfae4d",
+      "is_ncd": false,
+      "summary_zh": "该文研究单晶CVD金刚石中激光诱导体-表面石墨化结构的形貌与伏安特性，分析导电机制。",
+      "reason": "研究对象为单晶CVD金刚石中的激光石墨化结构，未涉及纳米晶或超纳米晶金刚石薄膜。"
+    },
+    "doi:10.83906/pjtf.2027.04.64520.20882": {
+      "aliases": [
+        "doi:10.83906/pjtf.2027.04.64520.20882",
+        "title:особенности состояния поляризации излучения гибридных вертикально излучающих лазеров спектрального диапазона 89х nm с ромбовидной селективно окисленной токовой апертурой:2026"
+      ],
+      "fingerprint": "6f0fca78355f4565c11fad80439cc1114d74c1e82db4718b6149e89dda78329e",
+      "is_ncd": false,
+      "summary_zh": "该文研究89X nm波段垂直腔面发射激光器的偏振特性，其电流孔径呈菱形（diamond-shaped）。",
+      "reason": "“diamond-shaped”指菱形电流孔径几何形状，与金刚石材料无关。"
+    },
+    "doi:10.3390/surfaces0004716661": {
+      "aliases": [
+        "doi:10.3390/surfaces0004716661",
+        "title:surfaces vol 10 pages 3 a simple impregnation calcination synthesis of the lanthanide modified graphene oxide and nanodiamond composites their structural characterization and cytotoxicity:2026"
+      ],
+      "fingerprint": "60ac2e41cea826984c7b0589912cc680af5ff7b234095ecee462681be98c0250",
+      "is_ncd": false,
+      "summary_zh": "该文通过浸渍/煅烧制备镧系元素修饰的氧化石墨烯与纳米金刚石复合材料，表征其结构并评估细胞毒性。",
+      "reason": "研究对象为纳米金刚石颗粒与氧化石墨烯的复合材料，属于孤立纳米金刚石颗粒应用，未研究NCD/UNCD材料或其成核生长。"
     }
   },
   "outbox": {
@@ -17203,10 +17263,10 @@
     },
     {
       "date": "2026-12-26",
-      "requests": 1,
-      "prompt_tokens": 830,
-      "completion_tokens": 109,
-      "total_tokens": 939,
+      "requests": 2,
+      "prompt_tokens": 4868,
+      "completion_tokens": 679,
+      "total_tokens": 5547,
       "token_usage_complete": true
     }
   ]
