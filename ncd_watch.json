@@ -13576,16 +13576,6 @@
       "summary_zh": "该文研究金伯利岩指示矿物与金刚石包裹体的反射和拉曼光谱成分分辨，涉及的是天然金刚石及其包裹体，未涉及纳米晶或超纳米晶金刚石薄膜。",
       "reason": "研究对象为天然金刚石与指示矿物，无NCD/UNCD材料或纳米晶粒描述。"
     },
-    "doi:10.5281/zenodo.24946257": {
-      "aliases": [
-        "doi:10.5281/zenodo.24946257",
-        "title:cosmos and medicine facing the mirror of scales architecture birth and ignition membranes nested tissues resistance crystals and scale re ignition book 1 of 5:2026"
-      ],
-      "fingerprint": "47815575741851f0c4e084abf04904cb0f2ad6bade7345ed4f29e0fb9ca71e31",
-      "is_ncd": false,
-      "summary_zh": "该文为跨尺度宇宙与医学的思辨性书籍，提及金刚石白矮星与细胞膜等类比，并非纳米晶金刚石研究。",
-      "reason": "仅为背景性提及金刚石，且属书籍类非NCD研究。"
-    },
     "doi:10.1021/acs.jpcc.6c07580": {
       "aliases": [
         "doi:10.1021/acs.jpcc.6c07580",
@@ -13937,6 +13927,47 @@
       "is_ncd": false,
       "summary_zh": "该文通过浸渍/煅烧制备镧系元素修饰的氧化石墨烯与纳米金刚石复合材料，表征其结构并评估细胞毒性。",
       "reason": "研究对象为纳米金刚石颗粒与氧化石墨烯的复合材料，属于孤立纳米金刚石颗粒应用，未研究NCD/UNCD材料或其成核生长。"
+    },
+    "doi:10.5281/zenodo.24946257": {
+      "aliases": [
+        "doi:10.5281/zenodo.24946257",
+        "title:cosmos and medicine facing the mirror of scales architecture birth and ignition membranes nested tissues resistance crystals and scale re ignition book 1 of 5:2026",
+        "title:s3 book 1 of 5 cosmos and medicine facing the mirror of scales architecture birth and ignition membranes nested tissues resistance crystals and scale re ignition:2026"
+      ],
+      "fingerprint": "d0d52a526452ed15cfdfbf202214b20415982e76c56974a91ee5d988935e0b15",
+      "is_ncd": false,
+      "summary_zh": "该文为关于分形生物物理与宇宙尺度嵌套的系列书籍第一卷，摘要仅提及“钻石白矮星”与细胞膜等类比，未涉及纳米晶或超纳米晶金刚石薄膜研究。",
+      "reason": "属于书籍/预印本性质的宏观类比论述，无NCD/UNCD材料或形核生长内容，且为书籍重印类资产。"
+    },
+    "doi:10.5281/zenodo.25642570": {
+      "aliases": [
+        "doi:10.5281/zenodo.25642570",
+        "title:the post silicon data center endgame ingot grown photonic diamond compute the 10 year software mandate:2026"
+      ],
+      "fingerprint": "5269bbe08925c72c13bdfcf53d5d1caae31919323b5d4d044a432ec97708fc30",
+      "is_ncd": false,
+      "summary_zh": "该白皮书讨论硅基数据中心瓶颈与“锭生长光子金刚石计算”的十年软件路线图，摘要未出现纳米晶或超纳米晶金刚石表述。",
+      "reason": "仅泛称金刚石光子处理器，缺少纳米晶/超纳米晶或纳米尺度晶粒证据，且为概念性白皮书而非NCD材料研究。"
+    },
+    "doi:10.1016/j.cirpj.2026.11.018": {
+      "aliases": [
+        "doi:10.1016/j.cirpj.2026.11.018",
+        "title:kinematic analysis of roughness reduction and profile geometry change in axial low frequency vibration assisted robotic grinding of unidirectional cfrp:2026"
+      ],
+      "fingerprint": "754e63fe5dd93fdbef3d3b2c0299925d97cf0dae9644faae2f6bd434c2676c02",
+      "is_ncd": false,
+      "summary_zh": "该文研究低频振动辅助机器人磨削单向CFRP时的粗糙度与轮廓变化，使用电镀金刚石磨具，但未涉及纳米晶金刚石材料本身。",
+      "reason": "金刚石仅作为磨具磨粒出现，研究主体为CFRP加工工艺，无NCD/UNCD薄膜或形核生长内容。"
+    },
+    "doi:10.5281/zenodo.25643453": {
+      "aliases": [
+        "doi:10.5281/zenodo.25643453",
+        "title:100 possible technological developments of the information projection model a conceptual applied r d roadmap of 50 cross domain capability combinations and 100 prospective end product architectures across branches 2 10:2026"
+      ],
+      "fingerprint": "b6a2493b3b21f756251db2b0949f55b9a5e97697fa80a9dcddbf6a17aa50f9de",
+      "is_ncd": false,
+      "summary_zh": "该文为跨领域技术路线图，列举金刚石量子磁力计、金刚石自旋器件等概念性应用，但未给出纳米晶或超纳米晶金刚石的材料研究证据。",
+      "reason": "仅为概念性R&D目录中的金刚石应用提及，缺少NCD/UNCD材料、形核或生长研究，且属路线图类资产。"
     }
   },
   "outbox": {
@@ -17267,6 +17298,14 @@
       "prompt_tokens": 4868,
       "completion_tokens": 679,
       "total_tokens": 5547,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-27",
+      "requests": 1,
+      "prompt_tokens": 3156,
+      "completion_tokens": 420,
+      "total_tokens": 3576,
       "token_usage_complete": true
     }
   ]
