@@ -13968,6 +13968,56 @@
       "is_ncd": false,
       "summary_zh": "该文为跨领域技术路线图，列举金刚石量子磁力计、金刚石自旋器件等概念性应用，但未给出纳米晶或超纳米晶金刚石的材料研究证据。",
       "reason": "仅为概念性R&D目录中的金刚石应用提及，缺少NCD/UNCD材料、形核或生长研究，且属路线图类资产。"
+    },
+    "doi:10.5281/zenodo.25672683": {
+      "aliases": [
+        "doi:10.5281/zenodo.25672683",
+        "title:seq 712 integrated willow poseidon master architecture specification master willow poseidon spec 2026 v1 0 archival notarization and hic physical legal feasibility audit of dynamic seismic phonon isolation photonic qldpc coupling and super rto apple willow governance:2026"
+      ],
+      "fingerprint": "941b25fc21b5be3ae5bbf839bfb2cb6d976f4edd888c8e50582a145e881b2433",
+      "is_ncd": false,
+      "summary_zh": "该文为Willow-POSEIDON量子架构与治理规范的技术专著，涉及地震-声子隔离、qLDPC纠错与法律审计，未研究纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "全文未涉及NCD/UNCD材料、生长、成核或应用，仅属量子计算与治理架构文档。"
+    },
+    "doi:10.5281/zenodo.25699814": {
+      "aliases": [
+        "doi:10.5281/zenodo.25699814",
+        "title:project sovereign genesis applied craniofacial dental engineering omnibus universal gen hex orthodontic biomimetic dental architecture a sub millimeter enamel matched self powered closed loop orthodontic system derived from the universal gen hex design system methodology:2026"
+      ],
+      "fingerprint": "382e35e42e17e1f588308a2bb1dc28dfd81c66407449bcacfb7999932897477f",
+      "is_ncd": false,
+      "summary_zh": "该文为颅面与牙科正畸工程系统设计，采用金刚石粉尘陶瓷壳与纳米柱表面，但未研究纳米晶或超纳米晶金刚石材料本身。",
+      "reason": "金刚石仅作为牙科涂层中的粉尘填料出现，不构成NCD/UNCD材料或成核生长研究。"
+    },
+    "doi:10.1002/aelm.70685": {
+      "aliases": [
+        "doi:10.1002/aelm.70685",
+        "title:diamond resurf schottky barrier diodes fabricated by argon ion bombardment etching:2026"
+      ],
+      "fingerprint": "88960b3c435430e0f24826af24fd8b6742fd1b5fee9e519759c92b6b4f3caba6",
+      "is_ncd": false,
+      "summary_zh": "该文研究氩离子轰击刻蚀制备的金刚石RESURF肖特基势垒二极管，采用IGZO侧壁耗尽层优化电场分布。",
+      "reason": "研究对象为单晶金刚石功率器件，未提及纳米晶或超纳米晶金刚石结构。"
+    },
+    "doi:10.1063/5.0347781": {
+      "aliases": [
+        "doi:10.1063/5.0347781",
+        "title:non monotonic threshold voltage transient under negative bias stress in h terminated diamond mosfets with dual temperature al2o3:2026"
+      ],
+      "fingerprint": "ef28a1f76a4cac7d5eb6cbf4bd0ba3356cae442af03212bbc62be763cda08c56",
+      "is_ncd": false,
+      "summary_zh": "该文报道氢终端单晶金刚石MOSFET在负偏压应力下的非单调阈值电压瞬态及双温Al2O3栅介质效应。",
+      "reason": "研究基于单晶金刚石MOSFET，无纳米晶或超纳米晶金刚石证据。"
+    },
+    "doi:10.1016/j.mssp.2026.111591": {
+      "aliases": [
+        "doi:10.1016/j.mssp.2026.111591",
+        "title:investigation of surface quality in magnetic traction assisted diamond wire sawing of monocrystalline silicon using magnetic nanofluid:2027"
+      ],
+      "fingerprint": "0a660f021ffc31b111ee8abbb13925296f5c6c36b366079ee3ea1e882bce0841",
+      "is_ncd": false,
+      "summary_zh": "该文研究磁牵引辅助金刚石线锯切割单晶硅的表面质量，使用磁性纳米流体。",
+      "reason": "金刚石仅作为线锯磨料，研究对象为单晶硅切割，与NCD/UNCD材料无关。"
     }
   },
   "outbox": {
@@ -17306,6 +17356,14 @@
       "prompt_tokens": 3156,
       "completion_tokens": 420,
       "total_tokens": 3576,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-28",
+      "requests": 1,
+      "prompt_tokens": 3654,
+      "completion_tokens": 451,
+      "total_tokens": 4105,
       "token_usage_complete": true
     }
   ]
