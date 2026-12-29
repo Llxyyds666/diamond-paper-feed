@@ -1,22 +1,3 @@
 timestamp	category	url	detail
-2026-12-29T07:12:15.242849+00:00	http_503	https://www.nature.com/commsmat.rss	HTTP 503
-2026-12-29T07:12:36.524789+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=10836&sortOrder=newest	HTTP 503
-2026-12-29T07:12:39.718519+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=10853&sortOrder=newest	HTTP 503
-2026-12-29T07:12:42.900522+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=10854&sortOrder=newest	HTTP 503
-2026-12-29T07:12:46.078414+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=11051&sortOrder=newest	HTTP 503
-2026-12-29T07:12:49.252678+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=11664&sortOrder=newest	HTTP 503
-2026-12-29T07:12:52.453493+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=12274&sortOrder=newest	HTTP 503
-2026-12-29T07:12:55.624840+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=12598&sortOrder=newest	HTTP 503
-2026-12-29T07:12:58.796875+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=340&sortOrder=newest	HTTP 503
-2026-12-29T07:13:01.949341+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=40823&sortOrder=newest	HTTP 503
-2026-12-29T07:13:12.958928+00:00	http_503	https://www.nature.com/nature.rss	HTTP 503
-2026-12-29T07:13:16.188868+00:00	http_503	https://www.nature.com/ncomms.rss	HTTP 503
-2026-12-29T07:13:19.409317+00:00	http_503	https://www.nature.com/natelectron.rss	HTTP 503
-2026-12-29T07:13:22.621533+00:00	http_503	https://www.nature.com/nenergy.rss	HTTP 503
-2026-12-29T07:13:25.821564+00:00	http_503	https://www.nature.com/nmat.rss	HTTP 503
-2026-12-29T07:13:29.030970+00:00	http_503	https://www.nature.com/nnano.rss	HTTP 503
-2026-12-29T07:13:32.232943+00:00	http_503	https://www.nature.com/nphoton.rss	HTTP 503
-2026-12-29T07:13:35.426963+00:00	http_503	https://www.nature.com/nphys.rss	HTTP 503
-2026-12-29T07:13:38.648788+00:00	http_503	https://www.nature.com/natrevmats.rss	HTTP 503
-2026-12-29T07:13:59.748844+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=10427&sortOrder=newest	HTTP 503
-2026-12-29T07:14:02.966496+00:00	http_503	https://link.springer.com/search.rss?query=*&facet-journal-id=543&sortOrder=newest	HTTP 503
+2026-12-29T20:00:32.860880+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=10427&sortOrder=newest	feed contained no entries
+2026-12-29T20:00:34.162753+00:00	empty_feed	https://link.springer.com/search.rss?query=*&facet-journal-id=543&sortOrder=newest	feed contained no entries
