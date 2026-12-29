@@ -14018,6 +14018,36 @@
       "is_ncd": false,
       "summary_zh": "该文研究磁牵引辅助金刚石线锯切割单晶硅的表面质量，使用磁性纳米流体。",
       "reason": "金刚石仅作为线锯磨料，研究对象为单晶硅切割，与NCD/UNCD材料无关。"
+    },
+    "title:highly efficient optical structure embedded with a multilayered dielectric filter for noise reduction in nv center diamond:2026": {
+      "aliases": [
+        "arxiv:2612.42453",
+        "title:highly efficient optical structure embedded with a multilayered dielectric filter for noise reduction in nv center diamond:2026"
+      ],
+      "fingerprint": "1df32ef5d97de9ad418b3e85f72c676965fd0f0c89d30cb0f4c351bdee0550b5",
+      "is_ncd": false,
+      "summary_zh": "该文研究用于NV色心金刚石磁测的微波导与多层介质滤光结构，以抑制激发光背景噪声。",
+      "reason": "研究对象为NV色心金刚石光学器件，未涉及纳米晶或超纳米晶金刚石薄膜材料。"
+    },
+    "title:quantitative kinetics of six simultaneous plastic strain induced phase transformations between ge i ii and iii under high pressures:2026": {
+      "aliases": [
+        "arxiv:2612.43220",
+        "title:quantitative kinetics of six simultaneous plastic strain induced phase transformations between ge i ii and iii under high pressures:2026"
+      ],
+      "fingerprint": "e7220d00c50f95224206a9b874b8418899ea6631992469edaf31d7ad7513eb16",
+      "is_ncd": false,
+      "summary_zh": "该文研究高压扭转下Ge-I、II、III相变的动力学，使用旋转金刚石对顶砧装置。",
+      "reason": "金刚石仅作为对顶砧实验装置材料出现，与NCD/UNCD研究无关。"
+    },
+    "title:photoluminescence spectroscopy and emission channelling investigations into lead related quantum emitters in diamond:2026": {
+      "aliases": [
+        "arxiv:2612.43466",
+        "title:photoluminescence spectroscopy and emission channelling investigations into lead related quantum emitters in diamond:2026"
+      ],
+      "fingerprint": "e02c034493febe4ea6c035a0e9485c6ce3f4b854a47b2265c5325cb56c72227f",
+      "is_ncd": false,
+      "summary_zh": "该文通过光致发光与发射沟道研究金刚石中铅相关量子色心的结构与发光谱。",
+      "reason": "研究对象为金刚石中PbV色心缺陷，未涉及纳米晶或超纳米晶金刚石材料。"
     }
   },
   "outbox": {
@@ -17364,6 +17394,14 @@
       "prompt_tokens": 3654,
       "completion_tokens": 451,
       "total_tokens": 4105,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-29",
+      "requests": 1,
+      "prompt_tokens": 1663,
+      "completion_tokens": 276,
+      "total_tokens": 1939,
       "token_usage_complete": true
     }
   ]
