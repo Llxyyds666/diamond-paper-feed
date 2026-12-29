@@ -13436,16 +13436,6 @@
       "summary_zh": "该文开发无锡低钯胶体催化剂用于高深宽比电子互连中的化学镀铜。",
       "reason": "主题为化学镀铜催化剂，金刚石仅作为通孔基底材料出现，未研究NCD/UNCD。"
     },
-    "doi:10.17073/1997-308x.2026.580p.1155": {
-      "aliases": [
-        "doi:10.17073/1997-308x.2026.580p.1155",
-        "title:термическая модификация наночастиц алмаза полученных измельчением природного сырья и детонационным синтезом часть 2 химическое состояние наноалмазов:2026"
-      ],
-      "fingerprint": "c09d4c485662e704c32d999d8d49743b803f81202c5090202178c5ccf56da8c1",
-      "is_ncd": false,
-      "summary_zh": "该文研究机械研磨天然金刚石和爆轰合成所得纳米金刚石颗粒的热改性及其化学状态，属于孤立纳米金刚石颗粒研究。",
-      "reason": "研究对象是纳米金刚石颗粒的表面化学与热稳定性，未涉及NCD/UNCD薄膜、涂层、块体材料或其形核生长。"
-    },
     "doi:10.5281/zenodo.25406230": {
       "aliases": [
         "doi:10.5281/zenodo.25406230",
@@ -14048,6 +14038,107 @@
       "is_ncd": false,
       "summary_zh": "该文通过光致发光与发射沟道研究金刚石中铅相关量子色心的结构与发光谱。",
       "reason": "研究对象为金刚石中PbV色心缺陷，未涉及纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.17073/1997-308x.2026.580p.1155": {
+      "aliases": [
+        "doi:10.17073/1997-308x.2026.580p.1155",
+        "title:thermal modification of diamond nanoparticles obtained by grinding natural raw materials and detonation synthesis part 2 chemical state of nanodiamonds:2026",
+        "title:термическая модификация наночастиц алмаза полученных измельчением природного сырья и детонационным синтезом часть 2 химическое состояние наноалмазов:2026"
+      ],
+      "fingerprint": "edb4d2f9137efd5029e02d0b182354f89cfd640d8297e27526c654991af18f23",
+      "is_ncd": false,
+      "summary_zh": "该文研究机械研磨天然金刚石与爆轰合成所得纳米金刚石颗粒在热改性后的化学状态与表面壳层变化。",
+      "reason": "研究对象是孤立纳米金刚石颗粒（NND/DND）的表面化学与热稳定性，未涉及NCD/UNCD薄膜、涂层或块体纳米晶材料及其形核生长。"
+    },
+    "doi:10.24108/preprints-3117014": {
+      "aliases": [
+        "doi:10.24108/preprints-3117014",
+        "title:позитронно электронно мюонная модель пэмм сахарозная методика:2026"
+      ],
+      "fingerprint": "627df11c3b33ec96100b231c749f34a02aaee8815cb1759aec3dd53d95ac0aed",
+      "is_ncd": false,
+      "summary_zh": "该预印本提出正电子-电子-μ子模型，并讨论其在生理学与电生理学中的应用。",
+      "reason": "仅在计算原子间距时提及金刚石，与纳米晶金刚石材料研究无关。"
+    },
+    "doi:10.5281/zenodo.25674194": {
+      "aliases": [
+        "doi:10.5281/zenodo.25674194",
+        "title:checking the last dinosaurs what was lost before the stone fell what the stone explains and who came through:2026"
+      ],
+      "fingerprint": "2deb6915e2775b5a48cb462b91e4a2614f18f700d048061e64fb73ebb5333271",
+      "is_ncd": false,
+      "summary_zh": "该文重新统计晚白垩世恐龙多样性、灭绝原因及陨石撞击证据。",
+      "reason": "主题为古生物学与恐龙灭绝，仅顺带提及金刚石矿管，不涉及NCD/UNCD材料。"
+    },
+    "doi:10.5281/zenodo.25728457": {
+      "aliases": [
+        "doi:10.5281/zenodo.25728457",
+        "title:unified 3d newtonium model issue no 49 absence of empty space in the atom and the geometric origin of solid hardness as dense elastic packing of medium cells r c 0 04618 nm:2026"
+      ],
+      "fingerprint": "dda45a1cc207d52b3e400365b91ba4247e2917923b0d55386913dfbfbee75c67",
+      "is_ncd": false,
+      "summary_zh": "该文提出“Newtonium”三维以太模型，用致密弹性介质胞解释原子内无空腔及固体硬度。",
+      "reason": "仅以金刚石作为硬度/杨氏模量验证的晶体之一，未研究纳米晶金刚石材料。"
+    },
+    "doi:10.5281/zenodo.25729587": {
+      "aliases": [
+        "doi:10.5281/zenodo.25729587",
+        "title:aeterna v2 0 analytical feasibility study trl 2 falsification protocol for sub graphitization 532 nm femtosecond optical storage in monocrystalline diamond:2026"
+      ],
+      "fingerprint": "569cf2de8f4a0729a3ed18d08924534e07edcecd7530b0f073c32b4726afc529",
+      "is_ncd": false,
+      "summary_zh": "该文提出在单晶CVD金刚石中利用飞秒激光写入亚石墨化缺陷簇的光学存储可行性方案。",
+      "reason": "研究对象为单晶金刚石的光学存储与缺陷工程，未涉及纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.26599/frict.2026.9441351": {
+      "aliases": [
+        "doi:10.26599/frict.2026.9441351",
+        "title:atomic scale polishing of single crystal diamond by ar o sub 2 sub plasma modified chemical mechanical polishing:2026"
+      ],
+      "fingerprint": "e0e1057a41f6b89cbde9ef875aa70be2a60e27b0017689dfce82d1f2c519af90",
+      "is_ncd": false,
+      "summary_zh": "该文研究Ar/O2等离子体改性化学机械抛光实现单晶金刚石原子级光滑表面的机理。",
+      "reason": "研究对象为单晶金刚石抛光，未涉及NCD/UNCD材料或其形核生长。"
+    },
+    "doi:10.3390/photonics0004748085": {
+      "aliases": [
+        "doi:10.3390/photonics0004748085",
+        "title:photonics vol 14 pages 35 power dependent scanning speed effects in ultraviolet picosecond polishing of single crystal diamond:2026"
+      ],
+      "fingerprint": "27c171c98a05f8538f7ed0b91735c922eb6c3923135a1e11ac92631af9f87530",
+      "is_ncd": false,
+      "summary_zh": "该文研究355 nm皮秒激光抛光单晶金刚石的功率-扫描速度效应与粗糙度模型。",
+      "reason": "研究对象为单晶金刚石激光抛光，未涉及纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.5281/zenodo.25732702": {
+      "aliases": [
+        "doi:10.5281/zenodo.25732702",
+        "title:seq 741 primary archival provenance and human in command hic physics consistency audit of the nine page printed precursor report on sub kelvin quantum and hyperscale ai thermal limits vs room temperature spintronics photonics and quantum batteries anchored to doi 10 5281 zenodo 23069777 auditing quantum battery scaling drift snspd cryogenic residual loads and semiconductor capex quarantine:2026"
+      ],
+      "fingerprint": "8b28ed785dd5b68373fba711ee041c98735a982cd236877bba50fdffdf75624b",
+      "is_ncd": false,
+      "summary_zh": "该文对一份关于亚开尔文量子技术与超大规模AI热极限的印刷报告进行来源与物理一致性审计。",
+      "reason": "主题为量子技术热管理与文献审计，仅提及金刚石NV色心，不涉及NCD/UNCD材料研究。"
+    },
+    "doi:10.5281/zenodo.25733622": {
+      "aliases": [
+        "doi:10.5281/zenodo.25733622",
+        "title:seq 742 primary provenance and human in command physical codicological and epistemological audit of a fifteen page preliminary report on quantum imaging diamond nv sensing and topological data analysis for the lindisfarne gospels scattering loss and lattice strain boundaries planar qtda complexity and source hierarchy isolation:2026"
+      ],
+      "fingerprint": "72e6c9901a294783de83b44d2f70549dcd9c5d0c2a7a60482be690aa46a28e2b",
+      "is_ncd": false,
+      "summary_zh": "该文对一份关于量子成像、金刚石NV传感与拓扑数据分析用于林迪斯法恩福音书的报告进行审计。",
+      "reason": "主题为文化遗产量子传感方案审计，涉及单晶金刚石NV色心而非纳米晶金刚石材料。"
+    },
+    "doi:10.1002/adfm.80385": {
+      "aliases": [
+        "doi:10.1002/adfm.80385",
+        "title:porous diamond frameworks recent advances in synthesis properties and thermal and electrochemical applications:2026"
+      ],
+      "fingerprint": "80b97021ebd31268150b9e16169be8f5373f1eff0bbc895e78e9c779600f8a9e",
+      "is_ncd": false,
+      "summary_zh": "该综述总结多孔金刚石框架的模板辅助CVD等合成策略及其热管理与电化学应用。",
+      "reason": "主题为多孔金刚石框架（含CNT/石墨复合），摘要未明确其为纳米晶或超纳米晶金刚石，缺乏NCD/UNCD证据。"
     }
   },
   "outbox": {
@@ -17398,10 +17489,10 @@
     },
     {
       "date": "2026-12-29",
-      "requests": 1,
-      "prompt_tokens": 1663,
-      "completion_tokens": 276,
-      "total_tokens": 1939,
+      "requests": 2,
+      "prompt_tokens": 12671,
+      "completion_tokens": 1168,
+      "total_tokens": 13839,
       "token_usage_complete": true
     }
   ]
