@@ -1230,5 +1230,16 @@
     "completion_tokens": 3948,
     "total_tokens": 24303,
     "token_usage_complete": true
+  },
+  {
+    "date": "2026-12-29",
+    "candidates": 43,
+    "processed": 43,
+    "selected": 14,
+    "requests": 7,
+    "prompt_tokens": 25063,
+    "completion_tokens": 5449,
+    "total_tokens": 30512,
+    "token_usage_complete": true
   }
 ]
