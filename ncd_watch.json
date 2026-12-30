@@ -14139,6 +14139,16 @@
       "is_ncd": false,
       "summary_zh": "该综述总结多孔金刚石框架的模板辅助CVD等合成策略及其热管理与电化学应用。",
       "reason": "主题为多孔金刚石框架（含CNT/石墨复合），摘要未明确其为纳米晶或超纳米晶金刚石，缺乏NCD/UNCD证据。"
+    },
+    "title:hyperfine gated dipolar relaxation of boron vacancy ensembles in hbn:2026": {
+      "aliases": [
+        "arxiv:2612.45784",
+        "title:hyperfine gated dipolar relaxation of boron vacancy ensembles in hbn:2026"
+      ],
+      "fingerprint": "814d561cff571ae6183786e258c6c54d4f0b9616ca29049cb9a7aae5f768dbe9",
+      "is_ncd": false,
+      "summary_zh": "该文研究六方氮化硼中带负电硼空位系综的弛豫与超精细门控机制，仅在对比中提到金刚石中的氮空位系综。",
+      "reason": "研究对象是hBN中的硼空位缺陷，并非纳米晶或超纳米晶金刚石薄膜，也未涉及NCD/UNCD材料或成核生长。"
     }
   },
   "outbox": {
@@ -17493,6 +17503,14 @@
       "prompt_tokens": 12671,
       "completion_tokens": 1168,
       "total_tokens": 13839,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-30",
+      "requests": 1,
+      "prompt_tokens": 938,
+      "completion_tokens": 115,
+      "total_tokens": 1053,
       "token_usage_complete": true
     }
   ]
