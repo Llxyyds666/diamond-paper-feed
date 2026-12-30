@@ -14009,36 +14009,6 @@
       "summary_zh": "该文研究磁牵引辅助金刚石线锯切割单晶硅的表面质量，使用磁性纳米流体。",
       "reason": "金刚石仅作为线锯磨料，研究对象为单晶硅切割，与NCD/UNCD材料无关。"
     },
-    "title:highly efficient optical structure embedded with a multilayered dielectric filter for noise reduction in nv center diamond:2026": {
-      "aliases": [
-        "arxiv:2612.42453",
-        "title:highly efficient optical structure embedded with a multilayered dielectric filter for noise reduction in nv center diamond:2026"
-      ],
-      "fingerprint": "1df32ef5d97de9ad418b3e85f72c676965fd0f0c89d30cb0f4c351bdee0550b5",
-      "is_ncd": false,
-      "summary_zh": "该文研究用于NV色心金刚石磁测的微波导与多层介质滤光结构，以抑制激发光背景噪声。",
-      "reason": "研究对象为NV色心金刚石光学器件，未涉及纳米晶或超纳米晶金刚石薄膜材料。"
-    },
-    "title:quantitative kinetics of six simultaneous plastic strain induced phase transformations between ge i ii and iii under high pressures:2026": {
-      "aliases": [
-        "arxiv:2612.43220",
-        "title:quantitative kinetics of six simultaneous plastic strain induced phase transformations between ge i ii and iii under high pressures:2026"
-      ],
-      "fingerprint": "e7220d00c50f95224206a9b874b8418899ea6631992469edaf31d7ad7513eb16",
-      "is_ncd": false,
-      "summary_zh": "该文研究高压扭转下Ge-I、II、III相变的动力学，使用旋转金刚石对顶砧装置。",
-      "reason": "金刚石仅作为对顶砧实验装置材料出现，与NCD/UNCD研究无关。"
-    },
-    "title:photoluminescence spectroscopy and emission channelling investigations into lead related quantum emitters in diamond:2026": {
-      "aliases": [
-        "arxiv:2612.43466",
-        "title:photoluminescence spectroscopy and emission channelling investigations into lead related quantum emitters in diamond:2026"
-      ],
-      "fingerprint": "e02c034493febe4ea6c035a0e9485c6ce3f4b854a47b2265c5325cb56c72227f",
-      "is_ncd": false,
-      "summary_zh": "该文通过光致发光与发射沟道研究金刚石中铅相关量子色心的结构与发光谱。",
-      "reason": "研究对象为金刚石中PbV色心缺陷，未涉及纳米晶或超纳米晶金刚石材料。"
-    },
     "doi:10.17073/1997-308x.2026.580p.1155": {
       "aliases": [
         "doi:10.17073/1997-308x.2026.580p.1155",
@@ -14140,15 +14110,157 @@
       "summary_zh": "该综述总结多孔金刚石框架的模板辅助CVD等合成策略及其热管理与电化学应用。",
       "reason": "主题为多孔金刚石框架（含CNT/石墨复合），摘要未明确其为纳米晶或超纳米晶金刚石，缺乏NCD/UNCD证据。"
     },
+    "doi:10.52349/0869-7892_2026_108_81-100": {
+      "aliases": [
+        "doi:10.52349/0869-7892_2026_108_81-100",
+        "title:kimberlites from the serbeyan creek area anabar massif mineralogical features and predictive value:2026"
+      ],
+      "fingerprint": "565afab903eea77d3bbe97945c18a6d6c7a5ddc5b4875bad366ee07c99171d4c",
+      "is_ncd": false,
+      "summary_zh": "该文研究安巴尔地块金伯利岩的矿物学特征与找矿预测，涉及橄榄石、镁铝榴石等矿物，未涉及纳米晶或超纳米晶金刚石材料。",
+      "reason": "主题为金伯利岩岩石学与金刚石找矿预测，无NCD/UNCD材料研究证据。"
+    },
+    "doi:10.48550/arxiv.2612.42453": {
+      "aliases": [
+        "arxiv:2612.42453",
+        "doi:10.48550/arxiv.2612.42453",
+        "title:highly efficient optical structure embedded with a multilayered dielectric filter for noise reduction in nv center diamond:2026"
+      ],
+      "fingerprint": "5ec9bc333012454eb04ccf591179f9f03037951d03c8a0694a9602e2ede6e77d",
+      "is_ncd": false,
+      "summary_zh": "该文设计嵌入多层介质滤光片的金刚石光学结构，用于NV色心荧光探测降噪，属于单晶金刚石量子器件研究。",
+      "reason": "研究对象为NV色心金刚石光学结构，未涉及纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.48550/arxiv.2612.43220": {
+      "aliases": [
+        "arxiv:2612.43220",
+        "doi:10.48550/arxiv.2612.43220",
+        "title:quantitative kinetics of six simultaneous plastic strain induced phase transformations between ge i ii and iii under high pressures:2026"
+      ],
+      "fingerprint": "a6983fc5379712e451a16d535ccbbf5eb5225678303c9c85fde793e71bdffe76",
+      "is_ncd": false,
+      "summary_zh": "该文研究高压扭转下锗的塑性应变诱导相变动力学，使用旋转金刚石对顶砧作为实验装置。",
+      "reason": "金刚石仅作为对顶砧装置材料出现，研究主体为锗相变，与NCD/UNCD无关。"
+    },
+    "doi:10.48550/arxiv.2612.43466": {
+      "aliases": [
+        "arxiv:2612.43466",
+        "doi:10.48550/arxiv.2612.43466",
+        "title:photoluminescence spectroscopy and emission channelling investigations into lead related quantum emitters in diamond:2026"
+      ],
+      "fingerprint": "aebe4b0946d632f3a92478d9b98e24f4ff45ae8015aed017f6e9de7234f18e22",
+      "is_ncd": false,
+      "summary_zh": "该文通过光致发光谱和发射沟道研究金刚石中铅相关量子发射体，涉及PbV色心。",
+      "reason": "研究对象为金刚石中铅空位色心，未涉及纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.1063/5.0350274": {
+      "aliases": [
+        "doi:10.1063/5.0350274",
+        "title:radiotracer photoluminescence for element specific identification of color centers:2026"
+      ],
+      "fingerprint": "dbfcf3fbd1db07eb4c1066ed7c2719704f7d61863555540419957580ccb98cd5",
+      "is_ncd": false,
+      "summary_zh": "该文报道放射性示踪光致发光装置用于元素特异性识别色心，以金刚石中GeV色心为原理验证。",
+      "reason": "主题为色心元素识别方法，金刚石为单晶色心宿主，非NCD/UNCD研究。"
+    },
+    "doi:10.20944/preprints202612.3005.v1": {
+      "aliases": [
+        "doi:10.20944/preprints202612.3005.v1",
+        "title:synthesis dependent luminescent properties of silicon vacancy centers in nanodiamonds:2026"
+      ],
+      "fingerprint": "f3c13957549037fd4151dd4a7a6ba401298ac11e7009be6a0f0c70067e57467b",
+      "is_ncd": false,
+      "summary_zh": "该文比较CVD与HPHT合成的含SiV色心纳米金刚石颗粒的发光性质，颗粒尺寸约300-600 nm。",
+      "reason": "研究对象为孤立纳米金刚石颗粒的色心发光，未研究NCD/UNCD薄膜或块体材料及其形核生长。"
+    },
+    "doi:10.21122/1683-6065-2026-4-91-100": {
+      "aliases": [
+        "doi:10.21122/1683-6065-2026-4-91-100",
+        "title:определение фактора формы объектов в программе обработки изображений image sp:2026"
+      ],
+      "fingerprint": "1506dc46ea8cf5f560e2f0d15fdf750c350129833fe58162b7a904b7b6403ccb",
+      "is_ncd": false,
+      "summary_zh": "该文讨论用IMAGE SP图像处理软件测定材料中对象形状因子，示例包括金刚石粉末等。",
+      "reason": "主题为图像分析形状因子测定方法，金刚石粉末仅为示例，与NCD/UNCD无关。"
+    },
+    "doi:10.3390/c0004686005": {
+      "aliases": [
+        "doi:10.3390/c0004686005",
+        "title:a review of evidence for scaling and validating carbon materials:2026"
+      ],
+      "fingerprint": "5114d94dc889778a913a4506721e8076e7c39fd35684b4b22771ea5ce9a49883",
+      "is_ncd": false,
+      "summary_zh": "该综述讨论碳材料（石墨烯、碳纳米管、金刚石基技术、碳点）的规模化与验证证据，涉及硼掺杂金刚石电极。",
+      "reason": "综述覆盖多种碳材料，金刚石部分为硼掺杂电极，未以NCD/UNCD为主体。"
+    },
+    "doi:10.1080/26941112.2026.2776299": {
+      "aliases": [
+        "doi:10.1080/26941112.2026.2776299",
+        "title:synergistic control of structure and quality in mpcvd diamond films on silicon through seeding pretreatment and bias enhanced growth:2026"
+      ],
+      "fingerprint": "e608e80ee9340c5b022e3ee0e9f9b751ac40d509f59ab9f2505434b4f34af7c4",
+      "is_ncd": true,
+      "summary_zh": "该文研究硅衬底上MPCVD金刚石薄膜的纳米金刚石播种预处理与偏压增强生长，晶粒尺寸在232-493 nm范围随偏压变化。",
+      "reason": "研究纳米金刚石播种形核与纳米晶金刚石薄膜生长，晶粒为纳米尺度，符合NCD范畴。"
+    },
+    "doi:10.20944/preprints202612.3085.v1": {
+      "aliases": [
+        "doi:10.20944/preprints202612.3085.v1",
+        "title:diamond films and coatings for antimicrobial biomedical implants:2026"
+      ],
+      "fingerprint": "c41fc1bd7ab4a26881a2d0caf884ab12402c09f371647bb5d9eec575e6a506c0",
+      "is_ncd": true,
+      "summary_zh": "该综述聚焦金刚石薄膜与涂层用于抗菌生物医学植入物，明确讨论从微晶到纳米晶及超纳米晶金刚石的表面形貌与抗菌性能。",
+      "reason": "综述以金刚石涂层抗菌植入物为主体，并明确涵盖纳米晶/超纳米晶金刚石形貌，符合NCD/UNCD应用研究。"
+    },
+    "doi:10.5075/epfl-thesis-11978": {
+      "aliases": [
+        "doi:10.5075/epfl-thesis-11978",
+        "title:large area thin film diamond for photonics:2026"
+      ],
+      "fingerprint": "4a8eb61d35d7436b8f0530cf1ff0b2a3e0b4eb60380805de44e55bb9b8d9468f",
+      "is_ncd": false,
+      "summary_zh": "该论文研究大面积单晶金刚石薄膜的离子注入剥离、键合减薄与光子波导制备，涉及金刚石膜转移和NV色心表征。",
+      "reason": "全文围绕单晶金刚石薄膜与光子器件，未涉及纳米晶或超纳米晶金刚石（NCD/UNCD）材料、形核或晶粒尺度描述，故不符合。"
+    },
+    "doi:10.5281/zenodo.23846134": {
+      "aliases": [
+        "doi:10.5281/zenodo.23846134",
+        "title:divulgation défensive et déclaration d antériorité complexe industriel cislunaire de transmutation fusion avancée métallurgie spatiale et dénucléarisation terrestre:2026"
+      ],
+      "fingerprint": "cda5f5df1714bf147f27942dbfc42a305d6e1dd137b7386d79a64ffc8014fa50",
+      "is_ncd": false,
+      "summary_zh": "该文献是一份涵盖核反应堆、空间冶金、量子通信等151项技术提案的防御性公开声明。",
+      "reason": "内容为综合技术提案汇编，未研究NCD/UNCD材料或其生长、形核与应用，仅个别条目提及NV金刚石，不构成NCD研究。"
+    },
+    "title:сучасні розробки щодо спрямованого керування трибологічними характеристики контактних поверхонь шляхом застосування вуглецевих та супутніх матеріалів:2026": {
+      "aliases": [
+        "title:сучасні розробки щодо спрямованого керування трибологічними характеристики контактних поверхонь шляхом застосування вуглецевих та супутніх матеріалів:2026"
+      ],
+      "fingerprint": "ca6385c1c946670110ca77788855df1df4a5bda359e188510d5cda83cbb6cd2c",
+      "is_ncd": false,
+      "summary_zh": "该综述讨论掺杂类金刚石碳膜、石墨烯、碳点、石墨和六方氮化硼等先进摩擦学材料，并提及多晶金刚石石墨化对晶界结合的影响。",
+      "reason": "主体为DLC及其他碳基润滑材料，仅泛泛提及多晶金刚石，未明确纳米晶或超纳米晶金刚石，且非以NCD/UNCD为主题。"
+    },
     "title:hyperfine gated dipolar relaxation of boron vacancy ensembles in hbn:2026": {
       "aliases": [
         "arxiv:2612.45784",
         "title:hyperfine gated dipolar relaxation of boron vacancy ensembles in hbn:2026"
       ],
-      "fingerprint": "814d561cff571ae6183786e258c6c54d4f0b9616ca29049cb9a7aae5f768dbe9",
+      "fingerprint": "8abd7d3f671a8e2b9a8252d4a694c5a09204cf22c96a8fa38e5c8567bf1c30b6",
       "is_ncd": false,
-      "summary_zh": "该文研究六方氮化硼中带负电硼空位系综的弛豫与超精细门控机制，仅在对比中提到金刚石中的氮空位系综。",
-      "reason": "研究对象是hBN中的硼空位缺陷，并非纳米晶或超纳米晶金刚石薄膜，也未涉及NCD/UNCD材料或成核生长。"
+      "summary_zh": "该文研究六方氮化硼中硼空位系综的超精细门控偶极弛豫，并与金刚石中氮空位系综作对比。",
+      "reason": "研究对象是hBN中的硼空位缺陷，金刚石仅作为对比参照，未涉及NCD/UNCD材料。"
+    },
+    "doi:10.1016/j.diamond.2026.114577": {
+      "aliases": [
+        "doi:10.1016/j.diamond.2026.114577",
+        "title:tumor microenvironment activated nanodiamond prodrug platform for selective cancer imaging and therapy:2027"
+      ],
+      "fingerprint": "f26d57273f95611da34a1179c621fc7317b164231b2d4b19b4b0a4e32937015a",
+      "is_ncd": false,
+      "summary_zh": "该文报道肿瘤微环境激活的纳米金刚石前药平台用于选择性癌症成像与治疗。",
+      "reason": "属于孤立纳米金刚石颗粒的生物医学应用，未研究NCD/UNCD材料或其形核生长，故排除。"
     }
   },
   "outbox": {
@@ -17102,6 +17214,30 @@
       "created_at": "2026-12-25T07:04:29.012689+00:00",
       "sent_at": "2026-12-25T07:04:56.827897+00:00",
       "delivery_attempts": 1
+    },
+    "doi:10.1080/26941112.2026.2776299": {
+      "aliases": [
+        "doi:10.1080/26941112.2026.2776299",
+        "title:synergistic control of structure and quality in mpcvd diamond films on silicon through seeding pretreatment and bias enhanced growth:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "Synergistic control of structure and quality in MPCVD diamond films on silicon through seeding pretreatment and bias-enhanced growth\n期刊：Functional Diamond\n题录日期：2026-12-29\n摘要：该文研究硅衬底上MPCVD金刚石薄膜的纳米金刚石播种预处理与偏压增强生长，晶粒尺寸在232-493 nm范围随偏压变化。\n入选依据：研究纳米金刚石播种形核与纳米晶金刚石薄膜生长，晶粒为纳米尺度，符合NCD范畴。\nDOI：10.1080/26941112.2026.2776299",
+      "url": "https://doi.org/10.1080/26941112.2026.2776299",
+      "created_at": "2026-12-30T19:56:18.100258+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
+    },
+    "doi:10.20944/preprints202612.3085.v1": {
+      "aliases": [
+        "doi:10.20944/preprints202612.3085.v1",
+        "title:diamond films and coatings for antimicrobial biomedical implants:2026"
+      ],
+      "title": "NCD/UNCD 新论文",
+      "body": "Diamond Films and Coatings for Antimicrobial Biomedical Implants\n期刊：Preprints.org\n题录日期：2026-12-29\n摘要：该综述聚焦金刚石薄膜与涂层用于抗菌生物医学植入物，明确讨论从微晶到纳米晶及超纳米晶金刚石的表面形貌与抗菌性能。\n入选依据：综述以金刚石涂层抗菌植入物为主体，并明确涵盖纳米晶/超纳米晶金刚石形貌，符合NCD/UNCD应用研究。\nDOI：10.20944/preprints202612.3085.v1",
+      "url": "https://doi.org/10.20944/preprints202612.3085.v1",
+      "created_at": "2026-12-30T19:56:18.100258+00:00",
+      "sent_at": null,
+      "delivery_attempts": 0
     }
   },
   "usage": [
@@ -17507,10 +17643,10 @@
     },
     {
       "date": "2026-12-30",
-      "requests": 1,
-      "prompt_tokens": 938,
-      "completion_tokens": 115,
-      "total_tokens": 1053,
+      "requests": 3,
+      "prompt_tokens": 11451,
+      "completion_tokens": 1596,
+      "total_tokens": 13047,
       "token_usage_complete": true
     }
   ]
