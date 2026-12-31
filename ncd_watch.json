@@ -14261,6 +14261,46 @@
       "is_ncd": false,
       "summary_zh": "该文报道肿瘤微环境激活的纳米金刚石前药平台用于选择性癌症成像与治疗。",
       "reason": "属于孤立纳米金刚石颗粒的生物医学应用，未研究NCD/UNCD材料或其形核生长，故排除。"
+    },
+    "doi:10.55549/epstem.1703": {
+      "aliases": [
+        "doi:10.55549/epstem.1703",
+        "title:study of the wear resistance of vk 8 sintered hard alloy modified by the nanostructural impact diamond of the popigai deposit:2026"
+      ],
+      "fingerprint": "e0420e094f458930de2b2ff1f4c0aedaafaebbd1b699ef37c1318982f222ba15",
+      "is_ncd": false,
+      "summary_zh": "该研究将波皮盖矿床的纳米结构冲击金刚石作为添加剂加入VK-8硬质合金，所用金刚石晶粒尺寸为100/80 μm，属于微米级颗粒而非纳米晶金刚石薄膜或块体材料。",
+      "reason": "研究对象是含微米级冲击金刚石颗粒的硬质合金，未涉及NCD/UNCD材料或其形核生长。"
+    },
+    "title:nanoscale gradient imaging of a magnetic tip with a single spin in diamond:2026": {
+      "aliases": [
+        "arxiv:2612.47521",
+        "title:nanoscale gradient imaging of a magnetic tip with a single spin in diamond:2026"
+      ],
+      "fingerprint": "0b58f4dc0bf33f10f75e39e9bbf68767c6d87fb5bedb37fa98f264483f1b5229",
+      "is_ncd": false,
+      "summary_zh": "该工作利用金刚石中的单个氮-空位色心对磁力显微镜针尖进行纳米尺度磁场梯度成像。",
+      "reason": "研究主体是金刚石NV色心量子传感，未涉及纳米晶或超纳米晶金刚石材料。"
+    },
+    "title:phase coherent multitone microwave generation for quantum control:2026": {
+      "aliases": [
+        "arxiv:2612.47915",
+        "title:phase coherent multitone microwave generation for quantum control:2026"
+      ],
+      "fingerprint": "76b81cf5185a552b55fb7c7b58c25eb5e28cac888575e72b4d21a528329da9b8",
+      "is_ncd": false,
+      "summary_zh": "该文介绍用于量子控制的相位相干多音微波源，并在金刚石氮-空位色心上进行拉姆齐实验验证。",
+      "reason": "内容为微波控制技术与NV色心自旋操控，与NCD/UNCD材料无关。"
+    },
+    "title:high q diamond bulk acoustic wave resonators coupled to silicon vacancy centers:2026": {
+      "aliases": [
+        "arxiv:2612.48783",
+        "title:high q diamond bulk acoustic wave resonators coupled to silicon vacancy centers:2026"
+      ],
+      "fingerprint": "5d314fc8cfa768cc21266945c11597389d1642e233e033116c7eadcce3eed5c0",
+      "is_ncd": false,
+      "summary_zh": "该研究在金刚石上生长氮化铝压电换能器，制备高Q值体声波谐振器并与硅-空位色心耦合。",
+      "reason": "涉及单晶金刚石谐振器与色心耦合，未研究纳米晶或超纳米晶金刚石材料。"
     }
   },
   "outbox": {
@@ -17647,6 +17687,14 @@
       "prompt_tokens": 11451,
       "completion_tokens": 1596,
       "total_tokens": 13047,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2026-12-31",
+      "requests": 1,
+      "prompt_tokens": 1829,
+      "completion_tokens": 373,
+      "total_tokens": 2202,
       "token_usage_complete": true
     }
   ]
