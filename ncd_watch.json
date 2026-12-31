@@ -14272,26 +14272,6 @@
       "summary_zh": "该研究将波皮盖矿床的纳米结构冲击金刚石作为添加剂加入VK-8硬质合金，所用金刚石晶粒尺寸为100/80 μm，属于微米级颗粒而非纳米晶金刚石薄膜或块体材料。",
       "reason": "研究对象是含微米级冲击金刚石颗粒的硬质合金，未涉及NCD/UNCD材料或其形核生长。"
     },
-    "title:nanoscale gradient imaging of a magnetic tip with a single spin in diamond:2026": {
-      "aliases": [
-        "arxiv:2612.47521",
-        "title:nanoscale gradient imaging of a magnetic tip with a single spin in diamond:2026"
-      ],
-      "fingerprint": "0b58f4dc0bf33f10f75e39e9bbf68767c6d87fb5bedb37fa98f264483f1b5229",
-      "is_ncd": false,
-      "summary_zh": "该工作利用金刚石中的单个氮-空位色心对磁力显微镜针尖进行纳米尺度磁场梯度成像。",
-      "reason": "研究主体是金刚石NV色心量子传感，未涉及纳米晶或超纳米晶金刚石材料。"
-    },
-    "title:phase coherent multitone microwave generation for quantum control:2026": {
-      "aliases": [
-        "arxiv:2612.47915",
-        "title:phase coherent multitone microwave generation for quantum control:2026"
-      ],
-      "fingerprint": "76b81cf5185a552b55fb7c7b58c25eb5e28cac888575e72b4d21a528329da9b8",
-      "is_ncd": false,
-      "summary_zh": "该文介绍用于量子控制的相位相干多音微波源，并在金刚石氮-空位色心上进行拉姆齐实验验证。",
-      "reason": "内容为微波控制技术与NV色心自旋操控，与NCD/UNCD材料无关。"
-    },
     "title:high q diamond bulk acoustic wave resonators coupled to silicon vacancy centers:2026": {
       "aliases": [
         "arxiv:2612.48783",
@@ -14301,6 +14281,56 @@
       "is_ncd": false,
       "summary_zh": "该研究在金刚石上生长氮化铝压电换能器，制备高Q值体声波谐振器并与硅-空位色心耦合。",
       "reason": "涉及单晶金刚石谐振器与色心耦合，未研究纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.5281/zenodo.25794389": {
+      "aliases": [
+        "doi:10.5281/zenodo.25794389",
+        "title:a sharp uniform bound for proper edge colorings with rainbow diamonds resolution of wang s conjecture 1 4 and its list coloring strengthening:2026"
+      ],
+      "fingerprint": "adb9d4163a92c93bf95670cb3c7071d67e8660d9d40263468685478f2d4bdb7d",
+      "is_ncd": false,
+      "summary_zh": "该文研究图的彩虹菱形边着色与列表着色界，并给出 Lean 形式化验证。文中“diamond”指图论中的菱形结构，与纳米晶金刚石无关。",
+      "reason": "主题为图论边着色，非NCD/UNCD材料研究。"
+    },
+    "title:nanoscale gradient imaging of a magnetic tip with a single spin in diamond:2026": {
+      "aliases": [
+        "arxiv:2612.47521",
+        "title:nanoscale gradient imaging of a magnetic tip with a single spin in diamond:2026"
+      ],
+      "fingerprint": "3c9f057e7a2bf0907ad728712be4b02bc310bf689a9b33bea49bc2b0439fa2a6",
+      "is_ncd": false,
+      "summary_zh": "该文利用金刚石中单个氮空位色心对磁力显微镜针尖的杂散场与场梯度进行纳米尺度成像。研究对象是金刚石中的NV色心量子传感，未涉及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "仅涉及金刚石NV色心传感，无NCD/UNCD材料或生长内容。"
+    },
+    "title:phase coherent multitone microwave generation for quantum control:2026": {
+      "aliases": [
+        "arxiv:2612.47915",
+        "title:phase coherent multitone microwave generation for quantum control:2026"
+      ],
+      "fingerprint": "3df72d396d6e2ca148efb2c15985067ac5f40495d265b98cb5120b77e95a54e6",
+      "is_ncd": false,
+      "summary_zh": "该文报道用于量子控制的相位相干多音微波源，并在金刚石NV色心上做拉姆齐实验验证。金刚石仅作为NV色心宿主出现，未研究纳米晶金刚石材料。",
+      "reason": "主题为微波控制电子学与NV色心量子控制，非NCD/UNCD研究。"
+    },
+    "doi:10.1021/acsami.6c21696": {
+      "aliases": [
+        "doi:10.1021/acsami.6c21696",
+        "title:localized surface plasmon resonance enables high performance hydrogen terminated diamond solar blind phototransistors:2026"
+      ],
+      "fingerprint": "1aa35a4c802374f959d823086f752169e860b33407fa050b3f449b2568d59d08",
+      "is_ncd": false,
+      "summary_zh": "该文报道铝纳米颗粒局域表面等离激元增强的氢终端金刚石日盲紫外光电晶体管。金刚石为氢终端单晶/体材料器件，未给出纳米晶或超纳米晶金刚石的证据。",
+      "reason": "仅涉及氢终端金刚石光电器件，缺少NCD/UNCD或纳米晶粒描述。"
+    },
+    "doi:10.5281/zenodo.25817560": {
+      "aliases": [
+        "doi:10.5281/zenodo.25817560",
+        "title:the sovereign robotics synthesis end to end decentralized nanomanufacturing autonomous edge platforms:2026"
+      ],
+      "fingerprint": "20bd7956196e158a221fe4971fa4231edabf1e633b013f7f2ed68fe486332ec6",
+      "is_ncd": false,
+      "summary_zh": "该文是去中心化纳米制造与自主边缘平台的综合蓝图，提及NV金刚石磁强计和远期金刚石光子计算。未研究纳米晶或超纳米晶金刚石薄膜的生长、结构或性能。",
+      "reason": "为系统级制造蓝图，金刚石仅作器件提及，非NCD/UNCD材料研究。"
     }
   },
   "outbox": {
@@ -17691,10 +17721,10 @@
     },
     {
       "date": "2026-12-31",
-      "requests": 1,
-      "prompt_tokens": 1829,
-      "completion_tokens": 373,
-      "total_tokens": 2202,
+      "requests": 2,
+      "prompt_tokens": 4166,
+      "completion_tokens": 869,
+      "total_tokens": 5035,
       "token_usage_complete": true
     }
   ]
