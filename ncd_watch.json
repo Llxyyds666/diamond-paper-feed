@@ -14331,6 +14331,16 @@
       "is_ncd": false,
       "summary_zh": "该文是去中心化纳米制造与自主边缘平台的综合蓝图，提及NV金刚石磁强计和远期金刚石光子计算。未研究纳米晶或超纳米晶金刚石薄膜的生长、结构或性能。",
       "reason": "为系统级制造蓝图，金刚石仅作器件提及，非NCD/UNCD材料研究。"
+    },
+    "doi:10.31319/2519-2884.rmv.2026.4": {
+      "aliases": [
+        "doi:10.31319/2519-2884.rmv.2026.4",
+        "title:interpretation of the diamond rain effect in modern micro and nanoprocessing technologies for metals:2026"
+      ],
+      "fingerprint": "148e392ade49db834b4270cf0a65bb13c9db4f3e6dadc450b767dda7438d1e7e",
+      "is_ncd": false,
+      "summary_zh": "标题讨论金属微纳加工技术中的“钻石雨效应”解释，未出现纳米晶金刚石或超纳米晶金刚石表述，且缺少摘要。",
+      "reason": "仅据标题无法确认涉及NCD/UNCD材料或纳米尺度晶粒，证据不足。"
     }
   },
   "outbox": {
@@ -17725,6 +17735,14 @@
       "prompt_tokens": 4166,
       "completion_tokens": 869,
       "total_tokens": 5035,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2027-01-01",
+      "requests": 1,
+      "prompt_tokens": 554,
+      "completion_tokens": 96,
+      "total_tokens": 650,
       "token_usage_complete": true
     }
   ]
