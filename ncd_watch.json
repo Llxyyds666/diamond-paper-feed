@@ -14050,16 +14050,6 @@
       "summary_zh": "该文提出“Newtonium”三维以太模型，用致密弹性介质胞解释原子内无空腔及固体硬度。",
       "reason": "仅以金刚石作为硬度/杨氏模量验证的晶体之一，未研究纳米晶金刚石材料。"
     },
-    "doi:10.5281/zenodo.25729587": {
-      "aliases": [
-        "doi:10.5281/zenodo.25729587",
-        "title:aeterna v2 0 analytical feasibility study trl 2 falsification protocol for sub graphitization 532 nm femtosecond optical storage in monocrystalline diamond:2026"
-      ],
-      "fingerprint": "569cf2de8f4a0729a3ed18d08924534e07edcecd7530b0f073c32b4726afc529",
-      "is_ncd": false,
-      "summary_zh": "该文提出在单晶CVD金刚石中利用飞秒激光写入亚石墨化缺陷簇的光学存储可行性方案。",
-      "reason": "研究对象为单晶金刚石的光学存储与缺陷工程，未涉及纳米晶或超纳米晶金刚石。"
-    },
     "doi:10.26599/frict.2026.9441351": {
       "aliases": [
         "doi:10.26599/frict.2026.9441351",
@@ -14392,6 +14382,46 @@
       "is_ncd": false,
       "summary_zh": "该文提出Sovereign-HAL与Sovereign-Lock模块化机器人接口规范，涉及EtherCAT/CAN-FD桥接与热管理设计。",
       "reason": "属于机器人硬件与接口规范，仅背景提及NV金刚石磁力计，与纳米晶金刚石研究无关。"
+    },
+    "doi:10.47582/jompac.2016732": {
+      "aliases": [
+        "doi:10.47582/jompac.2016732",
+        "title:effect of polishing protocol on discoloration behavior of milled and 3d printed definitive composite restoratives:2026"
+      ],
+      "fingerprint": "b9edbfb76abbdd0bb1e4c3e9fd7dcc07f1bef63910c55dab083926844ece238c",
+      "is_ncd": false,
+      "summary_zh": "该研究评估抛光方案对铣削与3D打印复合树脂修复材料咖啡浸泡后变色行为的影响，涉及树脂纳米陶瓷与氧化铝/金刚石抛光膏，但未涉及纳米晶或超纳米晶金刚石薄膜。",
+      "reason": "研究对象为复合树脂修复材料，金刚石抛光膏仅为抛光耗材，与NCD/UNCD材料研究无关。"
+    },
+    "doi:10.5281/zenodo.25729587": {
+      "aliases": [
+        "doi:10.5281/zenodo.25729587",
+        "title:aeterna v2 0 analytical feasibility study trl 2 falsification protocol for sub graphitization 532 nm femtosecond optical storage in monocrystalline diamond:2026"
+      ],
+      "fingerprint": "c8cea3a7754f730477d74f4fc1a0a0b304072ba2a950fc854edaf066826df53a",
+      "is_ncd": false,
+      "summary_zh": "该文为单晶CVD金刚石中飞秒激光光学存储的可行性研究与证伪方案，讨论sp3缺陷簇写入与光学读取，未涉及纳米晶或超纳米晶金刚石。",
+      "reason": "明确针对单晶（monocrystalline）CVD金刚石，且为Zenodo仓储式可行性方案，非NCD/UNCD研究。"
+    },
+    "doi:10.3390/coatings0004775149": {
+      "aliases": [
+        "doi:10.3390/coatings0004775149",
+        "title:coatings vol 17 pages 48 influence of femtosecond laser texturing on the tribological behavior of dlc coatings:2027"
+      ],
+      "fingerprint": "10b72b1117fe0f4263bb8dd3afccac267f54454c932440e35267b9b0979c3c1a",
+      "is_ncd": false,
+      "summary_zh": "该研究考察飞秒激光织构化对类金刚石碳（DLC）涂层摩擦学行为的影响，涉及LIPSS微纳结构与摩擦系数测试。",
+      "reason": "研究对象为DLC涂层，明确不属于纳米晶或超纳米晶金刚石。"
+    },
+    "doi:10.5281/zenodo.25883137": {
+      "aliases": [
+        "doi:10.5281/zenodo.25883137",
+        "title:project sovereign genesis the cosmic rune of life 5d popo interstellar navigation sovereign gaia autonomy charter:2027"
+      ],
+      "fingerprint": "921e900476eafcd08924d9d77d2684e30f88623e9e0f0f988560858e772f68c0",
+      "is_ncd": false,
+      "summary_zh": "该文为综合性的星际导航与自主性宣言，提及金刚石-高熵氧化物陶瓷装甲等概念，但未研究纳米晶或超纳米晶金刚石材料。",
+      "reason": "内容为概念性宣言与仓储文档，金刚石仅作为装甲材料泛泛提及，无NCD/UNCD研究证据。"
     }
   },
   "outbox": {
@@ -17798,10 +17828,10 @@
     },
     {
       "date": "2027-01-02",
-      "requests": 1,
-      "prompt_tokens": 6128,
-      "completion_tokens": 606,
-      "total_tokens": 6734,
+      "requests": 2,
+      "prompt_tokens": 8588,
+      "completion_tokens": 998,
+      "total_tokens": 9586,
       "token_usage_complete": true
     }
   ]
