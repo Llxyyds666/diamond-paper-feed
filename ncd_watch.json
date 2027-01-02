@@ -14272,16 +14272,6 @@
       "summary_zh": "该研究将波皮盖矿床的纳米结构冲击金刚石作为添加剂加入VK-8硬质合金，所用金刚石晶粒尺寸为100/80 μm，属于微米级颗粒而非纳米晶金刚石薄膜或块体材料。",
       "reason": "研究对象是含微米级冲击金刚石颗粒的硬质合金，未涉及NCD/UNCD材料或其形核生长。"
     },
-    "title:high q diamond bulk acoustic wave resonators coupled to silicon vacancy centers:2026": {
-      "aliases": [
-        "arxiv:2612.48783",
-        "title:high q diamond bulk acoustic wave resonators coupled to silicon vacancy centers:2026"
-      ],
-      "fingerprint": "5d314fc8cfa768cc21266945c11597389d1642e233e033116c7eadcce3eed5c0",
-      "is_ncd": false,
-      "summary_zh": "该研究在金刚石上生长氮化铝压电换能器，制备高Q值体声波谐振器并与硅-空位色心耦合。",
-      "reason": "涉及单晶金刚石谐振器与色心耦合，未研究纳米晶或超纳米晶金刚石材料。"
-    },
     "doi:10.5281/zenodo.25794389": {
       "aliases": [
         "doi:10.5281/zenodo.25794389",
@@ -14337,10 +14327,71 @@
         "doi:10.31319/2519-2884.rmv.2026.4",
         "title:interpretation of the diamond rain effect in modern micro and nanoprocessing technologies for metals:2026"
       ],
-      "fingerprint": "148e392ade49db834b4270cf0a65bb13c9db4f3e6dadc450b767dda7438d1e7e",
+      "fingerprint": "3b0a3329f57276e100ce2c7a7144df4e5133378af6c3a953af86c05c079bf587",
       "is_ncd": false,
-      "summary_zh": "标题讨论金属微纳加工技术中的“钻石雨效应”解释，未出现纳米晶金刚石或超纳米晶金刚石表述，且缺少摘要。",
-      "reason": "仅据标题无法确认涉及NCD/UNCD材料或纳米尺度晶粒，证据不足。"
+      "summary_zh": "该文提出“钻石雨效应”概念框架，用于定性比较金刚石微车削、超声磨料、脉冲激光和离子等离子体等微纳加工技术。",
+      "reason": "讨论的是加工技术比较，未涉及纳米晶或超纳米晶金刚石薄膜材料本身。"
+    },
+    "doi:10.48550/arxiv.2612.48783": {
+      "aliases": [
+        "arxiv:2612.48783",
+        "doi:10.48550/arxiv.2612.48783",
+        "title:high q diamond bulk acoustic wave resonators coupled to silicon vacancy centers:2026"
+      ],
+      "fingerprint": "7b9a54b09d9f6f6da69786b5c80a39eb6cd3f5373347f75e1e778fb1c24c352e",
+      "is_ncd": false,
+      "summary_zh": "该文报道与硅空位色心耦合的高Q值金刚石体声波谐振器，采用HiPIMS在金刚石上生长AlN压电换能层。",
+      "reason": "研究对象为金刚石体声波谐振器与色心耦合，未提及纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.5281/zenodo.25795464": {
+      "aliases": [
+        "doi:10.5281/zenodo.25795464",
+        "title:independent audit of constantterm gln v1 1 0 complete 29 headline statement faithfulness closure three way cross audit reconciliation live lean 4 34 1 kernel forensics and multi checker certification of its 649 file riemann hypothesis cone:2026"
+      ],
+      "fingerprint": "3cf3b300812047c9fd83f4ffb98fc660b00328fa106782a6411198f61b18d8aa",
+      "is_ncd": false,
+      "summary_zh": "该文是对Lean形式化项目gln的独立审计报告，涉及Riemann假设锥与内核取证。",
+      "reason": "与纳米晶金刚石研究无关，属于形式化数学审计。"
+    },
+    "doi:10.26599/frict.2026.9441274": {
+      "aliases": [
+        "doi:10.26599/frict.2026.9441274",
+        "title:a novel superlubricity dlc mos 2 ag coating and its low friction mechanism over a wide temperature range:2026"
+      ],
+      "fingerprint": "0b8602ad2965066ac31a0c54d42650788f27a52246608731695160def119dabb",
+      "is_ncd": false,
+      "summary_zh": "该文研究HiPIMS制备的DLC/MoS2-Ag复合涂层的宽温域超润滑行为与摩擦机制。",
+      "reason": "研究对象为类金刚石碳（DLC）涂层，明确排除DLC，且未涉及纳米晶金刚石。"
+    },
+    "doi:10.3390/jeta0004784755": {
+      "aliases": [
+        "doi:10.3390/jeta0004784755",
+        "title:optimization of scalpel atomic force microscopy for controlled nanomachining of silicon nitride thin films:2026"
+      ],
+      "fingerprint": "0b4ed477e0555208057c4e83a37e05eacd7297f13b5aa884ef7f24feef0cc8c7",
+      "is_ncd": false,
+      "summary_zh": "该文优化金刚石针尖Scalpel AFM对氮化硅薄膜的纳米加工参数，考察载荷、扫描尺寸等对刻蚀深度和粗糙度的影响。",
+      "reason": "仅使用金刚石针尖进行AFM纳米加工，未研究纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.5281/zenodo.25818329": {
+      "aliases": [
+        "doi:10.5281/zenodo.25818329",
+        "title:can we catch gravity being quantum a computational feasibility study of gravity mediated entanglement between diamond microcrystals:2026"
+      ],
+      "fingerprint": "f8bd53872b7ab1c0c4fd360dee7a2a567b5ac956f3bce2e18a87517e012aedb9",
+      "is_ncd": false,
+      "summary_zh": "该文对金刚石微晶之间引力介导纠缠实验进行计算可行性研究，评估分裂噪声与电偶极等限制。",
+      "reason": "研究对象为金刚石微晶的量子引力实验可行性，未涉及纳米晶或超纳米晶金刚石材料。"
+    },
+    "doi:10.5281/zenodo.25818533": {
+      "aliases": [
+        "doi:10.5281/zenodo.25818533",
+        "title:zero jitter ethercat can fd bridges hardware reflex interlocks and wake sleep memory telemetry for decentralized edge robotics and zero tool field hot swapping anisotropic graphene thermal bridging and three stage blind mate power bus couplers for modular robotics:2026"
+      ],
+      "fingerprint": "9d1216c19cb46a2e73273fe9e820f098bea857621fbcb2ff1a23f9feade95546",
+      "is_ncd": false,
+      "summary_zh": "该文提出Sovereign-HAL与Sovereign-Lock模块化机器人接口规范，涉及EtherCAT/CAN-FD桥接与热管理设计。",
+      "reason": "属于机器人硬件与接口规范，仅背景提及NV金刚石磁力计，与纳米晶金刚石研究无关。"
     }
   },
   "outbox": {
@@ -17743,6 +17794,14 @@
       "prompt_tokens": 554,
       "completion_tokens": 96,
       "total_tokens": 650,
+      "token_usage_complete": true
+    },
+    {
+      "date": "2027-01-02",
+      "requests": 1,
+      "prompt_tokens": 6128,
+      "completion_tokens": 606,
+      "total_tokens": 6734,
       "token_usage_complete": true
     }
   ]
